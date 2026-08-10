@@ -36,36 +36,10 @@
 
 <script src="{{asset ('admins/libs/datatables.net/js/jquery.dataTables.min.js') }}"></script>
 <script src="{{asset ('admins/js/datatable/datatable-basic.init.js') }}"></script>
-<script src="{{asset ('admins/libs/quill/dist/quill.min.js') }}"></script>
 <script src="{{asset ('admins/libs/magnific-popup/dist/jquery.magnific-popup.min.js') }}"></script>
 <script src="{{asset ('admins/js/plugins/meg.init.js') }}"></script>
 
 <script src="{{ asset('admins/js/upload-thumbnail.js') }}"></script>
-
-<script>
-
-document.addEventListener('livewire:navigated',initQuill);
-document.addEventListener('livewire:initialized',initQuill);
-
-function initQuill(){
-
-    if(window.quill)return;
-
-    window.quill=new Quill('#editor',{
-        theme:'snow'
-    });
-
-    quill.on('text-change',function(){
-
-        Livewire.find(
-            document.querySelector('[wire\\:id]').getAttribute('wire:id')
-        ).set('deskripsi',quill.root.innerHTML);
-
-    });
-
-}
-
-</script>
 
 <script>
 

@@ -91,6 +91,18 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tautkan Data Pegawai (NIP)</label>
+                                <select name="id_pegawai" class="form-select">
+                                    <option value="">-- Tanpa Tautan Pegawai --</option>
+                                    @foreach($pegawai as $p)
+                                        <option value="{{ $p->id_pegawai }}">
+                                            {{ $p->nama }} {{ $p->nip ? '(NIP. '.$p->nip.')' : '' }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <small class="text-muted fs-2">*Menghubungkan akun ke NIP Pegawai untuk cetak lembar persetujuan</small>
+                            </div>
                         </div>
                         <div class="modal-footer">
                           <button type="submit" class="btn bg-primary-subtle text-primary">
@@ -114,6 +126,7 @@
                         <th class="text-center" style="width: 50px;">No.</th>
                         <th class="text-center">Nama</th>
                         <th class="text-center">Email</th>
+                        <th class="text-center">Tautan Pegawai / NIP</th>
                         <th class="text-center">Role</th>
                         <th class="text-center">Login Terakhir</th>
                         <th class="text-center" style="width: 100px;">Aksi</th>
@@ -127,6 +140,14 @@
                         <td style="text-align:center;">{{ $loop->iteration }}</td>
                         <td>{{ $d->name }}</td>
                         <td>{{ $d->email }}</td>
+                        <td class="fs-2">
+                            @if($d->pegawai)
+                                <span class="fw-semibold text-dark">{{ $d->pegawai->nama }}</span><br>
+                                <span class="text-primary">NIP. {{ $d->pegawai->nip ?: '-' }}</span>
+                            @else
+                                <span class="text-muted fs-2">(Belum Ditautkan)</span>
+                            @endif
+                        </td>
                         <td class="text-center">
                             <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1 fs-2">
                                 {{ $d->getRoleNames()->first() ?? 'Administrator' }}

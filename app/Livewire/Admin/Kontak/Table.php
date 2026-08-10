@@ -20,6 +20,7 @@ class Table extends Component
     protected $listeners = [
         'kontak-refresh' => '$refresh',
         'select-kontak' => 'selectKontak',
+        'confirmHapusKontak' => 'deleteKontak',
     ];
 
     public function updatingSearch()
@@ -38,17 +39,39 @@ class Table extends Component
         $this->dispatch('open-detail-kontak', id: $id);
     }
 
+    public function confirmDelete($id)
+    {
+        if (!auth()->user()->hasRole('Superadmin')) {
+            $this->dispatch('swal',
+                icon: 'error',
+                title: 'Akses Ditolak',
+                text: 'Hanya Superadmin yang memiliki hak akses untuk menghapus data pesan kontak.'
+            );
+            return;
+        }
+
+        $this->dispatch('show-delete-confirmation', id: $id);
+    }
+
     public function deleteKontak($id)
     {
-        if (!auth()->user()->can('kontak.delete') && !auth()->user()->hasRole('Superadmin')) {
-            session()->flash('error', 'Anda tidak memiliki akses untuk menghapus pesan.');
+        if (!auth()->user()->hasRole('Superadmin')) {
+            $this->dispatch('swal',
+                icon: 'error',
+                title: 'Akses Ditolak',
+                text: 'Hanya Superadmin yang memiliki hak akses untuk menghapus data pesan kontak.'
+            );
             return;
         }
 
         $kontak = Kontak::find($id);
         if ($kontak) {
             $kontak->delete();
-            session()->flash('success', 'Pesan kontak berhasil dihapus.');
+            $this->dispatch('swal',
+                icon: 'success',
+                title: 'Berhasil Dihapus',
+                text: 'Data pesan kontak berhasil dihapus.'
+            );
             $this->dispatch('kontak-refresh');
         }
     }

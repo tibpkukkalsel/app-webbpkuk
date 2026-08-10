@@ -13,10 +13,8 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Deskripsi :</label>
                         <div wire:ignore>
-                            <div id="editor">
+                            <div id="editor" data-field="deskripsi">
                             </div>
-                            <hr>
-                            <p>{{ $deskripsi }}</p>
                         </div>
                         @error('deskripsi')
                             <small class="text-danger">{{ $message }}</small>

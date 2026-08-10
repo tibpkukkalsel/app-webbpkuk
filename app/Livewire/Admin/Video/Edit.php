@@ -130,6 +130,11 @@ class Edit extends Component
 
     public function simpanDraftManual()
     {
+        if ($this->isReadOnly) {
+            $this->dispatch('swal', icon: 'error', title: 'Akses Ditolak', text: 'Anda tidak berhak mengedit video milik pengguna lain.');
+            return;
+        }
+
         if (!$this->saveDraft()) {
             $this->dispatch('swal',
                 icon: 'warning',
@@ -151,6 +156,11 @@ class Edit extends Component
 
     public function simpan()
     {
+        if ($this->isReadOnly) {
+            $this->dispatch('swal', icon: 'error', title: 'Akses Ditolak', text: 'Anda tidak berhak mengedit video milik pengguna lain.');
+            return;
+        }
+
         $this->validate();
 
         $youtubeId = $this->videoService->buatYoutubeId($this->url_youtube);

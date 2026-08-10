@@ -11,7 +11,7 @@
             <div>
                 <h5 class="fw-bold mb-1 text-dark">{{ $kontak->subjek }}</h5>
                 <div class="d-flex align-items-center gap-2">
-                    <span class="fs-2 text-muted"><i class="ti ti-calendar me-1"></i>{{ $kontak->created_at->format('d M Y, H:i') }} WIB</span>
+                    <span class="fs-2 text-muted"><i class="ti ti-calendar me-1"></i>{{ $kontak->created_at->format('d M Y, H:i') }} WITA</span>
                     @if($kontak->status === 'unread')
                         <span class="badge bg-danger">Belum Dibaca</span>
                     @elseif($kontak->status === 'read')
@@ -94,7 +94,7 @@
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="fs-2 text-muted">
                                     <strong class="text-dark"><i class="ti ti-user-check me-1"></i>{{ $item->user ? $item->user->name : 'Admin' }}</strong>
-                                    membalas pada {{ $item->created_at->format('d M Y H:i') }} WIB
+                                    membalas pada {{ $item->created_at->format('d M Y H:i') }} WITA
                                 </div>
                                 <span class="badge bg-success fs-1"><i class="ti ti-send me-1"></i>Terkirim</span>
                             </div>

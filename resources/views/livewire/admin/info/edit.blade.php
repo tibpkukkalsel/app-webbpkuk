@@ -44,10 +44,7 @@
                                 </div>
                             @else
                                 <div wire:ignore>
-                                    <div id="editor">
-                                        <p>{!! $isi !!}</p>
-                                    </div>
-                                    <hr>
+                                    <div id="editor" data-field="isi">{!! $isi !!}</div>
                                 </div>
                             @endif
                             @error('isi')

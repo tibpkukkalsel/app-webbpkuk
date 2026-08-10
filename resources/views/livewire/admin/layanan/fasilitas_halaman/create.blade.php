@@ -17,7 +17,7 @@
                     <div class="mb-4">
                         <label class="form-label fw-semibold">Isi Konten Halaman <span class="text-danger">*</span></label>
                         <div wire:ignore>
-                            <div id="editor" style="min-height: 320px;"></div>
+                            <div id="editor" data-field="isi"></div>
                         </div>
                         @error('isi') <small class="text-danger d-block mt-1">{{ $message }}</small> @enderror
                     </div>

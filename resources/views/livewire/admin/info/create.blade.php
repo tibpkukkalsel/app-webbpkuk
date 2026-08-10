@@ -37,10 +37,8 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Isi Info dan Tips :</label>
                         <div wire:ignore>
-                            <div id="editor">
+                            <div id="editor" data-field="isi">
                             </div>
-                            <hr>
-                            <p></p>
                         </div>
                         @error('isi')
                             <small class="text-danger">{{ $message }}</small>

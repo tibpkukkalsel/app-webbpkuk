@@ -80,8 +80,18 @@ class Detail extends Component
 
             session()->flash('success', 'Balasan email berhasil dikirim ke ' . $this->kontak->email);
             $this->dispatch('kontak-refresh');
+            $this->dispatch('swal',
+                icon: 'success',
+                title: 'Berhasil Terkirim!',
+                text: 'Balasan email berhasil dikirim ke ' . $this->kontak->email
+            );
         } catch (\Exception $e) {
             session()->flash('error', 'Terjadi kesalahan saat pengiriman email: ' . $e->getMessage());
+            $this->dispatch('swal',
+                icon: 'error',
+                title: 'Pengiriman Gagal',
+                text: 'Terjadi kesalahan saat pengiriman email: ' . $e->getMessage()
+            );
         } finally {
             $this->isSending = false;
         }

@@ -113,6 +113,9 @@ Route::prefix('cp-x14')
         Route::post('/pengguna/hapus', [UsersController::class, 'delete'])
             ->middleware('permission:pengguna.delete')
             ->name('pengguna.delete');
+        Route::get('/log-pengguna', function () {
+            return view('admin.log-pengguna.index');
+        })->middleware('role:Superadmin')->name('log-pengguna.view');
         //end crud PENGGUNA
         //Start Crud KATEGORI
         Route::get('/kategori', [KategoriController::class, 'view'])
@@ -291,6 +294,13 @@ Route::prefix('cp-x14')
             ->middleware('permission:kontak.view')
             ->name('kontak.view');
         //end Crud KONTAK HELPDESK
+
+        //Start PROFIL SAYA (ADMIN)
+        Route::get('/profil-saya', [ProfileController::class, 'editAdmin'])->name('admin.profil.edit');
+        Route::put('/profil-saya', [ProfileController::class, 'updateAdmin'])->name('admin.profil.update');
+        Route::post('/profil-saya/foto', [ProfileController::class, 'updateFotoAdmin'])->name('admin.profil.foto');
+        Route::put('/profil-saya/password', [ProfileController::class, 'updatePasswordAdmin'])->name('admin.profil.password');
+        //end PROFIL SAYA (ADMIN)
     });
 
 Route::middleware('auth')->group(function () {

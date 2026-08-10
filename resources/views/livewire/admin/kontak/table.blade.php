@@ -55,9 +55,8 @@
     {{-- List Kontak --}}
     <div class="list-group list-group-flush mb-3 overflow-auto" style="max-height: 520px;">
         @forelse($kontaks as $item)
-            <a href="javascript:void(0)" 
-               wire:click="selectKontak({{ $item->id }})"
-               class="list-group-item list-group-item-action p-3 rounded-2 mb-2 border {{ $selectedKontakId == $item->id ? 'bg-light-primary border-primary' : '' }}">
+            <div wire:click="selectKontak({{ $item->id }})"
+                 class="list-group-item list-group-item-action p-3 rounded-2 mb-2 border cursor-pointer {{ $selectedKontakId == $item->id ? 'bg-light-primary border-primary' : '' }}">
                 <div class="d-flex w-100 justify-content-between align-items-center mb-1">
                     <h6 class="mb-0 fw-semibold text-truncate me-2" style="max-width: 180px;">{{ $item->nama }}</h6>
                     <small class="text-muted fs-2">{{ $item->created_at->diffForHumans() }}</small>
@@ -75,17 +74,16 @@
                             <span class="badge bg-success fs-1">Sudah Dibalas ({{ $item->balasan_count }})</span>
                         @endif
                     </div>
-                    @can('kontak.delete')
+                    @if (auth()->user()->hasRole('Superadmin'))
                         <button type="button" 
-                                onclick="confirm('Yakin hapus pesan ini?') || event.stopImmediatePropagation()"
-                                wire:click="deleteKontak({{ $item->id }})" 
-                                class="btn btn-link text-danger p-0 border-0 fs-2" 
-                                title="Hapus">
-                            <i class="ti ti-trash"></i>
+                                wire:click.stop="confirmDelete({{ $item->id }})" 
+                                class="btn btn-sm btn-light-danger text-danger border-0 px-2 py-1" 
+                                title="Hapus Pesan Kontak">
+                            <i class="ti ti-trash me-1"></i> Hapus
                         </button>
-                    @endcan
+                    @endif
                 </div>
-            </a>
+            </div>
         @empty
             <div class="text-center py-4 text-muted">
                 <i class="ti ti-inbox fs-7 mb-2 d-block"></i>
@@ -99,3 +97,25 @@
         {{ $kontaks->links() }}
     </div>
 </div>
+
+<script>
+    document.addEventListener('livewire:init', () => {
+        Livewire.on('show-delete-confirmation', (event) => {
+            const id = typeof event === 'object' ? event.id : event;
+            Swal.fire({
+                title: 'Hapus Pesan Kontak?',
+                text: 'Data pesan kontak ini akan dihapus secara permanen!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Livewire.dispatch('confirmHapusKontak', { id: id });
+                }
+            });
+        });
+    });
+</script>

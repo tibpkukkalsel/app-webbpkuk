@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
+use Illuminate\Support\Facades\Http;
+
 class LoginRequest extends FormRequest
 {
     /**
@@ -30,6 +32,23 @@ class LoginRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
+            'captcha' => ['required', 'string', 'size:6', function ($attribute, $value, $fail) {
+                $expected = session('captcha_code');
+                if (!$expected || (string)$value !== (string)$expected) {
+                    $fail('Kode CAPTCHA tidak sesuai. Silakan coba lagi.');
+                }
+            }],
+        ];
+    }
+
+    /**
+     * Get custom messages for validator errors.
+     */
+    public function messages(): array
+    {
+        return [
+            'captcha.required' => 'Wajib memasukkan 6-digit kode CAPTCHA.',
+            'captcha.size'     => 'Kode CAPTCHA harus terdiri dari 6-digit angka.',
         ];
     }
 
@@ -43,6 +62,8 @@ class LoginRequest extends FormRequest
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+            \App\Models\UserLogin::record($this->input('email'), false, $this->ip(), $this->userAgent());
+
             $attempts = RateLimiter::attempts($this->throttleKey()) + 1;
 
             // Penentuan durasi penalti (lockout) secara bertahap / eksponensial:

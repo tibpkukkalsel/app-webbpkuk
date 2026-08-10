@@ -25,3 +25,15 @@
             @endforeach
         </select>
     </div>
+    <div class="mb-3">
+        <label class="form-label">Tautkan Data Pegawai (NIP)</label>
+        <select name="id_pegawai" class="form-select">
+            <option value="">-- Tanpa Tautan Pegawai --</option>
+            @foreach($pegawai as $p)
+                <option value="{{ $p->id_pegawai }}" {{ $users->id_pegawai == $p->id_pegawai ? 'selected' : '' }}>
+                    {{ $p->nama }} {{ $p->nip ? '(NIP. '.$p->nip.')' : '' }}
+                </option>
+            @endforeach
+        </select>
+        <small class="text-muted fs-2">*Menghubungkan akun ke NIP Pegawai untuk cetak lembar persetujuan</small>
+    </div>

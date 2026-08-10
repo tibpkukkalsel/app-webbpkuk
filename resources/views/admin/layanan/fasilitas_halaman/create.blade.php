@@ -31,29 +31,4 @@
 @endsection
 
 @push('myscript')
-    <script src="{{ asset('admins/libs/quill/dist/quill.min.js') }}"></script>
-    <script>
-        document.addEventListener('livewire:navigated', initQuill);
-        document.addEventListener('livewire:initialized', initQuill);
-
-        function initQuill() {
-            if (window.quill) return;
-            const editorEl = document.querySelector('#editor');
-            if (!editorEl) return;
-
-            window.quill = new Quill('#editor', {
-                theme: 'snow',
-                placeholder: 'Tuliskan isi konten halaman ketentuan/informasi fasilitas...'
-            });
-
-            window.quill.on('text-change', function() {
-                const lwComponent = Livewire.find(
-                    document.querySelector('[wire\\:id]').getAttribute('wire:id')
-                );
-                if (lwComponent) {
-                    lwComponent.set('isi', window.quill.root.innerHTML);
-                }
-            });
-        }
-    </script>
 @endpush

@@ -35,6 +35,8 @@ class AuthenticatedSessionController extends Controller
             'last_ip' => $request->ip(),
         ])->save();
 
+        \App\Models\UserLogin::record($user, true, $request->ip(), $request->userAgent());
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

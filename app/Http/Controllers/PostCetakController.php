@@ -11,7 +11,7 @@ class PostCetakController extends Controller
 {
     public function cetakPersetujuan($id)
     {
-        $post = Post::with(['kategori', 'user', 'hashtags'])->findOrFail($id);
+        $post = Post::with(['kategori', 'user.pegawai', 'hashtags', 'galeri'])->findOrFail($id);
         $identitas = Identitas::all();
 
         // Cari Kepala Balai dari data Pegawai (jika ada)

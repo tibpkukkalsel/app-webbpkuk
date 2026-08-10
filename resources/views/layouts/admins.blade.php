@@ -19,6 +19,62 @@
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('admins/libs/magnific-popup/dist/magnific-popup.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+    <style>
+        /* WordPress Gutenberg Style for CKEditor */
+        .ck-editor__editable_inline {
+            min-height: 400px !important;
+            padding: 1.5rem 1.75rem !important;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+            font-size: 15px !important;
+            line-height: 1.75 !important;
+            color: #2c3338 !important;
+            background-color: #ffffff !important;
+            border-bottom-left-radius: 8px !important;
+            border-bottom-right-radius: 8px !important;
+        }
+        .ck.ck-editor__top .ck-sticky-panel .ck-toolbar,
+        .ck.ck-toolbar {
+            border-top-left-radius: 8px !important;
+            border-top-right-radius: 8px !important;
+            background: #f8f9fa !important;
+            border-color: #dfe3e8 !important;
+            padding: 6px 10px !important;
+        }
+        .ck.ck-editor__main>.ck-editor__editable {
+            border-color: #dfe3e8 !important;
+            box-shadow: none !important;
+        }
+        .ck.ck-editor__main>.ck-editor__editable.ck-focused {
+            border-color: #5d87ff !important;
+            box-shadow: 0 0 0 3px rgba(93, 135, 255, 0.15) !important;
+        }
+        .ck-content blockquote {
+            border-left: 4px solid #5d87ff !important;
+            padding-left: 1.25rem !important;
+            margin-left: 0 !important;
+            color: #5a6a85 !important;
+            font-style: italic !important;
+            background: #f8f9fa !important;
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+            border-radius: 0 4px 4px 0 !important;
+        }
+        .ck-content h1, .ck-content h2, .ck-content h3, .ck-content h4 {
+            color: #111c2d;
+            font-weight: 600;
+            margin-top: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .ck-content table {
+            width: 100% !important;
+            margin: 1rem 0 !important;
+        }
+        .ck-content table td, .ck-content table th {
+            border: 1px solid #dfe3e8 !important;
+            padding: 8px 12px !important;
+        }
+    </style>
     @stack('styles')
 </head>
 
@@ -129,13 +185,34 @@
                             </ul>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('pengguna.view') }}"
-                                class="sidebar-link {{ request()->routeIs('pengguna*') ? 'active' : '' }}">
-                                <span>
+                            <a class="sidebar-link has-arrow {{ request()->routeIs('pengguna*') || request()->routeIs('log-pengguna*') ? 'active' : '' }}" href="javascript:void(0)" aria-expanded="false">
+                                <span class="d-flex">
                                     <i class="ti ti-users"></i>
                                 </span>
                                 <span class="hide-menu">Pengguna</span>
                             </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="{{ route('pengguna.view') }}"
+                                        class="sidebar-link {{ request()->routeIs('pengguna*') ? 'active' : '' }}">
+                                        <div class="round-16 d-flex align-items-center justify-content-center">
+                                            <i class="ti ti-circle"></i>
+                                        </div>
+                                        <span class="hide-menu">Data Pengguna</span>
+                                    </a>
+                                </li>
+                                @hasrole('Superadmin')
+                                <li class="sidebar-item">
+                                    <a href="{{ route('log-pengguna.view') }}"
+                                        class="sidebar-link {{ request()->routeIs('log-pengguna*') ? 'active' : '' }}">
+                                        <div class="round-16 d-flex align-items-center justify-content-center">
+                                            <i class="ti ti-history"></i>
+                                        </div>
+                                        <span class="hide-menu">Log Pengguna</span>
+                                    </a>
+                                </li>
+                                @endhasrole
+                            </ul>
                         </li>
                         @endhasrole
 
@@ -497,63 +574,149 @@
                                         </a>
                                     </li>
 
+                                    <!-- DYNAMIC NOTIFICATION BELL DROPDOWN (ROLE SCOPED) -->
+                                    @php
+                                        $authUser = auth()->user();
+
+                                        // Role / Permission Scope Check
+                                        $canSeeKontak = $authUser->hasRole('Superadmin') 
+                                            || $authUser->hasRole('Admin Helpdesk') 
+                                            || $authUser->hasRole('Helpdesk') 
+                                            || $authUser->can('kontak.view');
+
+                                        $canSeeFasilitas = $authUser->hasRole('Superadmin') 
+                                            || $authUser->hasRole('Admin Fasilitas') 
+                                            || $authUser->hasRole('Fasilitas') 
+                                            || $authUser->can('fasilitas.konfig');
+
+                                        // Fetch Unread Contact Messages if permitted
+                                        $notifKontak = collect();
+                                        $notifKontakCount = 0;
+                                        if ($canSeeKontak) {
+                                            $notifKontak = \App\Models\Kontak::whereIn('status', ['unread', 'belum'])
+                                                ->latest('created_at')
+                                                ->take(5)
+                                                ->get();
+                                            $notifKontakCount = \App\Models\Kontak::whereIn('status', ['unread', 'belum'])->count();
+                                        }
+
+                                        // Fetch Pending Facility Bookings if permitted
+                                        $notifPemesan = collect();
+                                        $notifPemesanCount = 0;
+                                        if ($canSeeFasilitas) {
+                                            $notifPemesan = \App\Models\FasilitasPemesan::whereIn('status', ['Menunggu Konfirmasi', 'Pending', '0'])
+                                                ->latest('created_at')
+                                                ->take(5)
+                                                ->get();
+                                            $notifPemesanCount = \App\Models\FasilitasPemesan::whereIn('status', ['Menunggu Konfirmasi', 'Pending', '0'])->count();
+                                        }
+
+                                        $totalNotifCount = $notifKontakCount + $notifPemesanCount;
+                                    @endphp
+
                                     <li class="nav-item nav-icon-hover-bg rounded-circle dropdown">
-                                        <a class="nav-link position-relative" href="javascript:void(0)"
-                                            id="drop2" aria-expanded="false">
-                                            <i class="ti ti-bell-ringing"></i>
-                                            <div class="notification bg-primary rounded-circle"></div>
+                                        <a class="nav-link position-relative" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="ti ti-bell-ringing fs-6"></i>
+                                            @if ($totalNotifCount > 0)
+                                                <div class="notification bg-danger rounded-circle"></div>
+                                            @endif
                                         </a>
-                                        <div class="dropdown-menu content-dd dropdown-menu-end dropdown-menu-animate-up"
-                                            aria-labelledby="drop2">
-                                            <div class="d-flex align-items-center justify-content-between py-3 px-7">
-                                                <h5 class="mb-0 fs-5 fw-semibold">Notifications</h5>
-                                                <span class="badge text-bg-primary rounded-4 px-3 py-1 lh-sm">5
-                                                    new</span>
+                                        <div class="dropdown-menu content-dd dropdown-menu-end dropdown-menu-animate-up shadow-lg" style="width: 360px;" aria-labelledby="drop2">
+                                            <div class="d-flex align-items-center justify-content-between py-3 px-7 border-bottom">
+                                                <h5 class="mb-0 fs-4 fw-semibold">Notifikasi Baru</h5>
+                                                @if ($totalNotifCount > 0)
+                                                    <span class="badge text-bg-danger rounded-4 px-3 py-1 lh-sm fw-bold">{{ $totalNotifCount }} Baru</span>
+                                                @else
+                                                    <span class="badge text-bg-secondary rounded-4 px-3 py-1 lh-sm">0</span>
+                                                @endif
                                             </div>
-                                            <div class="message-body" data-simplebar>
-                                                <a href="javascript:void(0)"
-                                                    class="py-6 px-7 d-flex align-items-center dropdown-item">
-                                                    <span class="me-3">
-                                                        <img src="{{ asset('admins/images/profile/user-2.jpg') }}"
-                                                            alt="user" class="rounded-circle" width="48"
-                                                            height="48" />
-                                                    </span>
-                                                    <div class="w-100">
-                                                        <h6 class="mb-1 fw-semibold lh-base">Roman Joined the Team!
-                                                        </h6>
-                                                        <span class="fs-2 d-block text-body-secondary">Congratulate
-                                                            him</span>
+                                            
+                                            <div class="message-body" style="max-height: 350px; overflow-y: auto;" data-simplebar>
+                                                <!-- UNREAD CONTACT MESSAGES (HELPDESK) -->
+                                                @if ($canSeeKontak)
+                                                    @foreach ($notifKontak as $k)
+                                                        <a href="{{ route('kontak.view') }}" class="py-3 px-4 d-flex align-items-center dropdown-item border-bottom">
+                                                            <span class="me-3 btn btn-info rounded-circle round-40 d-flex align-items-center justify-content-center p-0 flex-shrink-0">
+                                                                <i class="ti ti-mail fs-5 text-white"></i>
+                                                            </span>
+                                                            <div class="w-100 overflow-hidden">
+                                                                <div class="d-flex align-items-center justify-content-between mb-1">
+                                                                    <h6 class="mb-0 fw-semibold text-truncate fs-3" style="max-width: 180px;">{{ $k->nama }}</h6>
+                                                                    <span class="fs-1 text-muted">{{ $k->created_at ? $k->created_at->diffForHumans() : '' }}</span>
+                                                                </div>
+                                                                <span class="fs-2 d-block text-body-secondary text-truncate">Pesan: {{ $k->subjek ?: $k->pesan }}</span>
+                                                            </div>
+                                                        </a>
+                                                    @endforeach
+                                                @endif
+
+                                                <!-- PENDING FACILITY BOOKINGS (FASILITAS) -->
+                                                @if ($canSeeFasilitas)
+                                                    @foreach ($notifPemesan as $p)
+                                                        <a href="{{ route('fasilitas.pemesan.view') }}" class="py-3 px-4 d-flex align-items-center dropdown-item border-bottom">
+                                                            <span class="me-3 btn btn-warning rounded-circle round-40 d-flex align-items-center justify-content-center p-0 flex-shrink-0">
+                                                                <i class="ti ti-calendar-event fs-5 text-white"></i>
+                                                            </span>
+                                                            <div class="w-100 overflow-hidden">
+                                                                <div class="d-flex align-items-center justify-content-between mb-1">
+                                                                    <h6 class="mb-0 fw-semibold text-truncate fs-3" style="max-width: 180px;">Booking: {{ $p->nomor_booking }}</h6>
+                                                                    <span class="fs-1 text-muted">{{ $p->created_at ? $p->created_at->diffForHumans() : '' }}</span>
+                                                                </div>
+                                                                <span class="fs-2 d-block text-body-secondary text-truncate">{{ $p->nama_pemohon }} ({{ $p->instansi ?: 'Perorangan' }})</span>
+                                                            </div>
+                                                        </a>
+                                                    @endforeach
+                                                @endif
+
+                                                @if ($totalNotifCount == 0)
+                                                    <div class="py-5 text-center text-muted">
+                                                        <i class="ti ti-bell-off fs-8 d-block mb-2 text-secondary opacity-50"></i>
+                                                        <span class="fs-3">Tidak ada notifikasi baru saat ini.</span>
                                                     </div>
-                                                </a>
-                                                <a href="javascript:void(0)"
-                                                    class="py-6 px-7 d-flex align-items-center dropdown-item">
-                                                    <span class="me-3">
-                                                        <img src="{{ asset('admins/images/profile/user-3.jpg') }}"
-                                                            alt="user" class="rounded-circle" width="48"
-                                                            height="48" />
-                                                    </span>
-                                                    <div class="w-100">
-                                                        <h6 class="mb-1 fw-semibold lh-base">New message</h6>
-                                                        <span class="fs-2 d-block text-body-secondary">Salma sent you
-                                                            new message</span>
+                                                @endif
+                                            </div>
+
+                                            @if ($canSeeKontak || $canSeeFasilitas)
+                                                <div class="py-3 px-4 text-center border-top">
+                                                    <div class="d-flex gap-2 justify-content-center">
+                                                        @if ($canSeeKontak)
+                                                            <a href="{{ route('kontak.view') }}" class="btn btn-outline-info btn-sm {{ $canSeeFasilitas ? 'w-50' : 'w-100' }} fs-2">
+                                                                <i class="ti ti-mail me-1"></i> Pesan Kontak
+                                                            </a>
+                                                        @endif
+                                                        @if ($canSeeFasilitas)
+                                                            <a href="{{ route('fasilitas.pemesan.view') }}" class="btn btn-outline-warning btn-sm {{ $canSeeKontak ? 'w-50' : 'w-100' }} fs-2">
+                                                                <i class="ti ti-calendar me-1"></i> Booking Sewa
+                                                            </a>
+                                                        @endif
                                                     </div>
-                                                </a>
-                                            </div>
-                                            <div class="py-6 px-7 mb-1">
-                                                <button class="btn btn-outline-primary w-100">See All
-                                                    Notifications</button>
-                                            </div>
+                                                </div>
+                                            @endif
                                         </div>
                                     </li>
+
+                                    <!-- USER PROFILE DROPDOWN -->
+                                    @php
+                                        $authUser = auth()->user();
+                                        $userPegawai = $authUser?->pegawai;
+                                        $userFoto = ($userPegawai && $userPegawai->foto && file_exists(public_path('storage/pegawai/' . $userPegawai->foto)))
+                                            ? asset('storage/pegawai/' . $userPegawai->foto)
+                                            : (($authUser?->foto && file_exists(public_path('storage/user/' . $authUser->foto)))
+                                                ? asset('storage/user/' . $authUser->foto)
+                                                : asset('admins/images/profile/user-1.jpg'));
+                                        $userName = $userPegawai?->nama ?? ($authUser?->name ?? 'Pengguna');
+                                        $userRole = $authUser?->getRoleNames()->first() ?? 'Administrator';
+                                        $userEmail = $authUser?->email ?? '-';
+                                    @endphp
 
                                     <li class="nav-item dropdown">
                                         <a class="nav-link pe-0" href="javascript:void(0)" id="drop1"
                                             aria-expanded="false">
                                             <div class="d-flex align-items-center">
                                                 <div class="user-profile-img">
-                                                    <img src="{{ asset('admins/images/profile/user-1.jpg') }}"
-                                                        class="rounded-circle" width="35" height="35"
-                                                        alt="modernize-img" />
+                                                    <img src="{{ $userFoto }}"
+                                                        class="rounded-circle object-fit-cover" width="35" height="35"
+                                                        alt="User Avatar" />
                                                 </div>
                                             </div>
                                         </a>
@@ -561,25 +724,31 @@
                                             aria-labelledby="drop1">
                                             <div class="profile-dropdown position-relative" data-simplebar>
                                                 <div class="py-3 px-7 pb-0">
-                                                    <h5 class="mb-0 fs-5 fw-semibold">Admin Profile</h5>
+                                                    <h5 class="mb-0 fs-5 fw-semibold">Profil Pengguna</h5>
                                                 </div>
                                                 <div class="d-flex align-items-center py-9 mx-7 border-bottom">
-                                                    <img src="{{ asset('admins/images/profile/user-1.jpg') }}"
-                                                        class="rounded-circle" width="80" height="80"
-                                                        alt="modernize-img" />
+                                                    <img src="{{ $userFoto }}"
+                                                        class="rounded-circle object-fit-cover" width="80" height="80"
+                                                        alt="User Avatar" />
                                                     <div class="ms-3">
-                                                        <h5 class="mb-1 fs-3">Asfar Rian</h5>
-                                                        <span class="mb-1 d-block">Admin</span>
-                                                        <p class="mb-0 d-flex align-items-center gap-2">
-                                                            <i class="ti ti-mail fs-4"></i> sahrulasfarianoor@gmail.com
+                                                        <h5 class="mb-1 fs-3">{{ $userName }}</h5>
+                                                        @if($userPegawai && $userPegawai->nip)
+                                                            <span class="d-block text-muted fs-2 mb-1">NIP. {{ $userPegawai->nip }}</span>
+                                                        @endif
+                                                        <span class="mb-1 d-inline-block badge bg-primary-subtle text-primary fw-semibold px-2 py-1 fs-2">{{ $userRole }}</span>
+                                                        <p class="mb-0 d-flex align-items-center gap-2 text-muted fs-2">
+                                                            <i class="ti ti-mail fs-4"></i> {{ $userEmail }}
                                                         </p>
                                                     </div>
                                                 </div>
-                                                <div class="d-grid py-4 px-7 pt-8">
+                                                <div class="d-grid py-4 px-7 pt-4">
+                                                    <a href="{{ route('admin.profil.edit') }}" class="btn btn-outline-primary w-100 mb-2">
+                                                        <i class="ti ti-user me-1"></i> Lihat / Edit Profil
+                                                    </a>
                                                     <form method="POST" action="{{ route('logout') }}">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-outline-primary w-100">
-                                                            Keluar
+                                                        <button type="submit" class="btn btn-primary w-100">
+                                                            <i class="ti ti-logout me-1"></i> Keluar / Logout
                                                         </button>
                                                     </form>
                                                 </div>
@@ -651,6 +820,66 @@
             });
 
         });
+    </script>
+
+    <script>
+        function initCKEditor() {
+            const editorEl = document.querySelector('#editor');
+            if (!editorEl) return;
+
+            if (editorEl.classList.contains('ck-initialized') || (editorEl.nextElementSibling && editorEl.nextElementSibling.classList.contains('ck-editor'))) {
+                return;
+            }
+            editorEl.classList.add('ck-initialized');
+
+            const targetField = editorEl.getAttribute('data-field') || 'isi';
+
+            ClassicEditor
+                .create(editorEl, {
+                    toolbar: {
+                        items: [
+                            'heading', '|',
+                            'bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', '|',
+                            'bulletedList', 'numberedList', 'todoList', '|',
+                            'outdent', 'indent', '|',
+                            'blockQuote', 'insertTable', 'link', 'mediaEmbed', '|',
+                            'undo', 'redo'
+                        ],
+                        shouldNotGroupWhenFull: false
+                    },
+                    heading: {
+                        options: [
+                            { model: 'paragraph', title: 'Paragraf (Normal)', class: 'ck-heading_paragraph' },
+                            { model: 'heading1', view: 'h1', title: 'Judul 1 (H1)', class: 'ck-heading_heading1' },
+                            { model: 'heading2', view: 'h2', title: 'Judul 2 (H2)', class: 'ck-heading_heading2' },
+                            { model: 'heading3', view: 'h3', title: 'Judul 3 (H3)', class: 'ck-heading_heading3' },
+                            { model: 'heading4', view: 'h4', title: 'Judul 4 (H4)', class: 'ck-heading_heading4' }
+                        ]
+                    },
+                    placeholder: 'Mulai menulis isi deskripsi / postingan di sini...'
+                })
+                .then(editor => {
+                    window.ckEditorInstance = editor;
+
+                    editor.model.document.on('change:data', () => {
+                        const data = editor.getData();
+                        let lwComp = document.querySelector('[wire\\:id]');
+                        if (lwComp) {
+                            Livewire.find(lwComp.getAttribute('wire:id')).set(targetField, data);
+                        }
+                        if (typeof jadwalAutoSave === 'function') {
+                            jadwalAutoSave();
+                        }
+                    });
+                })
+                .catch(error => {
+                    console.error('CKEditor Init Error:', error);
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', initCKEditor);
+        document.addEventListener('livewire:initialized', initCKEditor);
+        document.addEventListener('livewire:navigated', initCKEditor);
     </script>
 
     @stack('myscript')

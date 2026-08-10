@@ -34,35 +34,6 @@
 
 @push('myscript')
 
-<script src="{{asset ('admins/libs/quill/dist/quill.min.js') }}"></script>
-
-<script>
-
-document.addEventListener('livewire:navigated',initQuill);
-document.addEventListener('livewire:initialized',initQuill);
-
-function initQuill(){
-
-    if(window.quill)return;
-
-    window.quill=new Quill('#editor',{
-        theme:'snow'
-    });
-
-    quill.on('text-change',function(){
-
-        Livewire.find(
-            document.querySelector('[wire\\:id]').getAttribute('wire:id')
-        ).set('isi',quill.root.innerHTML);
-
-        jadwalAutoSave();
-
-    });
-
-}
-
-</script>
-
 <script>
 
 document.addEventListener('livewire:init',()=>{

@@ -909,7 +909,7 @@
                                 </span>
                                 @if ($jamText)
                                     <span class="meta-item" title="Waktu Agenda">
-                                        <i class="fa-regular fa-clock"></i> {{ $jamText }} WIB
+                                        <i class="fa-regular fa-clock"></i> {{ $jamText }} WITA
                                     </span>
                                 @endif
                             </div>

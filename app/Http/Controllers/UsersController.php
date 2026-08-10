@@ -4,36 +4,34 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Brick\Math\BigInteger;
+use App\Models\Pegawai;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Facades\Redis;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth;
-use Ramsey\Uuid\Type\Integer;
 use Spatie\Permission\Models\Role;
 
 class UsersController extends Controller
 {
     public function view(){
 
-        $users = User::with('roles')->get();
+        $users = User::with(['roles', 'pegawai'])->get();
         $roles = Role::all();
+        $pegawai = Pegawai::orderBy('nama', 'asc')->get();
 
-        return view('admin.pengguna.view', compact('users', 'roles'));
+        return view('admin.pengguna.view', compact('users', 'roles', 'pegawai'));
 
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'name'     => 'required',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|min:8',
-            'role'     => 'required|exists:roles,name',
+            'name'       => 'required',
+            'email'      => 'required|email|unique:users,email',
+            'password'   => 'required|min:8',
+            'role'       => 'required|exists:roles,name',
+            'id_pegawai' => 'nullable|exists:pegawai,id_pegawai',
         ]);
 
         try {
@@ -41,9 +39,10 @@ class UsersController extends Controller
             DB::beginTransaction();
 
             $user = User::create([
-                'name'     => $request->name,
-                'email'    => $request->email,
-                'password' => Hash::make($request->password),
+                'name'       => $request->name,
+                'email'      => $request->email,
+                'password'   => Hash::make($request->password),
+                'id_pegawai' => $request->id_pegawai ?: null,
             ]);
 
             $user->assignRole($request->role);
@@ -67,29 +66,30 @@ class UsersController extends Controller
 
         $users = User::where('id', $id)->first();
         $roles = Role::all();
+        $pegawai = Pegawai::orderBy('nama', 'asc')->get();
 
-        return view('admin.pengguna.edit', compact('users', 'roles'));
+        return view('admin.pengguna.edit', compact('users', 'roles', 'pegawai'));
 
     }
 
     public function update(Request $request){
 
-        $id   = $request->id;
-        $id   = Crypt::decrypt($id);
-        $nama      = $request->nama;
-        $email     = $request->email;
-        $password  = $request->password;
-        if ($password == null ){
-            $data   = [
-                'name' => $nama,
-                'email'    =>$email
-            ];
-        }else {
-        $data       = [
-            'name'     => $nama,
-            'email'    => $email,
-            'password' => Hash::make($password)
-        ];}
+        $id         = $request->id;
+        $id         = Crypt::decrypt($id);
+        $nama       = $request->nama;
+        $email      = $request->email;
+        $password   = $request->password;
+        $id_pegawai = $request->id_pegawai ?: null;
+
+        $data = [
+            'name'       => $nama,
+            'email'      => $email,
+            'id_pegawai' => $id_pegawai,
+        ];
+
+        if ($password != null){
+            $data['password'] = Hash::make($password);
+        }
 
         $user = User::where('id', $id)->first();
         $update = $user->update($data);
@@ -118,7 +118,4 @@ class UsersController extends Controller
             return Redirect::back()->with(['warning' => 'Data Gagal Dihapus']);
         }
     }
-
-
-
 }

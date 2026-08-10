@@ -174,6 +174,11 @@ class Edit extends Component
 
     public function simpan()
     {
+        if ($this->isReadOnly) {
+            $this->dispatch('swal', icon: 'error', title: 'Akses Ditolak', text: 'Anda tidak berhak mengedit artikel milik pengguna lain.');
+            return;
+        }
+
         $this->validateData();
 
         if(!$this->saveDraft()){
