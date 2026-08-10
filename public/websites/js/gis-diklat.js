@@ -72,15 +72,30 @@
             markersMap[region.id_wilayah] = marker;
 
             // Rich Tooltip on Hover
-            const tooltipContent = `
+            let tooltipContent = `
                 <div style="font-weight: 800; font-size: 0.92rem; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 6px;">${region.nama}</div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 0.75rem; text-align: left;">
+            `;
+
+            if (region.responden !== undefined && region.kebutuhan !== undefined && region.target === undefined) {
+                tooltipContent += `
                     <div><span style="color: #64748b;">Responden:</span> <strong style="color: #0284c7;">${(region.responden || 0).toLocaleString('id-ID')}</strong></div>
-                    <div><span style="color: #64748b;">Kebutuhan:</span> <strong style="color: #0891b2;">${(region.kebutuhan || 0).toLocaleString('id-ID')}</strong></div>
+                    <div><span style="color: #64748b;">Usulan:</span> <strong style="color: #0891b2;">${(region.kebutuhan || 0).toLocaleString('id-ID')}</strong></div>
+                `;
+            } else if (region.target !== undefined && region.realisasi !== undefined && region.responden === undefined) {
+                tooltipContent += `
                     <div><span style="color: #64748b;">Target:</span> <strong style="color: #d97706;">${(region.target || 0).toLocaleString('id-ID')}</strong></div>
                     <div><span style="color: #64748b;">Realisasi:</span> <strong style="color: #16a34a;">${(region.realisasi || 0).toLocaleString('id-ID')}</strong></div>
-                </div>
-            `;
+                `;
+            } else {
+                if (region.responden !== undefined) tooltipContent += `<div><span style="color: #64748b;">Responden:</span> <strong style="color: #0284c7;">${(region.responden || 0).toLocaleString('id-ID')}</strong></div>`;
+                if (region.kebutuhan !== undefined) tooltipContent += `<div><span style="color: #64748b;">Kebutuhan:</span> <strong style="color: #0891b2;">${(region.kebutuhan || 0).toLocaleString('id-ID')}</strong></div>`;
+                if (region.target !== undefined) tooltipContent += `<div><span style="color: #64748b;">Target:</span> <strong style="color: #d97706;">${(region.target || 0).toLocaleString('id-ID')}</strong></div>`;
+                if (region.realisasi !== undefined) tooltipContent += `<div><span style="color: #64748b;">Realisasi:</span> <strong style="color: #16a34a;">${(region.realisasi || 0).toLocaleString('id-ID')}</strong></div>`;
+            }
+
+            tooltipContent += `</div>`;
+
             marker.bindTooltip(tooltipContent, {
                 permanent: false,
                 direction: 'top',
@@ -107,9 +122,27 @@
             mapInstance.fitBounds(latLngBounds, { padding: [40, 40] });
         }
 
+        setTimeout(() => {
+            if (mapInstance) {
+                mapInstance.invalidateSize();
+            }
+        }, 200);
+
         window.gisMarkersMap = markersMap;
         window.gisInitialBounds = initialBounds;
     };
+
+    // LISTEN FOR LIVEWIRE INIT GIS MAP EVENT
+    window.addEventListener('initGisMap', event => {
+        const detail = Array.isArray(event.detail) ? event.detail[0] : event.detail;
+        const mapData = (detail && detail.mapData) ? detail.mapData : detail;
+
+        if (mapData && Array.isArray(mapData)) {
+            setTimeout(() => {
+                window.initGisMap(mapData);
+            }, 100);
+        }
+    });
 
     // LISTEN FOR SIDEBAR SELECTION EVENT
     window.addEventListener('focusWilayahOnMap', event => {

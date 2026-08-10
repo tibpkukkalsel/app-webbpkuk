@@ -1260,6 +1260,10 @@
     background: linear-gradient(90deg, #15803d 0%, #4ade80 100%);
     box-shadow: 0 2px 6px rgba(21, 128, 61, 0.30);
 }
+.gis-hbar-amber {
+    background: linear-gradient(90deg, #b45309 0%, #fbbf24 100%);
+    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.30);
+}
 
 /* Value on the right */
 .gis-hbar-val {

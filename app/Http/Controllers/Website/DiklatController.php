@@ -22,7 +22,7 @@ class DiklatController extends Controller
         $identitas = Identitas::all();
         $tentang   = Tentang::all();
 
-        return view('pengembangan.view', compact('identitas', 'tentang'));
+        return view('websites.layanan.identifikasi.view', compact('identitas', 'tentang'));
     }
 
     public function sertifikat()
