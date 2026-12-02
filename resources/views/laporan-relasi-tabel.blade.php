@@ -448,9 +448,6 @@
             <p class="lead opacity-85 mb-3 fs-6">Balai Pelatihan Koperasi dan Usaha Kecil (BALATKOP-UK) Provinsi Kalimantan Selatan</p>
             
             <div class="header-action-links d-flex justify-content-center gap-2 flex-wrap mt-3">
-                <a href="{{ url('/laporan-pengembangan') }}" class="btn btn-outline-light btn-sm rounded-pill px-3">
-                    <i class="fa-solid fa-file-lines me-1"></i> Buka Laporan Pengembangan
-                </a>
                 <button onclick="downloadAllWordDoc()" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
                     <i class="fa-solid fa-file-word me-1"></i> Download File Word (.doc) Lengkap
                 </button>
@@ -2545,9 +2542,6 @@ erDiagram
         <button onclick="window.print()" class="btn btn-primary btn-action-float text-white">
             <i class="fa-solid fa-print me-1"></i> Cetak / PDF
         </button>
-        <a href="{{ url('/laporan-pengembangan') }}" class="btn btn-dark btn-action-float text-white">
-            <i class="fa-solid fa-arrow-left me-1"></i> Laporan Pengembangan
-        </a>
     </div>
 
     <!-- JAVASCRIPT LOGIC -->

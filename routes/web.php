@@ -48,14 +48,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [WebsiteBerandaController::class, 'view']);
 Route::get('/sitemap.xml', [WebsiteSitemapController::class, 'index'])->name('website.sitemap');
-Route::get('/laporan-pengembangan', function () {
-    $reportPath = storage_path('app/laporan_pengembangan.md');
-    if (!file_exists($reportPath)) {
-        $reportPath = 'C:\\Users\\sahru\\.gemini\\antigravity-ide\\brain\\90fa84ef-bf79-4844-9caf-933649965d73\\Laporan_Pengembangan_Database_dan_Aplikasi_Balatkop.md';
-    }
-    $content = file_exists($reportPath) ? file_get_contents($reportPath) : '';
-    return view('laporan-pengembangan', compact('content'));
-});
+// Nonaktifkan halaman laporan pengembangan
+// Route::get('/laporan-pengembangan', function () {
+//     $reportPath = storage_path('app/laporan_pengembangan.md');
+//     if (!file_exists($reportPath)) {
+//         $reportPath = 'C:\\Users\\sahru\\.gemini\\antigravity-ide\\brain\\90fa84ef-bf79-4844-9caf-933649965d73\\Laporan_Pengembangan_Database_dan_Aplikasi_Balatkop.md';
+//     }
+//     $content = file_exists($reportPath) ? file_get_contents($reportPath) : '';
+//     return view('laporan-pengembangan', compact('content'));
+// });
 Route::get('/laporan-relasi-tabel', function () {
     return view('laporan-relasi-tabel');
 })->name('laporan.relasi-tabel');
