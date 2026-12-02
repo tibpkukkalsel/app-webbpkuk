@@ -17,11 +17,11 @@
 
         $galleryList = [];
         if ($post->galeri && $post->galeri->count() > 0) {
-            foreach ($post->galeri->take(8) as $index => $gal) {
+            $totalGal = $post->galeri->count();
+            foreach ($post->galeri as $index => $gal) {
                 $galleryList[] = [
                     'src' => asset('storage/post/galeri/' . $gal->gambar),
-                    'caption' =>
-                        'Foto ' . ($index + 1) . ' dari ' . min($post->galeri->count(), 8) . ' - ' . e($post->judul),
+                    'caption' => 'Foto ' . ($index + 1) . ' dari ' . $totalGal . ' - ' . e($post->judul),
                 ];
             }
         }
@@ -32,7 +32,7 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house me-1"></i> BERANDA</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <a href="{{ url('/informasi') }}">INFORMASI</a>
                 <span class="separator">/</span>
@@ -151,16 +151,11 @@
                                         $galImgUrl = asset('storage/post/galeri/' . $gal->gambar);
                                     @endphp
                                     <div class="gallery-photo-card" onclick="openPhotoLightboxByIndex({{ $galIndex }})"
-                                        title="Klik untuk memperbesar">
+                                        title="Klik untuk melihat foto">
                                         <img src="{{ $galImgUrl }}" alt="Foto Galeri {{ $loop->iteration }}"
                                             loading="lazy">
                                         <div class="gallery-photo-overlay">
-                                            <div class="zoom-icon-box">
-                                                <i class="fa-solid fa-magnifying-glass-plus"></i>
-                                            </div>
-                                        </div>
-                                        <div class="photo-icon-badge">
-                                            <i class="fa-regular fa-image"></i>
+                                            <i class="fa-solid fa-magnifying-glass-plus"></i>
                                         </div>
                                     </div>
                                 @endforeach
@@ -169,37 +164,43 @@
                     @endif
 
 
-                    <!-- 6. TOMBOL SHARE (WHATSAPP, FB, IG, SALIN LINK) -->
-
+                    <!-- 6. TOMBOL SHARE (WHATSAPP, FACEBOOK, INSTAGRAM, SALIN LINK) -->
                     <div class="detail-share-section">
-                        <span class="share-title"><i class="fa-solid fa-share-nodes me-2 text-blue"></i> Bagikan
-                            Informasi:</span>
-                        <div class="share-buttons-wrap">
+                        <h3 class="share-heading">Bagikan</h3>
+                        <div class="share-buttons-row">
                             @php
                                 $shareUrl = url()->current();
                                 $waText = rawurlencode($post->judul . "\n" . $shareUrl);
-                                $fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' . urlencode($shareUrl);
                                 $waUrl = 'https://api.whatsapp.com/send?text=' . $waText;
+                                $fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' . urlencode($shareUrl);
                             @endphp
                             <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer"
-                                class="btn-share share-wa" title="Bagikan ke WhatsApp">
-                                <i class="fa-brands fa-whatsapp me-2"></i>
-                                <span>WhatsApp</span>
+                                class="btn-share-box" title="Bagikan ke WhatsApp">
+                                <span class="share-box-icon">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </span>
+                                <span class="share-box-label">WhatsApp</span>
                             </a>
                             <a href="{{ $fbUrl }}" target="_blank" rel="noopener noreferrer"
-                                class="btn-share share-fb" title="Bagikan ke Facebook">
-                                <i class="fa-brands fa-facebook-f me-2"></i>
-                                <span>Facebook</span>
+                                class="btn-share-box" title="Bagikan ke Facebook">
+                                <span class="share-box-icon">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </span>
+                                <span class="share-box-label">Facebook</span>
                             </a>
-                            <button type="button" class="btn-share share-ig" id="btnShareIg"
+                            <button type="button" class="btn-share-box" id="btnShareIg"
                                 onclick="shareToInstagram('{{ $shareUrl }}')" title="Bagikan ke Instagram">
-                                <i class="fa-brands fa-instagram me-2"></i>
-                                <span>Instagram</span>
+                                <span class="share-box-icon">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </span>
+                                <span class="share-box-label">Instagram</span>
                             </button>
-                            <button type="button" class="btn-share share-copy" id="btnCopyLink"
+                            <button type="button" class="btn-share-box" id="btnCopyLink"
                                 onclick="copyShareLink('{{ $shareUrl }}')" title="Salin Tautan">
-                                <i class="fa-solid fa-link me-2" id="copyBtnIcon"></i>
-                                <span id="copyBtnText">Salin Link</span>
+                                <span class="share-box-icon">
+                                    <i class="fa-solid fa-link" id="copyBtnIcon"></i>
+                                </span>
+                                <span class="share-box-label" id="copyBtnText">Salin Link</span>
                             </button>
                         </div>
                     </div>
@@ -213,7 +214,6 @@
                     <div class="sidebar-widget-card">
                         <div class="widget-header">
                             <h3 class="widget-header-title">
-                                <i class="fa-solid fa-newspaper text-blue ms-1 me-3"></i>
                                 <span>Informasi Terbaru</span>
                             </h3>
                         </div>
@@ -224,12 +224,6 @@
                                         $lpThumb = $lp->thumbnail
                                             ? asset('storage/post/thumbnail/' . $lp->thumbnail)
                                             : null;
-                                        $lpJenisIcon = 'fa-solid fa-newspaper';
-                                        if (in_array(strtolower($lp->jenis ?? ''), ['tips', 'info'])) {
-                                            $lpJenisIcon = 'fa-solid fa-lightbulb';
-                                        } elseif (strtolower($lp->jenis ?? '') === 'artikel') {
-                                            $lpJenisIcon = 'fa-solid fa-file-pen';
-                                        }
                                     @endphp
                                     <a href="{{ route('website.informasi.detail', $lp->slug ?? $lp->id_post) }}"
                                         class="latest-info-item">
@@ -239,13 +233,12 @@
                                                     loading="lazy">
                                             @else
                                                 <div class="latest-thumb-placeholder">
-                                                    <i class="{{ $lpJenisIcon }}"></i>
+                                                    <span>INFO</span>
                                                 </div>
                                             @endif
                                         </div>
                                         <div class="latest-info-details">
                                             <span class="latest-info-meta">
-                                                <i class="fa-regular fa-calendar-days me-2"></i>
                                                 {{ $lp->created_at ? $lp->created_at->format('d') . ' ' . bulan_indo($lp->created_at) . ' ' . $lp->created_at->format('Y') : '-' }}
                                             </span>
                                             <h4 class="latest-info-title">{{ Str::limit($lp->judul, 50) }}</h4>
@@ -259,16 +252,14 @@
                         <div class="widget-footer text-center">
                             <a href="{{ url('/informasi') }}" class="btn-sidebar-more">
                                 <span>Lihat Semua Informasi</span>
-                                <i class="fa-solid fa-arrow-right ms-2"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- WIDGET 2: POPULER TAG YANG SERING DIGUNAKAN (MAKSIMAL 6 - 2 KOLOM) -->
+                    <!-- WIDGET 2: POPULER TAG YANG SERING DIGUNAKAN -->
                     <div class="sidebar-widget-card mt-4">
                         <div class="widget-header">
                             <h3 class="widget-header-title">
-                                <i class="fa-solid fa-fire text-amber ms-1 me-3"></i>
                                 <span>Tag Populer</span>
                             </h3>
                         </div>
@@ -279,7 +270,7 @@
                             <div class="popular-tags-grid">
                                 @forelse ($popularHashtags->take(6) as $tag)
                                     <a href="{{ url('/informasi?q=' . urlencode($tag->hashtag)) }}"
-                                        class="popular-tag-item" data-tooltip="#{{ $tag->hashtag }}"
+                                        class="popular-tag-item"
                                         title="#{{ $tag->hashtag }} ({{ $tag->posts_count }} postingan)">
                                         <span class="tag-label-wrap">
                                             <span class="tag-hash">#</span><span
@@ -288,7 +279,16 @@
                                         <span class="tag-count-badge">{{ $tag->posts_count }}</span>
                                     </a>
                                 @empty
-                                    <div class="sidebar-empty-text">Belum ada tag populer.</div>
+                                    @php
+                                        $defaultPlaceholderTags = ['Balatkop', 'Koperasi', 'UMKM', 'Pelatihan', 'Kalsel', 'Informasi'];
+                                    @endphp
+                                    @foreach ($defaultPlaceholderTags as $pTag)
+                                        <a href="{{ url('/informasi?q=' . urlencode($pTag)) }}" class="popular-tag-item">
+                                            <span class="tag-label-wrap">
+                                                <span class="tag-hash">#</span><span class="tag-name">{{ $pTag }}</span>
+                                            </span>
+                                        </a>
+                                    @endforeach
                                 @endforelse
                             </div>
                         </div>
@@ -326,12 +326,6 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- TOAST NOTIFICATION COPY LINK -->
-    <div class="toast-copy-notify" id="toastCopyNotify">
-        <i class="fa-solid fa-circle-check text-green me-2"></i>
-        <span>Tautan berhasil disalin ke papan klip!</span>
     </div>
 @endsection
 
@@ -436,23 +430,15 @@
         }
 
         function showCopyToast() {
-            const toast = document.getElementById('toastCopyNotify');
             const copyBtnText = document.getElementById('copyBtnText');
             const copyBtnIcon = document.getElementById('copyBtnIcon');
 
             if (copyBtnText && copyBtnIcon) {
                 copyBtnText.textContent = 'Tersalin!';
-                copyBtnIcon.className = 'fa-solid fa-check text-green me-2';
+                copyBtnIcon.className = 'fa-solid fa-check';
                 setTimeout(() => {
                     copyBtnText.textContent = 'Salin Link';
-                    copyBtnIcon.className = 'fa-solid fa-link me-2';
-                }, 3000);
-            }
-
-            if (toast) {
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
+                    copyBtnIcon.className = 'fa-solid fa-link';
                 }, 3000);
             }
         }

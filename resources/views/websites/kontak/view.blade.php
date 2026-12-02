@@ -1,6 +1,6 @@
 @extends('layouts.websites')
 
-@section('title', 'Kontak & Helpdesk - Balatkop UKM Kalsel')
+@section('title', 'Kontak & Helpdesk - Balatkop-uk Kalsel')
 
 @section('content')
     <!-- DEDICATED KONTAK CSS -->
@@ -12,7 +12,7 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> BERANDA</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <span class="current">KONTAK & HELPDESK</span>
             </div>
@@ -22,319 +22,225 @@
 
     <!-- MAIN SECTION WITH DEDICATED KONTAK GRID -->
     <section class="kt-page-wrapper">
+        <!-- SASIRANGAN PATTERN BACKGROUND (SEPERTI PADA HALAMAN BERANDA) -->
+        <div class="sasirangan-bg" aria-hidden="true"></div>
+
         <div class="kt-container">
-            <div class="kt-grid-layout">
+            <div class="kt-card-wrapper">
 
-                <!-- LEFT SIDEBAR: CONTACT INFO -->
-                <aside class="kt-sidebar">
-                    @php
-                        $teleponItem = isset($identitas)
-                            ? $identitas->firstWhere('nama', 'Telepon') ??
-                                ($identitas->firstWhere('nama', 'No Telepon') ??
-                                    $identitas->firstWhere('nama', 'Telepon Kantor'))
-                            : null;
-                        $teleponNum = $teleponItem?->keterangan ?? '(0511) 4707559';
-                        $teleponLink = $teleponItem?->link ?: 'tel:' . preg_replace('/[^0-9\+]/', '', $teleponNum);
+                <!-- SASIRANGAN MOTIF WATERMARK INSIDE CARD -->
+                <div class="kt-card-sasirangan" aria-hidden="true"></div>
 
-                        $waItem = isset($identitas)
-                            ? $identitas->firstWhere('nama', 'Telepon(WA)') ??
-                                ($identitas->firstWhere('nama', 'Telepon (WA)') ??
-                                    ($identitas->firstWhere('nama', 'Telepon WA') ??
-                                        ($identitas->firstWhere('nama', 'WhatsApp') ??
-                                            ($identitas->firstWhere('nama', 'WA') ??
-                                                $identitas->firstWhere('nama', 'No WA')))))
-                            : null;
-                        $waNum = $waItem?->keterangan ?? '08123456789';
-                        $waClean = preg_replace('/[^0-9]/', '', $waNum);
-                        if (str_starts_with($waClean, '0')) {
-                            $waClean = '62' . substr($waClean, 1);
-                        }
-                        $waLink = $waItem?->link ?: 'https://wa.me/' . $waClean;
+                @php
+                    // WhatsApp
+                    $waItem = $identitas?->firstWhere('nama', 'Telepon(WA)');
+                    $waNum = $waItem?->keterangan ?? '08001001001';
+                    $waClean = preg_replace('/[^0-9]/', '', $waNum);
+                    if (str_starts_with($waClean, '0')) {
+                        $waClean = '62' . substr($waClean, 1);
+                    }
+                    $waLink = $waItem?->link ?: 'https://wa.me/' . $waClean;
 
-                        $emailItem = isset($identitas) ? $identitas->firstWhere('nama', 'Email') : null;
-                        $emailAddr = $emailItem?->keterangan ?? 'bpkuk.provkalsel@gmail.com';
+                    // Telepon
+                    $teleponItem = $identitas?->firstWhere('nama', 'Telepon');
+                    $teleponNum = $teleponItem?->keterangan ?? '(0511) 4707559';
+                    $teleponLink = $teleponItem?->link ?: 'tel:' . preg_replace('/[^0-9\+]/', '', $teleponNum);
 
-                        $alamatItem = isset($identitas) ? $identitas->firstWhere('nama', 'Alamat') : null;
-                        $alamatText =
-                            $alamatItem?->keterangan ??
-                            'Jl. Ahmad Yani KM. 18.200 Kec. Liang Anggang Kota Banjarbaru, Kalimantan Selatan 70722';
-                        $mapsLink = $alamatItem?->link ?? 'https://maps.google.com/?q=' . urlencode($alamatText);
+                    // Email
+                    $emailItem = $identitas?->firstWhere('nama', 'Email');
+                    $emailAddr = $emailItem?->keterangan ?? 'bpkuk.provkalsel@gmail.com';
 
-                        $instaItem = isset($identitas)
-                            ? $identitas->firstWhere('nama', 'Instagram') ?? $identitas->firstWhere('nama', 'instagram')
-                            : null;
-                        $instaHandle = $instaItem?->keterangan ?? '@balatkop.provkalsel';
-                        $instaLink = $instaItem?->link ?: 'https://www.instagram.com/balatkop.provkalsel/';
+                    // Instagram
+                    $igItem = $identitas?->firstWhere('nama', 'Instagram');
+                    $igHandle = $igItem?->keterangan ?? '@balatkop.kalselprov';
+                    $igLink = $igItem?->link ?: 'https://www.instagram.com/' . ltrim($igHandle, '@');
 
-                        $ytItem = isset($identitas)
-                            ? $identitas->firstWhere('nama', 'Youtube') ??
-                                ($identitas->firstWhere('nama', 'YouTube') ?? $identitas->firstWhere('nama', 'youtube'))
-                            : null;
-                        $ytHandle = $ytItem?->keterangan ?? 'Balatkop UKM Kalsel';
-                        $ytLink = $ytItem?->link ?: 'https://www.youtube.com/@balatkopkalsel';
-                    @endphp
+                    // Alamat & Google Maps Link
+                    $alamatItem = $identitas?->firstWhere('nama', 'Alamat');
+                    $alamatText = $alamatItem?->keterangan ?? 'Jl. Ahmad Yani KM. 18.200 Kec. Liang Anggang Kota Banjarbaru';
+                    $mapsLink = $alamatItem?->link ?: 'https://maps.google.com/?q=' . urlencode($alamatText);
+                @endphp
 
-                    <!-- INFORMASI KANTOR CARD -->
-                    <div class="kt-card" id="info-kontak-section">
-                        <div class="kt-sidebar-nav-title mb-3">
-                            <i class="fa-solid fa-building me-1"></i> Kontak Resmi
-                        </div>
+                <div class="kt-layout-grid">
 
-                        <div class="kt-info-group">
-                            <!-- TELEPON KANTOR -->
-                            @if ($teleponNum)
-                                <div class="kt-info-item">
-                                    <div class="kt-info-icon icon-phone"
-                                        style="background: rgba(14, 165, 233, 0.12); color: #0284c7;">
-                                        <i class="fa-solid fa-phone"></i>
-                                    </div>
-                                    <div class="kt-info-content">
-                                        <span class="kt-info-label">Telepon Kantor</span>
-                                        <a href="{{ $teleponLink }}" class="kt-info-val-link text-primary">
-                                            {{ $teleponNum }}
-                                        </a>
-                                    </div>
+                    <!-- LEFT COLUMN: OFFICE INFO -->
+                    <div class="kt-info-column">
+                        <h2 class="kt-office-title">Kantor Balatkop-UK Kalimantan Selatan</h2>
+
+                        <!-- 2x2 CONTACT ITEMS GRID (WHATSAPP, TELEPON, EMAIL, INSTAGRAM) -->
+                        <div class="kt-office-items-grid">
+                            <!-- 1. WHATSAPP -->
+                            <div class="kt-office-item">
+                                <div class="kt-office-icon">
+                                    <i class="fa-brands fa-whatsapp"></i>
                                 </div>
-                            @endif
-
-                            <!-- TELEPON (WA) -->
-                            @if ($waNum)
-                                <div class="kt-info-item">
-                                    <div class="kt-info-icon icon-wa">
-                                        <i class="fa-brands fa-whatsapp"></i>
-                                    </div>
-                                    <div class="kt-info-content">
-                                        <span class="kt-info-label">Telepon (WA)</span>
-                                        <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer"
-                                            class="kt-info-val-link text-success">
-                                            {{ $waNum }}
-                                        </a>
-                                    </div>
+                                <div class="kt-office-details">
+                                    <span class="kt-detail-label">WHATSAPP :</span>
+                                    <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer"
+                                        class="kt-detail-value">
+                                        {{ $waNum }}
+                                    </a>
                                 </div>
-                            @endif
+                            </div>
 
-                            <!-- EMAIL RESMI -->
-                            <div class="kt-info-item">
-                                <div class="kt-info-icon icon-mail">
+                            <!-- 2. TELEPON -->
+                            <div class="kt-office-item">
+                                <div class="kt-office-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div class="kt-office-details">
+                                    <span class="kt-detail-label">TELEPON :</span>
+                                    <a href="{{ $teleponLink }}" class="kt-detail-value">
+                                        {{ $teleponNum }}
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 3. EMAIL -->
+                            <div class="kt-office-item">
+                                <div class="kt-office-icon">
                                     <i class="fa-regular fa-envelope"></i>
                                 </div>
-                                <div class="kt-info-content">
-                                    <span class="kt-info-label">Email Resmi</span>
-                                    <a href="mailto:{{ $emailAddr }}" class="kt-info-val-link">
+                                <div class="kt-office-details">
+                                    <span class="kt-detail-label">E-MAIL :</span>
+                                    <a href="mailto:{{ $emailAddr }}" class="kt-detail-value">
                                         {{ $emailAddr }}
                                     </a>
                                 </div>
                             </div>
 
-                            <!-- ALAMAT (KLIK BUKA GOOGLE MAPS) -->
-                            <div class="kt-info-item">
-                                <div class="kt-info-icon icon-loc">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                </div>
-                                <div class="kt-info-content">
-                                    <div class="d-flex align-items-center justify-content-between">
-                                        <span class="kt-info-label">Alamat Kantor</span>
-                                        <span class="kt-maps-badge">Maps ↗</span>
-                                    </div>
-                                    <a href="{{ $mapsLink }}" target="_blank" rel="noopener noreferrer"
-                                        class="kt-info-val-link">
-                                        {{ $alamatText }}
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- WAKTU PELAYANAN -->
-                            <div class="kt-info-item">
-                                <div class="kt-info-icon icon-time">
-                                    <i class="fa-regular fa-clock"></i>
-                                </div>
-                                <div class="kt-info-content">
-                                    <span class="kt-info-label">Waktu Pelayanan</span>
-                                    <span class="kt-info-val-text">
-                                        Senin - Jumat: 08.00 - 16.00 WITA
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- MEDIA SOSIAL CARD -->
-                    <div class="kt-card" id="media-sosial-section">
-                        <div class="kt-sidebar-nav-title mb-3">
-                            <i class="fa-solid fa-share-nodes me-1"></i> Media Sosial Resmi
-                        </div>
-
-                        <div class="kt-info-group">
-                            <!-- INSTAGRAM -->
-                            <div class="kt-info-item">
-                                <div class="kt-info-icon icon-ig">
+                            <!-- 4. INSTAGRAM -->
+                            <div class="kt-office-item">
+                                <div class="kt-office-icon">
                                     <i class="fa-brands fa-instagram"></i>
                                 </div>
-                                <div class="kt-info-content">
-                                    <span class="kt-info-label">Instagram</span>
-                                    <a href="{{ $instaLink }}" target="_blank" rel="noopener noreferrer"
-                                        class="kt-info-val-link">
-                                        {{ $instaHandle }}
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- YOUTUBE -->
-                            <div class="kt-info-item">
-                                <div class="kt-info-icon icon-yt">
-                                    <i class="fa-brands fa-youtube"></i>
-                                </div>
-                                <div class="kt-info-content">
-                                    <span class="kt-info-label">YouTube</span>
-                                    <a href="{{ $ytLink }}" target="_blank" rel="noopener noreferrer"
-                                        class="kt-info-val-link">
-                                        {{ $ytHandle }}
+                                <div class="kt-office-details">
+                                    <span class="kt-detail-label">INSTAGRAM :</span>
+                                    <a href="{{ $igLink }}" target="_blank" rel="noopener noreferrer"
+                                        class="kt-detail-value">
+                                        {{ $igHandle }}
                                     </a>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                </aside>
-
-                <!-- RIGHT MAIN CONTENT CARD -->
-                <main class="kt-main-card" id="form-kontak-section">
-
-                    <!-- HERO HEADER CARD -->
-                    <div class="kt-hero-header">
-                        <div class="kt-hero-left">
-                            <div class="kt-hero-icon">
-                                <i class="fa-solid fa-headset"></i>
-                            </div>
-                            <div>
-                                <div class="kt-hero-sub">Helpdesk & Pengaduan Resmi</div>
-                                <h2 class="kt-hero-title">Formulir Pesan & Hubungi Kami</h2>
-                            </div>
+                        <!-- ALAMAT BALAI (DENGAN TAUTAN GOOGLE MAPS DARI DATABASE) -->
+                        <div class="kt-map-link-wrap">
+                            <a href="{{ $mapsLink }}" target="_blank" rel="noopener noreferrer" class="kt-map-link-btn"
+                                title="Buka Lokasi di Google Maps">
+                                <span class="kt-map-circle-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </span>
+                                <div class="kt-map-address-wrap">
+                                    <span class="kt-detail-label">ALAMAT :</span>
+                                    <span class="kt-map-link-text">{{ $alamatText }}</span>
+                                </div>
+                                <span class="kt-map-link-line">&mdash;</span>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- FORM CONTENT -->
-                    <div class="kt-form-title">
-                        <i class="fa-solid fa-envelope-open-text text-primary"></i> Kirim Pesan atau Pertanyaan Anda
-                    </div>
-                    <p class="kt-form-desc">
-                        Silakan lengkapi formulir pesan di bawah ini. Balasan resmi dari Admin Helpdesk Balai Pelatihan
-                        Koperasi dan Usaha Kecil Provinsi Kalimantan Selatan
-                        akan dikirimkan langsung ke alamat email Anda.
-                    </p>
+                    <!-- RIGHT COLUMN: CONTACT FORM -->
+                    <div class="kt-form-column">
 
-                    @if (session('success_kontak'))
-                        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                        <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                Swal.fire({
-                                    title: 'Pesan Berhasil Terkirim!',
-                                    text: "{{ session('success_kontak') }}",
-                                    icon: 'success',
-                                    confirmButtonText: 'Selesai & Terima Kasih',
-                                    confirmButtonColor: '#0284c7',
-                                    allowOutsideClick: true,
-                                    customClass: {
-                                        popup: 'rounded-4 shadow-lg'
-                                    }
+                        @if (session('success_kontak'))
+                            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    Swal.fire({
+                                        title: 'Pesan Berhasil Terkirim!',
+                                        text: "{{ session('success_kontak') }}",
+                                        icon: 'success',
+                                        confirmButtonText: 'Selesai & Terima Kasih',
+                                        confirmButtonColor: '#1d72e7',
+                                        allowOutsideClick: true,
+                                        customClass: {
+                                            popup: 'rounded-4 shadow-lg'
+                                        }
+                                    });
                                 });
-                            });
-                        </script>
-                    @endif
+                            </script>
+                        @endif
 
-                    @if (isset($errors) && $errors->any())
-                        <div class="kt-alert-danger">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                            <div>
-                                <strong>Pengiriman Gagal!</strong>
-                                <div>Mohon periksa kembali form pengisian Anda di bawah ini.</div>
+                        @if (isset($errors) && $errors->any())
+                            <div class="kt-alert-danger mb-4">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <div>
+                                    <strong>Pengiriman Gagal!</strong>
+                                    <div>Mohon periksa kembali form pengisian Anda di bawah ini.</div>
+                                </div>
                             </div>
-                        </div>
-                    @endif
+                        @endif
 
-                    <form action="{{ route('website.kontak.kirim') }}" method="POST" id="formKontakPublic">
-                        @csrf
+                        <form action="{{ route('website.kontak.kirim') }}" method="POST" id="formKontakPublic">
+                            @csrf
 
-                        <!-- HONEYPOT HIDDEN FIELD FOR ANTI-BOT / ANTI-SPAM PROTECTION -->
-                        <div style="display:none !important; opacity:0; position:absolute; left:-9999px;"
-                            aria-hidden="true">
-                            <input type="text" name="fax_hp" tabindex="-1" autocomplete="off"
-                                placeholder="Leave empty">
-                        </div>
-
-                        <!-- ROW 1: NAMA & EMAIL -->
-                        <div class="kt-form-row">
-                            <div class="kt-form-group">
-                                <label for="nama" class="kt-label">Nama Lengkap <span class="kt-req">*</span></label>
-                                <input type="text" name="nama" id="nama"
-                                    class="kt-input @error('nama') is-invalid @enderror"
-                                    placeholder="Masukkan nama lengkap Anda" value="{{ old('nama') }}" required>
-                                @error('nama')
-                                    <div class="kt-error">{{ $message }}</div>
-                                @enderror
+                            <!-- HONEYPOT HIDDEN FIELD FOR ANTI-BOT / ANTI-SPAM PROTECTION -->
+                            <div style="display:none !important; opacity:0; position:absolute; left:-9999px;"
+                                aria-hidden="true">
+                                <input type="text" name="fax_hp" tabindex="-1" autocomplete="off"
+                                    placeholder="Leave empty">
                             </div>
 
-                            <div class="kt-form-group">
-                                <label for="email" class="kt-label">Alamat Email Aktif <span
-                                        class="kt-req">*</span></label>
-                                <input type="email" name="email" id="email"
-                                    class="kt-input @error('email') is-invalid @enderror" placeholder="contoh@gmail.com"
-                                    value="{{ old('email') }}" required>
-                                @error('email')
-                                    <div class="kt-error">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
+                            <!-- ROW 1: NAMA LENGKAP & EMAIL -->
+                            <div class="kt-form-row">
+                                <div class="kt-form-group">
+                                    <label for="nama" class="kt-form-label">Nama Lengkap</label>
+                                    <input type="text" name="nama" id="nama"
+                                        class="kt-form-input @error('nama') is-invalid @enderror" placeholder="Nama Anda"
+                                        value="{{ old('nama') }}" required>
+                                    @error('nama')
+                                        <div class="kt-form-error">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
-                        <!-- ROW 2: TELEPON & SUBJEK -->
-                        <div class="kt-form-row">
-                            <div class="kt-form-group">
-                                <label for="telepon" class="kt-label">Nomor HP / WhatsApp</label>
-                                <input type="text" name="telepon" id="telepon" inputmode="numeric"
-                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                                    class="kt-input @error('telepon') is-invalid @enderror" placeholder="081234567890"
-                                    value="{{ old('telepon') }}">
-                                @error('telepon')
-                                    <div class="kt-error">{{ $message }}</div>
-                                @enderror
+                                <div class="kt-form-group">
+                                    <label for="email" class="kt-form-label">Email</label>
+                                    <input type="email" name="email" id="email"
+                                        class="kt-form-input @error('email') is-invalid @enderror"
+                                        placeholder="user@mail.com" value="{{ old('email') }}" required>
+                                    @error('email')
+                                        <div class="kt-form-error">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
 
+                            <!-- ROW 2: SUBYEK -->
                             <div class="kt-form-group">
-                                <label for="subjek" class="kt-label">Subjek Pesan <span class="kt-req">*</span></label>
+                                <label for="subjek" class="kt-form-label">Subyek</label>
                                 <input type="text" name="subjek" id="subjek"
-                                    class="kt-input @error('subjek') is-invalid @enderror"
-                                    placeholder="Topik / Judul Pertanyaan Anda" value="{{ old('subjek') }}" required>
+                                    class="kt-form-input @error('subjek') is-invalid @enderror"
+                                    placeholder="Subjek (Opsional)" value="{{ old('subjek') }}">
                                 @error('subjek')
-                                    <div class="kt-error">{{ $message }}</div>
+                                    <div class="kt-form-error">{{ $message }}</div>
                                 @enderror
                             </div>
-                        </div>
 
-                        <!-- ROW 3: PESAN TEXTAREA -->
-                        <div class="kt-form-group">
-                            <label for="pesan" class="kt-label">Isi Pesan / Pertanyaan <span
-                                    class="kt-req">*</span></label>
-                            <textarea name="pesan" id="pesan" rows="5" class="kt-input @error('pesan') is-invalid @enderror"
-                                placeholder="Tuliskan pertanyaan, saran, atau permohonan informasi Anda di sini..." required>{{ old('pesan') }}</textarea>
-                            @error('pesan')
-                                <div class="kt-error">{{ $message }}</div>
-                            @enderror
-                        </div>
+                            <!-- ROW 3: PESAN -->
+                            <div class="kt-form-group">
+                                <label for="pesan" class="kt-form-label">Pesan</label>
+                                <textarea name="pesan" id="pesan" rows="4"
+                                    class="kt-form-input kt-form-textarea @error('pesan') is-invalid @enderror" placeholder="Tulis pesan Anda disini"
+                                    required>{{ old('pesan') }}</textarea>
+                                @error('pesan')
+                                    <div class="kt-form-error">{{ $message }}</div>
+                                @enderror
+                            </div>
 
-                        <!-- SUBMIT BUTTON WITH SPINNER ANIMATION -->
-                        <div class="kt-form-actions">
-                            <button type="submit" class="kt-btn-submit" id="btnSubmitKontak">
-                                <span id="btnSubmitText">
-                                    <i class="fa-regular fa-paper-plane me-1"></i> Kirim Pesan Online
-                                </span>
-                                <span id="btnSubmitLoading" style="display: none;">
-                                    <i class="fa-solid fa-circle-notch fa-spin"></i> Mengirim Pesan...
-                                </span>
-                            </button>
-                        </div>
-                    </form>
+                            <!-- SUBMIT BUTTON (FULL WIDTH AS SHOWN IN REFERENCE) -->
+                            <div class="kt-form-submit-wrap">
+                                <button type="submit" class="kt-btn-submit-ref" id="btnSubmitKontak">
+                                    <span id="btnSubmitText">KIRIM PESAN</span>
+                                    <span id="btnSubmitLoading" style="display: none;">
+                                        <i class="fa-solid fa-circle-notch fa-spin"></i> MENGIRIM PESAN...
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
 
-                </main>
+                    </div>
+
+                </div>
 
             </div>
         </div>
@@ -364,7 +270,7 @@
                     if (typeof Swal !== 'undefined') {
                         Swal.fire({
                             title: 'Mengirim Pesan...',
-                            text: 'Mohon tunggu sebentar, pesan Anda sedang dikirimkan ke Admin Helpdesk Balatkop Kalsel.',
+                            text: 'Mohon tunggu sebentar, pesan Anda sedang dikirimkan ke Admin Helpdesk Balatkop-UK Kalsel.',
                             allowOutsideClick: false,
                             allowEscapeKey: false,
                             showConfirmButton: false,

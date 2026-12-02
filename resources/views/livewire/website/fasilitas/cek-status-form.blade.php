@@ -1,17 +1,9 @@
 <div id="cek-status-top">
 
-    <!-- HERO HEADER -->
-    <div class="catalog-hero-header mb-4">
-        <div class="catalog-hero-left">
-            <div class="catalog-hero-icon-box"
-                style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0284c7;">
-                <i class="fa-solid fa-magnifying-glass-location"></i>
-            </div>
-            <div>
-                <span class="catalog-hero-subtitle" style="color: #0284c7;">Lacak Real-Time</span>
-                <h2 class="catalog-hero-title">Cek Status Pemesanan Fasilitas</h2>
-            </div>
-        </div>
+    <!-- PAGE HEADER -->
+    <div class="fasilitas-page-header">
+        <span class="fasilitas-page-subtitle">Layanan Pelacakan Status</span>
+        <h2 class="fasilitas-page-title">Cek Status Booking Fasilitas</h2>
     </div>
 
     <!-- SEARCH FORM CARD (Hidden when search results are found) -->
@@ -23,11 +15,11 @@
                     <input type="text" wire:model="fax_hp" tabindex="-1" autocomplete="off" placeholder="Leave empty">
                 </div>
 
-                <h3 class="form-section-title mb-2">
+                <h3 class="form-section-title">
                     Verifikasi Pemesanan Anda
                 </h3>
-                <p class="form-section-desc mb-3">
-                    Masukkan <strong>Nomor Booking</strong> resmi dan salah satu data verifikasi —
+                <p class="form-section-desc">
+                    Masukkan <strong>Nomor Booking</strong> resmi dan salah satu data verifikasi &mdash;
                     <strong>NIK KTP</strong>, <strong>Nomor WhatsApp</strong>, atau <strong>Email</strong>
                     yang Anda daftarkan saat pemesanan.
                 </p>
@@ -37,7 +29,7 @@
                         <label class="form-item-label">Nomor Booking Resmi <span class="text-red">*</span></label>
                         <input type="text" class="form-item-input @error('nomor_booking') is-invalid @enderror"
                             placeholder="Contoh: BK-20260801-0001" wire:model="nomor_booking"
-                            style="font-family: 'Courier New', monospace; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">
+                            style="text-transform: uppercase; letter-spacing: 0.04em;">
                         @error('nomor_booking')
                             <span class="form-error-msg">{{ $message }}</span>
                         @enderror
@@ -55,12 +47,12 @@
 
                 <div class="d-flex align-items-center gap-3 mt-4">
                     <button type="submit" class="btn-pesan-primary" wire:loading.attr="disabled">
-                        <span wire:loading.remove><i class="fa-solid fa-magnifying-glass me-2"></i> Cari</span>
-                        <span wire:loading><i class="fa-solid fa-spinner fa-spin me-2"></i> Memeriksa Data...</span>
+                        <span wire:loading.remove>Cari Status Booking</span>
+                        <span wire:loading>Memeriksa Data...</span>
                     </button>
                     @if ($searchExecuted)
                         <button type="button" class="btn-pesan-secondary" wire:click="resetCari">
-                            <i class="fa-solid fa-rotate-left me-2"></i> Cari Lagi
+                            Cari Lagi
                         </button>
                     @endif
                 </div>
@@ -70,213 +62,116 @@
 
     {{-- NOT FOUND --}}
     @if ($searchExecuted && $errorMessage)
-        <div class="status-not-found-alert">
-            <div class="status-not-found-icon">
-                <i class="fa-solid fa-circle-xmark"></i>
-            </div>
-            <div>
-                <h5 class="fw-bold mb-1" style="color: #b91c1c;">Data Pemesanan Tidak Ditemukan</h5>
-                <p class="mb-0 text-muted" style="font-size: 0.88rem;">{{ $errorMessage }}</p>
-            </div>
+        <div class="status-not-found-alert mb-4">
+            <h5 class="fw-bold mb-1" style="color: #b91c1c;">Data Pemesanan Tidak Ditemukan</h5>
+            <p class="mb-0 text-muted" style="font-size: 0.88rem;">{{ $errorMessage }}</p>
         </div>
     @endif
 
-    {{-- RESULT INLINE --}}
+    {{-- RESULT INLINE (SIMPLE CLEAN WORDPRESS STYLE) --}}
     @if ($searchExecuted && $foundPemesanId && $foundPemesan)
         @php
-            $stBg = '#fef3c7';
-            $stColor = '#d97706';
-            $stBorder = '#fde68a';
-            $stIcon = 'fa-clock';
-            $stTitle = 'Menunggu Konfirmasi Admin';
-
             $statusLower = strtolower($foundPemesan->status);
+            $stBadgeClass = 'badge-status-pending';
+            $stTitle = 'Menunggu Verifikasi';
 
-            if (in_array($statusLower, ['disetujui', 'diterima', 'approved'])) {
-                $stBg = '#dcfce7';
-                $stColor = '#15803d';
-                $stBorder = '#86efac';
-                $stIcon = 'fa-circle-check';
-                $stTitle = 'Pengajuan Disetujui';
-            } elseif (in_array($statusLower, ['ditolak', 'rejected'])) {
-                $stBg = '#fee2e2';
-                $stColor = '#b91c1c';
-                $stBorder = '#fca5a5';
-                $stIcon = 'fa-circle-xmark';
-                $stTitle = 'Pengajuan Ditolak';
-            } elseif ($statusLower === 'selesai') {
-                $stBg = '#dbeafe';
-                $stColor = '#1d4ed8';
-                $stBorder = '#93c5fd';
-                $stIcon = 'fa-flag-checkered';
-                $stTitle = 'Pemesanan Selesai';
+            if (in_array($statusLower, ['disetujui', 'diterima', 'approved', 'selesai'])) {
+                $stBadgeClass = 'badge-status-approved';
+                $stTitle = 'Disetujui';
+            } elseif (in_array($statusLower, ['dibatalkan', 'ditolak', 'rejected', 'canceled', 'cancelled'])) {
+                $stBadgeClass = 'badge-status-rejected';
+                $stTitle = 'Dibatalkan';
             }
-
-            $step2Done = !in_array($statusLower, ['menunggu konfirmasi', 'menunggu']);
-            $step3Done = in_array($statusLower, ['disetujui', 'diterima', 'approved', 'selesai']);
-            $step3Rej = in_array($statusLower, ['ditolak', 'rejected']);
         @endphp
 
-        <br>
-        {{-- STATUS BADGE --}}
-        <div class="csr-status-banner mt-2 mb-4"
-            style="background: {{ $stBg }}; border: 1.5px solid {{ $stBorder }};">
-            <div class="csr-status-icon" style="color: {{ $stColor }};">
-                <i class="fa-solid {{ $stIcon }}"></i>
-            </div>
-            <div class="csr-status-text">
-                <span class="csr-status-label" style="color: {{ $stColor }};">{{ $stTitle }}</span>
-                <span class="csr-booking-number">{{ $foundPemesan->nomor_booking }}</span>
-            </div>
-            <div class="csr-status-date">
-                Diajukan: {{ \Carbon\Carbon::parse($foundPemesan->created_at)->format('d/m/Y H:i') }} WITA
-            </div>
-        </div>
-
-        <br>
-
-        {{-- STEP TRACKER --}}
-        <div class="csr-tracker-wrap mb-5">
-            {{-- Step 1 --}}
-            <div class="csr-step done">
-                <div class="csr-dot"><i class="fa-solid fa-check"></i></div>
-                <span class="csr-step-label">Pengajuan Dikirim</span>
-            </div>
-            <div class="csr-line {{ $step2Done ? 'done' : '' }}"></div>
-            {{-- Step 2 --}}
-            <div class="csr-step {{ $step2Done ? 'done' : 'pending' }}">
-                <div class="csr-dot">
-                    <i class="fa-solid {{ $step2Done ? 'fa-check' : 'fa-hourglass-half' }}"></i>
+        <div class="booking-form-card mb-5" style="padding: 40px 36px;">
+            <!-- STATUS HEADER BAR -->
+            <div class="status-result-header mb-5">
+                <div class="d-flex align-items-center flex-wrap gap-3 pb-3 border-bottom">
+                    <span class="text-muted" style="font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">NOMOR BOOKING</span>
+                    <strong style="font-size: 1.25rem; color: #0f172a; font-family: monospace; letter-spacing: 0.04em;">{{ $foundPemesan->nomor_booking }}</strong>
+                    <span class="{{ $stBadgeClass }} ms-2">
+                        Status: {{ $stTitle }}
+                    </span>
                 </div>
-                <span class="csr-step-label">Verifikasi Admin</span>
-            </div>
-            <div class="csr-line {{ $step3Done || $step3Rej ? 'done' : '' }}"></div>
-            {{-- Step 3 --}}
-            <div class="csr-step {{ $step3Done ? 'done' : ($step3Rej ? 'rejected' : '') }}">
-                <div class="csr-dot">
-                    <i
-                        class="fa-solid {{ $step3Done ? 'fa-circle-check' : ($step3Rej ? 'fa-circle-xmark' : 'fa-minus') }}"></i>
-                </div>
-                <span class="csr-step-label">Keputusan Akhir</span>
-            </div>
-        </div>
-
-        {{-- CATATAN ADMIN (tampil untuk semua status) --}}
-        @if ($foundPemesan->catatan)
-            @php
-                if ($step3Rej) {
-                    $noteBg = '#fef2f2';
-                    $noteBorder = '#fca5a5';
-                    $noteAccent = '#dc2626';
-                    $noteIcon = 'fa-circle-xmark';
-                    $noteLabel = 'Alasan Penolakan';
-                } elseif ($step3Done) {
-                    $noteBg = '#f0fdf4';
-                    $noteBorder = '#86efac';
-                    $noteAccent = '#16a34a';
-                    $noteIcon = 'fa-circle-check';
-                    $noteLabel = 'Catatan Persetujuan';
-                } elseif ($statusLower === 'selesai') {
-                    $noteBg = '#eff6ff';
-                    $noteBorder = '#93c5fd';
-                    $noteAccent = '#1d4ed8';
-                    $noteIcon = 'fa-flag-checkered';
-                    $noteLabel = 'Catatan Penyelesaian';
-                } else {
-                    $noteBg = '#fffbeb';
-                    $noteBorder = '#fde68a';
-                    $noteAccent = '#d97706';
-                    $noteIcon = 'fa-comment-dots';
-                    $noteLabel = 'Catatan Admin';
-                }
-            @endphp
-            <br>
-            <div class="csr-catatan-box mb-5"
-                style="background: {{ $noteBg }}; border-left: 4px solid {{ $noteAccent }}; border: 1px solid {{ $noteBorder }}; border-left: 4px solid {{ $noteAccent }};">
-                <div class="csr-catatan-body">
-                    <span class="csr-catatan-label" style="color: {{ $noteAccent }};">{{ $noteLabel }}</span>
-                    <p class="csr-catatan-text">{{ $foundPemesan->catatan }}</p>
+                <div class="mt-3 text-muted" style="font-size: 0.88rem;">
+                    Tanggal Pengajuan: <strong>{{ \Carbon\Carbon::parse($foundPemesan->created_at)->format('d/m/Y H:i') }} WITA</strong>
                 </div>
             </div>
-        @endif
 
-        <br>
+            <!-- CATATAN ADMIN (IF ANY) -->
+            @if ($foundPemesan->catatan)
+                <div class="status-admin-note" style="margin-bottom: 48px;">
+                    <strong class="d-block mb-2" style="font-size: 0.85rem; text-transform: uppercase; color: #334155; letter-spacing: 0.05em;">CATATAN ADMIN:</strong>
+                    <p class="mb-0" style="font-size: 0.95rem; color: #1e293b; line-height: 1.6;">{{ $foundPemesan->catatan }}</p>
+                </div>
+            @endif
 
-        {{-- DATA PEMOHON --}}
-        <div class="csr-section-label mb-3">
-            <i class="fa-solid fa-user me-2"></i> Rincian Data Pemohon
-        </div>
-
-
-        <div class="csr-data-grid mb-5">
-            <div class="csr-data-item">
-                <span class="srm-data-label">Nama Pemohon</span>
-                <span class="srm-data-value fw-bold">{{ $foundPemesan->nama_pemohon }}</span>
-            </div>
-            <div class="csr-data-item">
-                <span class="srm-data-label">Instansi / Organisasi</span>
-                <span class="srm-data-value">{{ $foundPemesan->instansi ?: '-' }}</span>
-            </div>
-            <div class="csr-data-item">
-                <span class="srm-data-label">Jadwal Pemakaian</span>
-                <span class="srm-data-value fw-bold">
-                    {{ \Carbon\Carbon::parse($foundPemesan->tanggal_mulai)->format('d/m/Y') }}
-                    &mdash;
-                    {{ \Carbon\Carbon::parse($foundPemesan->tanggal_selesai)->format('d/m/Y') }}
-                </span>
-            </div>
-            <div class="csr-data-item">
-                <span class="srm-data-label">Jam Kegiatan</span>
-                <span class="srm-data-value">{{ $foundPemesan->jam_mulai }} s.d {{ $foundPemesan->jam_selesai }}
-                    WITA</span>
-            </div>
-            <div class="csr-data-item" style="grid-column: 1 / -1;">
-                <span class="srm-data-label">Keperluan / Tujuan</span>
-                <span class="srm-data-value">{{ $foundPemesan->keperluan }}</span>
-            </div>
-        </div>
-
-        <br>
-
-        {{-- FASILITAS TABLE --}}
-        <div class="csr-section-label mb-3">
-            <i class="fa-solid fa-building me-2"></i> Fasilitas yang Dipesan
-        </div>
-
-
-        <div class="summary-table-wrap mb-5">
-            <table class="summary-item-table">
-                <thead>
+            <!-- DATA PEMOHON TABLE -->
+            <h4 class="form-subsection-title" style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 20px;">Rincian Data Pemohon</h4>
+            <div class="receipt-summary-card w-100 ms-0 me-0" style="max-width: 100%; border: 1px solid #cbd5e1; padding: 24px 28px; background: #ffffff; border-radius: 10px; margin-bottom: 48px;">
+                <table class="receipt-table w-100">
                     <tr>
-                        <th style="text-align: center !important;">Nama Fasilitas</th>
-                        <th style="text-align: center !important;">Jumlah Unit</th>
+                        <td style="padding: 10px 0; color: #64748b; width: 190px;">Nama Pemohon</td>
+                        <td style="padding: 10px 0;">: <strong>{{ $foundPemesan->nama_pemohon }}</strong></td>
                     </tr>
-                </thead>
-                <tbody>
-                    @forelse ($foundPemesan->details as $dt)
-                        <tr>
-                            <td style="text-align: center !important;"><strong>{{ $dt->fasilitas ? $dt->fasilitas->nama : 'Fasilitas' }}</strong></td>
-                            <td style="text-align: center !important;">{{ $dt->jumlah }} Unit</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="2" style="text-align: center !important;" class="text-muted py-3">
-                                <i class="fa-solid fa-inbox me-2"></i> Tidak ada detail fasilitas
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+                    <tr>
+                        <td style="padding: 10px 0; color: #64748b;">Instansi / Organisasi</td>
+                        <td style="padding: 10px 0;">: {{ $foundPemesan->instansi ?: '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px 0; color: #64748b;">Jadwal Pemakaian</td>
+                        <td style="padding: 10px 0;">: <strong>{{ \Carbon\Carbon::parse($foundPemesan->tanggal_mulai)->format('d/m/Y') }} s.d
+                                {{ \Carbon\Carbon::parse($foundPemesan->tanggal_selesai)->format('d/m/Y') }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px 0; color: #64748b;">Jam Kegiatan</td>
+                        <td style="padding: 10px 0;">: {{ $foundPemesan->jam_mulai ?: '08:00' }} s.d {{ $foundPemesan->jam_selesai ?: '16:00' }} WITA</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px 0; color: #64748b;">Keperluan / Tujuan</td>
+                        <td style="padding: 10px 0;">: {{ $foundPemesan->keperluan }}</td>
+                    </tr>
+                </table>
+            </div>
 
-        {{-- ACTION BUTTONS --}}
-        <div class="d-flex gap-3 flex-wrap pt-2">
-            <button type="button" class="btn-pesan-secondary" wire:click="resetCari"
-                onclick="setTimeout(()=>document.getElementById('cek-status-top').scrollIntoView({behavior:'smooth',block:'start'}),150)">
-                <i class="fa-solid fa-arrow-left me-2"></i> Kembali
-            </button>
+            <!-- FASILITAS TABLE -->
+            <h4 class="form-subsection-title" style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 20px;">Fasilitas yang Dipesan</h4>
+            <div class="summary-table-wrap" style="border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; margin-bottom: 48px;">
+                <table class="summary-item-table">
+                    <thead>
+                        <tr style="background: #f8fafc; border-bottom: 1px solid #cbd5e1;">
+                            <th style="text-align: left !important; padding: 14px 20px; font-weight: 700; color: #334155;">Nama Fasilitas</th>
+                            <th style="text-align: center !important; padding: 14px 20px; font-weight: 700; color: #334155;">Jumlah Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($foundPemesan->details as $dt)
+                            <tr style="border-bottom: 1px solid #f1f5f9;">
+                                <td style="text-align: left !important; padding: 14px 20px;"><strong>{{ $dt->fasilitas ? $dt->fasilitas->nama : 'Fasilitas' }}</strong></td>
+                                <td style="text-align: center !important; padding: 14px 20px;">{{ $dt->jumlah }} Unit</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="2" style="text-align: center !important;" class="text-muted py-3">
+                                    Tidak ada detail fasilitas
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="form-action-footer" style="margin-top: 56px; padding-top: 24px; border-top: 1px solid #e2e8f0;">
+                <button type="button" class="btn-pesan-secondary" wire:click="resetCari"
+                    onclick="setTimeout(()=>document.getElementById('cek-status-top').scrollIntoView({behavior:'smooth',block:'start'}),150)">
+                    Kembali
+                </button>
+            </div>
         </div>
 
     @endif
 
 </div>
+

@@ -30,7 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. STICKY HEADER SCROLL EVENT (WHITE HEADER ON SCROLL)
     // =========================================================
     const header = document.getElementById('mainHeader');
-    const scrollThreshold = 500;
+    const isHome = window.location.pathname === '/' || window.location.pathname === '';
+    const scrollThreshold = isHome ? 350 : 120;
     let stickyTimeout = null;
 
     const handleScroll = () => {
@@ -51,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Remove 'scrolled' first to trigger slide up exit animation
             header.classList.remove('scrolled');
 
-            if (currentScroll <= 100) {
+            if (currentScroll <= (isHome ? 100 : 60)) {
                 // At the top of hero section, reset immediately to absolute top: 0
                 if (stickyTimeout) {
                     clearTimeout(stickyTimeout);
@@ -59,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 header.classList.remove('sticky');
             } else if (header.classList.contains('sticky')) {
-                // In transition zone (100px - 500px), wait for slide up animation (350ms) before removing 'sticky'
+                // In transition zone, wait for slide up animation (350ms) before removing 'sticky'
                 if (!stickyTimeout) {
                     stickyTimeout = setTimeout(() => {
                         if (window.scrollY <= scrollThreshold) {
@@ -206,6 +207,31 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sliderCarousel) {
             sliderCarousel.addEventListener('mouseenter', stopAutoSlide);
             sliderCarousel.addEventListener('mouseleave', startAutoSlide);
+
+            // Touch Swipe Support for Mobile Devices
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            sliderCarousel.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                stopAutoSlide();
+            }, { passive: true });
+
+            sliderCarousel.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+                startAutoSlide();
+            }, { passive: true });
+
+            function handleSwipe() {
+                const swipeThreshold = 40; // Minimum distance to register swipe
+                if (touchEndX < touchStartX - swipeThreshold) {
+                    nextSlide(); // Swiped left -> Go to next
+                }
+                if (touchEndX > touchStartX + swipeThreshold) {
+                    prevSlide(); // Swiped right -> Go to prev
+                }
+            }
         }
     }
 
@@ -469,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================
-    // 11. INFORMASI PAGE FILTER MODAL DIALOG TOGGLE
+    // 11. INFORMASI PAGE FILTER MODAL DIALOG TOGGLE (LEGACY CHECK)
     // =========================================================
     const informasiFilterToggle = document.getElementById('informasiFilterToggle');
     const informasiFilterModal = document.getElementById('informasiFilterModal');
@@ -493,7 +519,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    if (informasiFilterToggle) {
+    if (informasiFilterToggle && informasiFilterModal) {
         informasiFilterToggle.addEventListener('click', openFilterModal);
     }
     if (filterModalClose) {
@@ -568,4 +594,72 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // =========================================================
+    // IN-PAGE GLOBAL VIDEO PLAYER MODAL HANDLER
+    // =========================================================
+    const globalVideoModal = document.getElementById('globalVideoModal');
+    const videoModalIframe = document.getElementById('videoModalIframe');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoModalCategory = document.getElementById('videoModalCategory');
+    const videoModalCloseBtn = document.getElementById('videoModalCloseBtn');
+    const videoModalBackdrop = document.getElementById('videoModalBackdrop');
+
+    window.openVideoModal = function (youtubeId, title = '', category = '') {
+        if (!youtubeId || !globalVideoModal || !videoModalIframe) return;
+
+        if (videoModalTitle) {
+            videoModalTitle.textContent = title || 'Pemutar Video';
+        }
+        if (videoModalCategory) {
+            videoModalCategory.innerHTML = `<i class="fa-solid fa-video me-1"></i> ${category ? category.toUpperCase() : 'GALERI VIDEO'}`;
+        }
+
+        // Embed YouTube URL with autoplay
+        videoModalIframe.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+
+        globalVideoModal.classList.add('active');
+        globalVideoModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    };
+
+    window.closeVideoModal = function () {
+        if (!globalVideoModal || !videoModalIframe) return;
+
+        globalVideoModal.classList.remove('active');
+        globalVideoModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+
+        // Clear iframe src to stop video playback immediately
+        videoModalIframe.src = '';
+    };
+
+    if (videoModalCloseBtn) {
+        videoModalCloseBtn.addEventListener('click', window.closeVideoModal);
+    }
+    if (videoModalBackdrop) {
+        videoModalBackdrop.addEventListener('click', window.closeVideoModal);
+    }
+
+    // Close on Escape key press
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && globalVideoModal && globalVideoModal.classList.contains('active')) {
+            window.closeVideoModal();
+        }
+    });
+
+    // Event Delegation for triggers with class .btn-play-video
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.btn-play-video');
+        if (trigger) {
+            e.preventDefault();
+            const videoId = trigger.getAttribute('data-video-id');
+            const videoTitle = trigger.getAttribute('data-video-title') || '';
+            const videoCategory = trigger.getAttribute('data-video-category') || '';
+            if (videoId) {
+                window.openVideoModal(videoId, videoTitle, videoCategory);
+            }
+        }
+    });
+
 });
+

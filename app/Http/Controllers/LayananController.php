@@ -6,10 +6,9 @@ use Illuminate\Http\Request;
 
 class LayananController extends Controller
 {
-    public function view(Request $request)
+    public function view()
     {
-        $tab = $request->get('tab', 'wilayah');
-        return view('admin.layanan.view', compact('tab'));
+        return view('admin.layanan.view');
     }
 
     public function create()

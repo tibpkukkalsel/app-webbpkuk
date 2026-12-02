@@ -269,7 +269,7 @@ class PesanForm extends Component
             'jam_mulai'       => $this->jam_mulai,
             'jam_selesai'     => $this->jam_selesai,
             'foto_ktp'        => $ktpPath,
-            'status'          => 'Menunggu Konfirmasi',
+            'status'          => 'menunggu',
             'catatan'         => 'Pengajuan telah diajukan melalui website resmi UPTD Balatkop-uk Prov. Kalsel.',
         ]);
 
@@ -300,14 +300,18 @@ class PesanForm extends Component
             userId: null
         );
 
-        // Kirim Email Notifikasi Otomatis ke Seluruh Admin Fasilitas & Superadmin
+        // Kirim Email Notifikasi Otomatis ke Seluruh Admin Fasilitas, Superadmin, & Pemesan
         try {
             $adminEmails = \App\Models\User::role(['Admin Fasilitas', 'Superadmin'])->pluck('email')->filter()->unique()->toArray();
             if (!empty($adminEmails)) {
                 \Illuminate\Support\Facades\Mail::to($adminEmails)->send(new \App\Mail\NotifikasiPemesananBaruToAdmin($pemesan));
             }
+
+            if (!empty($pemesan->email)) {
+                \Illuminate\Support\Facades\Mail::to($pemesan->email)->send(new \App\Mail\KonfirmasiStatusPemesananToPemesan($pemesan));
+            }
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error("Gagal mengirim email notifikasi pemesanan ke admin: " . $e->getMessage());
+            \Illuminate\Support\Facades\Log::error("Gagal mengirim email notifikasi pemesanan: " . $e->getMessage());
         }
 
         $this->createdNomorBooking = $nomorBooking;

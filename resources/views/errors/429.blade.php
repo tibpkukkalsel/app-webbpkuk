@@ -39,7 +39,7 @@
     <!-- ===== HERO BANNER ===== -->
     <div class="error-hero-banner">
         <div class="error-breadcrumb">
-            <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> Beranda</a>
             <span>&rsaquo;</span>
             <span>Error 429</span>
         </div>

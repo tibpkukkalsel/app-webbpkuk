@@ -1,11 +1,19 @@
 <!-- Sticky Header Navigation -->
 <header class="header" id="mainHeader">
     <div class="header-container">
-        <!-- Left: Kalimantan Selatan Emblem Logo -->
-        <a href="/" class="brand-logo left-logo">
-            @if ($logoleft = $identitas->firstWhere('nama', 'Logo Pemprov'))
-                <img src="{{ asset('storage/header/' . $logoleft->keterangan) }}" class="kalsel-emblem-svg"
-                    alt="Logo Pemprov Kalsel">
+        <!-- Left: Logo Website (Secondary at top of website, Primary on scrolled sticky header) -->
+        <a href="/" class="brand-logo left-logo" title="Beranda">
+            @php
+                $logoPrimary = $identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website');
+                $logoSecondary = $identitas->firstWhere('nama', 'Logo Website Secondary') ?? $identitas->firstWhere('nama', 'Logo Secondary');
+            @endphp
+            @if ($logoSecondary && $logoSecondary->keterangan)
+                <img src="{{ asset('storage/header/' . $logoSecondary->keterangan) }}" class="kalsel-emblem-svg logo-top"
+                    alt="Logo Website Secondary">
+            @endif
+            @if ($logoPrimary && $logoPrimary->keterangan)
+                <img src="{{ asset('storage/header/' . $logoPrimary->keterangan) }}" class="kalsel-emblem-svg logo-scrolled {{ empty($logoSecondary?->keterangan) ? 'logo-standalone' : '' }}"
+                    alt="Logo Website Primary">
             @endif
         </a>
 
@@ -17,6 +25,7 @@
                 <li class="nav-item dropdown {{ request()->is('profil*') ? 'active' : '' }}">
                     <a href="#" class="nav-link">PROFIL <i class="fa-solid font-chevron fa-chevron-down"></i></a>
                     <ul class="dropdown-menu">
+                        <li><a href="{{ url('/profil/sambutan') }}">Sambutan</a></li>
                         <li><a href="{{ url('/profil/tentang') }}">Tentang</a></li>
                         <li><a href="{{ url('/profil/visimisi') }}">Visi & Misi</a></li>
                         <li><a href="{{ url('/profil/struktur-organisasi') }}">Struktur Organisasi</a></li>
@@ -26,13 +35,12 @@
                 <li class="nav-item dropdown {{ request()->is('layanan*') ? 'active' : '' }}">
                     <a href="#" class="nav-link">LAYANAN <i class="fa-solid font-chevron fa-chevron-down"></i></a>
                     <ul class="dropdown-menu">
-                        <li><a href="{{ url('/layanan/dashboard-diklat') }}">Dashboard Diklat</a></li>
-                        <li><a href="{{ url('/layanan/pemanfaatan-fasilitas') }}">Pemanfaatan Fasilitas</a></li>
                         <li><a href="https://pusatlayanankemasankalsel.com/" target="_BLANK">Layanan Kemasan</a></li>
                         <li><a href="{{ url('/layanan/identifikasi-kebutuhan-diklat') }}">Identifikasi Kebutuhan
                                 Pelatihan</a></li>
                         <li><a href="{{ url('/layanan/sertifikat-elektronik') }}">Sertifikat Elektronik</a></li>
                         <li><a href="{{ url('/layanan/survei-kepuasan-diklat') }}">Survei Kepuasan Diklat</a></li>
+                        <li><a href="{{ url('/layanan/pemanfaatan-fasilitas') }}">Sewa Fasilitas</a></li>
                     </ul>
                 </li>
                 <li class="nav-item {{ request()->is('agenda*') ? 'active' : '' }}"><a href="{{ url('/agenda') }}"
@@ -60,28 +68,13 @@
             </ul>
         </nav>
 
-        <!-- Center: BERANDA Home Button & Logo Dividers (Mobile Column 2) -->
+        <!-- Center: BERANDA Home Button (Mobile Only) -->
         <div class="header-home-wrap">
             <div class="header-logo-divider"></div>
             <a href="{{ url('/') }}" class="header-home-btn" title="Beranda">
                 <i class="fa-solid fa-house"></i>
                 <span>BERANDA</span>
             </a>
-            <div class="header-logo-divider"></div>
-        </div>
-
-        <!-- Right: BALATKOP KALSEL Logo (Mobile Column 3) -->
-        <div class="brand-logo right-logo">
-            <div class="balatkop-logo-wrap">
-                @if ($logoright = $identitas->firstWhere('nama', 'Logo Balatkop Sec'))
-                    <img src="{{ asset('storage/header/' . $logoright->keterangan) }}" class="logo-img logo-white"
-                        alt="Balatkop Kalsel">
-                @endif
-                @if ($logoright = $identitas->firstWhere('nama', 'Logo Balatkop Primary'))
-                    <img src="{{ asset('storage/header/' . $logoright->keterangan) }}" class="logo-img logo-blue"
-                        alt="Balatkop Kalsel">
-                @endif
-            </div>
         </div>
     </div>
 </header>
@@ -156,7 +149,9 @@
         <button class="sheet-close-btn" type="button"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <ul class="sheet-menu-list">
-        <li><a href="{{ url('/profil/tentang') }}" class="{{ request()->is('profil/tentang') ? 'active' : '' }}"><i
+        <li><a href="{{ url('/profil/sambutan') }}" class="{{ request()->is('profil/sambutan*') ? 'active' : '' }}"><i
+                    class="fa-solid fa-chevron-right"></i> Sambutan</a></li>
+        <li><a href="{{ url('/profil/tentang') }}" class="{{ request()->is('profil/tentang*') ? 'active' : '' }}"><i
                     class="fa-solid fa-chevron-right"></i> Tentang</a></li>
         <li><a href="{{ url('/profil/visimisi') }}"
                 class="{{ request()->is('profil/visimisi') ? 'active' : '' }}"><i
@@ -180,12 +175,6 @@
         <button class="sheet-close-btn" type="button"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <ul class="sheet-menu-list">
-        <li><a href="{{ url('/layanan/dashboard-diklat') }}"
-                class="{{ request()->is('layanan/dashboard-diklat*') ? 'active' : '' }}"><i
-                    class="fa-solid fa-chevron-right"></i> Dashboard Diklat</a></li>
-        <li><a href="{{ url('/layanan/pemanfaatan-fasilitas') }}"
-                class="{{ request()->is('layanan/pemanfaatan-fasilitas*') ? 'active' : '' }}"><i
-                    class="fa-solid fa-chevron-right"></i> Pemanfaatan Fasilitas</a></li>
         <li><a href="https://pusatlayanankemasankalsel.com/" target="_blank"><i
                     class="fa-solid fa-chevron-right"></i> Layanan Kemasan</a></li>
         <li><a href="{{ url('/layanan/identifikasi-kebutuhan-diklat') }}"
@@ -197,6 +186,9 @@
         <li><a href="{{ url('/layanan/survei-kepuasan-diklat') }}"
                 class="{{ request()->is('layanan/survei-kepuasan-diklat*') ? 'active' : '' }}"><i
                     class="fa-solid fa-chevron-right"></i> Survei Kepuasan Diklat</a></li>
+        <li><a href="{{ url('/layanan/pemanfaatan-fasilitas') }}"
+                class="{{ request()->is('layanan/pemanfaatan-fasilitas*') ? 'active' : '' }}"><i
+                    class="fa-solid fa-chevron-right"></i> Sewa Fasilitas</a></li>
     </ul>
 </div>
 

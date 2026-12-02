@@ -416,8 +416,7 @@
 
         <!-- KOP SURAT RESMI -->
         @php
-            $logoPemprov = $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website');
-            $logoBalatkop = $identitas->firstWhere('nama', 'Logo Balatkop Primary') ?? $identitas->firstWhere('nama', 'Logo Balatkop Sec') ?? $identitas->firstWhere('nama', 'Logo Balatkop');
+            $logoPemprov = $identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website');
             $alamatItem = $identitas->firstWhere('nama', 'Alamat');
             $teleponItem = $identitas->firstWhere('nama', 'Telepon') ?? $identitas->firstWhere('nama', 'No Telepon') ?? $identitas->firstWhere('nama', 'Telepon Kantor');
             $emailItem = $identitas->firstWhere('nama', 'Email');
@@ -481,7 +480,7 @@
             <tr>
                 <td class="label-col">Kategori Sub-Bidang</td>
                 <td class="sep-col">:</td>
-                <td class="val-col">{{ $post->kategori?->kategori ?? 'Umum' }}</td>
+                <td class="val-col">{{ $post->kategori?->nama_kategori ?? $post->kategori?->kategori ?? '-' }}</td>
             </tr>
             <tr>
                 <td class="label-col">Tanggal Pengajuan</td>

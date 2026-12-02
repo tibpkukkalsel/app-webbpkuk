@@ -22,8 +22,8 @@
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label fw-semibold">URL YouTube :</label>
-                        <input type="text" class="form-control" wire:model.live.debounce.500ms="url_youtube" oninput="jadwalAutoSave()" placeholder="Contoh: https://www.youtube.com/watch?v=xxxxxxxx atau https://youtu.be/xxxxxxxx">
+                        <label class="form-label fw-semibold">URL Video (YouTube atau Instagram Reel/Post) :</label>
+                        <input type="text" class="form-control" wire:model.live.debounce.500ms="url_youtube" oninput="jadwalAutoSave()" placeholder="Contoh: https://www.youtube.com/watch?v=... atau https://www.instagram.com/reel/...">
                         @error('url_youtube')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
@@ -45,7 +45,7 @@
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label fw-semibold">Ringkasan / Deskripsi :</label>
+                        <label class="form-label fw-semibold">Ringkasan / Catatan (Opsional) :</label>
                         <textarea rows="5" class="form-control" wire:model="ringkasan" oninput="jadwalAutoSave()" placeholder="Masukkan ringkasan video..."></textarea>
                         @error('ringkasan')
                             <small class="text-danger">{{ $message }}</small>
@@ -62,20 +62,29 @@
                 </div>
                 <div class="card-body">
                     @if($youtube_id)
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Thumbnail Otomatis:</label>
-                            <img src="https://img.youtube.com/vi/{{ $youtube_id }}/hqdefault.jpg" class="img-fluid rounded border mb-2" style="height:200px; width:100%; object-fit:cover;">
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label fw-semibold">Embed Preview:</label>
-                            <div class="ratio ratio-16x9 rounded overflow-hidden border">
-                                <iframe src="https://www.youtube.com/embed/{{ $youtube_id }}" title="YouTube video player" allowfullscreen></iframe>
+                        @if($sumber === 'instagram')
+                            <div class="mb-2">
+                                <label class="form-label fw-semibold text-danger"><i class="ti ti-brand-instagram me-1"></i> Embed Preview Instagram:</label>
+                                <div class="ratio ratio-4x3 rounded overflow-hidden border">
+                                    <iframe src="https://www.instagram.com/p/{{ $youtube_id }}/embed" title="Instagram video player" allowfullscreen></iframe>
+                                </div>
                             </div>
-                        </div>
+                        @else
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-danger"><i class="ti ti-brand-youtube me-1"></i> Thumbnail YouTube:</label>
+                                <img src="https://img.youtube.com/vi/{{ $youtube_id }}/hqdefault.jpg" class="img-fluid rounded border mb-2" style="height:200px; width:100%; object-fit:cover;">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label fw-semibold">Embed Preview:</label>
+                                <div class="ratio ratio-16x9 rounded overflow-hidden border">
+                                    <iframe src="https://www.youtube.com/embed/{{ $youtube_id }}" title="YouTube video player" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        @endif
                     @else
                         <div class="text-center p-4 border rounded bg-light">
-                            <i class="ti ti-brand-youtube fs-9 text-muted mb-2"></i>
-                            <p class="text-muted mb-0">Tempel URL YouTube untuk melihat preview thumbnail dan player video.</p>
+                            <i class="ti ti-video fs-9 text-muted mb-2"></i>
+                            <p class="text-muted mb-0">Tempel URL YouTube atau Instagram Reel/Post untuk melihat preview player video.</p>
                         </div>
                     @endif
                 </div>

@@ -55,6 +55,6 @@ class EditFile extends Component
 
     public function render()
     {
-        return view('livewire.admin.Footer.edit-file');
+        return view('livewire.admin.footer.edit-file');
     }
 }

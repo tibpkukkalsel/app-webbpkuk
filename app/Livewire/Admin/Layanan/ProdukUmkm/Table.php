@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Admin\Layanan\ProdukUmkm;
 
-use App\Models\GisWilayah;
+use App\Models\Wilayah;
 use App\Models\ProdukUmkm;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
@@ -42,7 +42,7 @@ class Table extends Component
     protected function rules()
     {
         return [
-            'id_wilayah'  => 'required|exists:gis_wilayah,id_wilayah',
+            'id_wilayah'  => 'required|exists:wilayah,id_wilayah',
             'nama_produk' => 'required|string|max:150',
             'nama_umkm'   => 'required|string|max:150',
             'ukuran'      => 'nullable|string|max:100',
@@ -240,7 +240,7 @@ class Table extends Component
             ->orderBy('id_produkumkm', 'desc')
             ->paginate($this->perPage);
 
-        $wilayahOptions = GisWilayah::where('status', 1)->orderBy('nama')->get();
+        $wilayahOptions = Wilayah::where('status', 1)->orderBy('nama')->get();
 
         return view('livewire.admin.layanan.produk_umkm.table', compact('produkUmkms', 'wilayahOptions'));
     }

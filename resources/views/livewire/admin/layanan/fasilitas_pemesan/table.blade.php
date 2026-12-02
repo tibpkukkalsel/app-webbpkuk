@@ -17,8 +17,6 @@
                 <option value="">-- Semua Status --</option>
                 <option value="menunggu">Menunggu Verifikasi</option>
                 <option value="disetujui">Disetujui</option>
-                <option value="ditolak">Ditolak</option>
-                <option value="selesai">Selesai</option>
                 <option value="dibatalkan">Dibatalkan</option>
             </select>
         </div>
@@ -100,16 +98,12 @@
                             Rp {{ number_format($d->total_harga, 0, ',', '.') }}
                         </td>
                         <td class="text-center">
-                            @if ($d->status == 'disetujui')
+                            @if ($d->status == 'disetujui' || $d->status == 'Disetujui')
                                 <span class="badge bg-success-subtle text-success fw-semibold">Disetujui</span>
-                            @elseif ($d->status == 'menunggu')
-                                <span class="badge bg-warning-subtle text-warning fw-semibold">Menunggu</span>
-                            @elseif ($d->status == 'ditolak')
-                                <span class="badge bg-danger-subtle text-danger fw-semibold">Ditolak</span>
-                            @elseif ($d->status == 'selesai')
-                                <span class="badge bg-info-subtle text-info fw-semibold">Selesai</span>
+                            @elseif ($d->status == 'dibatalkan' || $d->status == 'Dibatalkan' || $d->status == 'ditolak' || $d->status == 'Ditolak')
+                                <span class="badge bg-danger-subtle text-danger fw-semibold">Dibatalkan</span>
                             @else
-                                <span class="badge bg-secondary-subtle text-secondary fw-semibold">{{ ucfirst($d->status) }}</span>
+                                <span class="badge bg-warning-subtle text-warning fw-semibold">Menunggu Verifikasi</span>
                             @endif
                         </td>
                         <td class="text-center">

@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://demo-balatkopukprovkalsel.appasfrn.site/sitemap.xml

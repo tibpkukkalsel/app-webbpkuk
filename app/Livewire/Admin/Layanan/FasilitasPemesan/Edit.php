@@ -151,7 +151,7 @@ class Edit extends Component
             'jam_mulai'             => 'nullable',
             'jam_selesai'           => 'nullable',
             'foto_ktp'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
-            'status'                => 'required|in:menunggu,disetujui,ditolak,selesai,dibatalkan',
+            'status'                => 'required|in:menunggu,disetujui,dibatalkan',
             'catatan'               => 'nullable|string',
             'items'                 => 'required|array|min:1',
             'items.*.id_fasilitas'  => 'required|exists:fasilitas,id_fasilitas',

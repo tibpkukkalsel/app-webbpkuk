@@ -312,6 +312,15 @@
                             </a>
                             <ul aria-expanded="false" class="collapse first-level">
                                 <li class="sidebar-item">
+                                    <a class="sidebar-link {{ request()->routeIs('sambutan*') ? 'active' : '' }}"
+                                        href="{{ route('sambutan.view') }}" aria-expanded="false">
+                                        <div class="round-16 d-flex align-items-center justify-content-center">
+                                            <i class="ti ti-circle"></i>
+                                        </div>
+                                        <span class="hide-menu">Sambutan</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
                                     <a class="sidebar-link {{ request()->routeIs('tentang*') ? 'active' : '' }}"
                                         href="{{ route('tentang.view') }}" aria-expanded="false">
                                         <div class="round-16 d-flex align-items-center justify-content-center">
@@ -342,69 +351,11 @@
                         </li>
                         @endhasrole
 
-                        @hasanyrole('Superadmin|Admin Diklat|Admin Fasilitas|Admin Layanan Kemasan|Admin Helpdesk')
+                        @hasanyrole('Superadmin|Admin Fasilitas|Admin Layanan Kemasan|Admin Helpdesk')
                         <li class="nav-small-cap">
                             <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
                             <span class="hide-menu">Layanan</span>
                         </li>
-                        @hasanyrole('Superadmin|Admin Diklat')
-                        <li class="sidebar-item">
-                            <a class="sidebar-link has-arrow {{ request()->routeIs('layanan*') ? 'active' : '' }}"
-                                href="javascript:void(0)" aria-expanded="false">
-                                <span>
-                                    <i class="ti ti-map-2"></i>
-                                </span>
-                                <span class="hide-menu">Dashboard Diklat</span>
-                            </a>
-                            <ul aria-expanded="false" class="collapse first-level {{ request()->routeIs('layanan*') ? 'in' : '' }}">
-                                <li class="sidebar-item">
-                                    <a class="sidebar-link {{ request()->routeIs('layanan*') && request()->get('tab', 'wilayah') === 'wilayah' ? 'active' : '' }}"
-                                        href="{{ route('layanan.view', ['tab' => 'wilayah']) }}" aria-expanded="false">
-                                        <div class="round-16 d-flex align-items-center justify-content-center">
-                                            <i class="ti ti-circle"></i>
-                                        </div>
-                                        <span class="hide-menu">Data Wilayah Kalsel</span>
-                                    </a>
-                                </li>
-                                <li class="sidebar-item">
-                                    <a class="sidebar-link {{ request()->get('tab') === 'jenis_diklat' ? 'active' : '' }}"
-                                        href="{{ route('layanan.view', ['tab' => 'jenis_diklat']) }}" aria-expanded="false">
-                                        <div class="round-16 d-flex align-items-center justify-content-center">
-                                            <i class="ti ti-circle"></i>
-                                        </div>
-                                        <span class="hide-menu">Jenis Diklat SDM</span>
-                                    </a>
-                                </li>
-                                <li class="sidebar-item">
-                                    <a class="sidebar-link {{ request()->get('tab') === 'identifikasi' ? 'active' : '' }}"
-                                        href="{{ route('layanan.view', ['tab' => 'identifikasi']) }}" aria-expanded="false">
-                                        <div class="round-16 d-flex align-items-center justify-content-center">
-                                            <i class="ti ti-circle"></i>
-                                        </div>
-                                        <span class="hide-menu">Identifikasi Kebutuhan</span>
-                                    </a>
-                                </li>
-                                <li class="sidebar-item">
-                                    <a class="sidebar-link {{ request()->get('tab') === 'target' ? 'active' : '' }}"
-                                        href="{{ route('layanan.view', ['tab' => 'target']) }}" aria-expanded="false">
-                                        <div class="round-16 d-flex align-items-center justify-content-center">
-                                            <i class="ti ti-circle"></i>
-                                        </div>
-                                        <span class="hide-menu">Target Diklat</span>
-                                    </a>
-                                </li>
-                                <li class="sidebar-item">
-                                    <a class="sidebar-link {{ request()->get('tab') === 'realisasi' ? 'active' : '' }}"
-                                        href="{{ route('layanan.view', ['tab' => 'realisasi']) }}" aria-expanded="false">
-                                        <div class="round-16 d-flex align-items-center justify-content-center">
-                                            <i class="ti ti-circle"></i>
-                                        </div>
-                                        <span class="hide-menu">Realisasi Diklat</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                        @endhasanyrole
                         @hasanyrole('Superadmin|Admin Fasilitas')
                         <li class="sidebar-item">
                             <a class="sidebar-link has-arrow {{ request()->routeIs('fasilitas*') ? 'active' : '' }}"

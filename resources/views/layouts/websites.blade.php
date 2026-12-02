@@ -19,18 +19,25 @@
             $heroImages = $fallbackImages;
         }
 
-        $siteName = 'BALATKOP-UK PROV. KALSEL';
+        $siteName = 'Balatkop-UK Prov. Kalsel';
         $siteBrand = 'Balatkop-UK Prov. Kalsel';
         $siteNameFull = isset($identitas)
-            ? ($identitas->firstWhere('nama', 'Title Website')?->keterangan ?? 'Balai Pelatihan Koperasi & Usaha Kecil Prov. Kalsel')
-            : 'Balai Pelatihan Koperasi & Usaha Kecil Prov. Kalsel';
+            ? ($identitas->firstWhere('nama', 'Title Website')?->keterangan ?? 'Balai Pelatihan Koperasi dan Usaha Kecil Prov. Kalsel')
+            : 'Balai Pelatihan Koperasi dan Usaha Kecil Prov. Kalsel';
             
         $defaultDesc =
-            'Website Resmi Balai Pelatihan Koperasi & Usaha Kecil Provinsi Kalimantan Selatan. Temukan informasi publik, layanan koperasi, layanan usaha kecil, dan info pelatihan.';
+            'Website Resmi Balai Pelatihan Koperasi dan Usaha Kecil (Balatkop-UK) Provinsi Kalimantan Selatan. Informasi diklat, sewa fasilitas, dan layanan UMKM Kalsel.';
 
         $defaultLogo = null;
-        if (isset($identitas) && ($logoItem = $identitas->firstWhere('nama', 'Logo Website'))) {
-            $defaultLogo = asset('storage/header/' . $logoItem->keterangan);
+        if (isset($identitas)) {
+            $logoItem = $identitas->firstWhere('nama', 'Logo Website Primary')
+                ?? $identitas->firstWhere('nama', 'Logo Website Secondary')
+                ?? $identitas->firstWhere('nama', 'Logo Website')
+                ?? $identitas->firstWhere('nama', 'Logo Pemprov')
+                ?? $identitas->firstWhere('nama', 'Logo Shortcut');
+            if ($logoItem && !empty($logoItem->keterangan)) {
+                $defaultLogo = asset('storage/header/' . $logoItem->keterangan);
+            }
         }
 
         // Professional Frontend Page Title Generator
@@ -42,8 +49,10 @@
             $metaTitle = $post->judul . ' | ' . $siteBrand;
         } elseif (isset($agenda) && !empty($agenda->nama)) {
             $metaTitle = $agenda->nama . ' - Agenda Kegiatan | ' . $siteBrand;
+        } elseif (stripos($siteNameFull, 'Balai Pelatihan Koperasi') !== false) {
+            $metaTitle = $siteNameFull;
         } else {
-            $metaTitle = 'Website Resmi ' . $siteNameFull;
+            $metaTitle = 'Balai Pelatihan Koperasi dan Usaha Kecil (Balatkop-UK) Prov. Kalsel';
         }
 
         // Dynamic Meta Description & Image
@@ -81,9 +90,130 @@
     <title>{!! $metaTitle !!}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <link rel="shortcut icon" type="image/png"
-        @if (isset($identitas) && ($shortcut = $identitas->firstWhere('nama', 'Logo Shortcut'))) href="{{ asset('storage/header/' . $shortcut->keterangan) }}" @endif />
+    @php
+        $shortcut = isset($identitas) ? $identitas->firstWhere('nama', 'Logo Shortcut') : null;
+        $shortcutUrl = $shortcut && $shortcut->keterangan
+            ? asset('storage/header/' . $shortcut->keterangan) . '?v=' . ($shortcut->updated_at?->timestamp ?? '1')
+            : null;
+    @endphp
+    @if ($shortcutUrl)
+        <link rel="icon" type="image/png" href="{{ $shortcutUrl }}" />
+        <link rel="shortcut icon" type="image/png" href="{{ $shortcutUrl }}" />
+    @endif
     <meta name="description" content="{{ $metaDesc }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    @php
+        $telInfo = isset($identitas) ? $identitas->firstWhere('nama', 'Telepon')?->keterangan : null;
+        $emailInfo = isset($identitas) ? $identitas->firstWhere('nama', 'Email')?->keterangan : null;
+        $alamatInfo = isset($identitas) ? $identitas->firstWhere('nama', 'Alamat')?->keterangan : null;
+        $igLink = isset($identitas) ? ($identitas->firstWhere('nama', 'Instagram')?->link ?: $identitas->firstWhere('nama', 'instagram')?->link) : null;
+
+        $orgSchema = [
+            '@type' => 'GovernmentOrganization',
+            '@id' => url('/') . '#organization',
+            'name' => 'Balai Pelatihan Koperasi dan Usaha Kecil Provinsi Kalimantan Selatan',
+            'alternateName' => [
+                'Balatkop Kalsel',
+                'Balatkop-UK Kalsel',
+                'Balatkop-UK Prov. Kalsel',
+            ],
+            'url' => url('/'),
+            'description' => $defaultDesc,
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => $alamatInfo ?: 'Jl. Ahmad Yani KM. 18.200 Kec. Liang Anggang',
+                'addressLocality' => 'Banjarbaru',
+                'addressRegion' => 'Kalimantan Selatan',
+                'postalCode' => '70722',
+                'addressCountry' => 'ID',
+            ],
+            'parentOrganization' => [
+                '@type' => 'GovernmentOrganization',
+                'name' => 'Dinas Koperasi dan Usaha Kecil dan Menengah Provinsi Kalimantan Selatan',
+            ],
+        ];
+
+        if ($defaultLogo) {
+            $orgSchema['logo'] = $defaultLogo;
+        }
+        if ($telInfo) {
+            $orgSchema['telephone'] = $telInfo;
+        }
+        if ($emailInfo) {
+            $orgSchema['email'] = $emailInfo;
+        }
+        if ($igLink) {
+            $orgSchema['sameAs'] = [$igLink];
+        }
+
+        $websiteSchema = [
+            '@type' => 'WebSite',
+            '@id' => url('/') . '#website',
+            'url' => url('/'),
+            'name' => 'Balatkop-UK Prov. Kalsel',
+            'alternateName' => [
+                'Balai Pelatihan Koperasi dan Usaha Kecil Provinsi Kalimantan Selatan',
+                'Balatkop Kalsel',
+                'Balatkop-UK Kalsel',
+            ],
+            'publisher' => ['@id' => url('/') . '#organization'],
+            'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => url('/informasi') . '?q={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+            ],
+        ];
+
+        $jsonLdGraph = [$orgSchema, $websiteSchema];
+
+        if (isset($post) && !empty($post->judul)) {
+            $articleSchema = [
+                '@type' => 'NewsArticle',
+                'headline' => $post->judul,
+                'description' => $metaDesc,
+                'mainEntityOfPage' => url()->current(),
+                'publisher' => ['@id' => url('/') . '#organization'],
+            ];
+            if ($metaImage) {
+                $articleSchema['image'] = [$metaImage];
+            }
+            if ($post->created_at) {
+                $articleSchema['datePublished'] = $post->created_at->timezone('Asia/Makassar')->toIso8601String();
+            }
+            if ($post->updated_at) {
+                $articleSchema['dateModified'] = $post->updated_at->timezone('Asia/Makassar')->toIso8601String();
+            }
+            $jsonLdGraph[] = $articleSchema;
+        } elseif (isset($agenda) && !empty($agenda->nama)) {
+            $eventSchema = [
+                '@type' => 'Event',
+                'name' => $agenda->nama,
+                'description' => $metaDesc,
+                'organizer' => ['@id' => url('/') . '#organization'],
+            ];
+            if (!empty($agenda->tgl_awal)) {
+                $eventSchema['startDate'] = $agenda->tgl_awal;
+            }
+            if (!empty($agenda->tgl_akhir)) {
+                $eventSchema['endDate'] = $agenda->tgl_akhir;
+            }
+            if (!empty($agenda->tempat)) {
+                $eventSchema['location'] = [
+                    '@type' => 'Place',
+                    'name' => $agenda->tempat,
+                ];
+            }
+            $jsonLdGraph[] = $eventSchema;
+        }
+
+        $jsonLdOutput = json_encode([
+            '@' . 'context' => 'https://schema.org',
+            '@' . 'graph' => $jsonLdGraph,
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    @endphp
+    <script type="application/ld+json">{!! $jsonLdOutput !!}</script>
 
     <!-- OPEN GRAPH / WHATSAPP / FACEBOOK SHARE META TAGS -->
     <meta property="og:type" content="{{ isset($post) ? 'article' : 'website' }}">

@@ -24,8 +24,8 @@ class NewKontakNotificationMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address('bpkuk.provkalsel@gmail.com', 'Balatkop UKM Kalsel'),
-            replyTo: [new Address('bpkuk.provkalsel@gmail.com', 'Balatkop UKM Kalsel')],
+            from: new Address('bpkuk.provkalsel@gmail.com', 'Balatkop-UK Kalsel'),
+            replyTo: [new Address('bpkuk.provkalsel@gmail.com', 'Balatkop-UK Kalsel')],
             subject: '[Pesan Baru Website] ' . $this->kontak->subjek,
         );
     }

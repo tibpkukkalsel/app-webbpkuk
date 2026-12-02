@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\GisWilayah;
+use App\Models\Wilayah;
 use App\Models\ProdukUmkm;
 use Illuminate\Database\Seeder;
 
@@ -13,10 +13,10 @@ class ProdukUmkmSeeder extends Seeder
      */
     public function run(): void
     {
-        $banjarmasin = GisWilayah::where('nama', 'like', '%Banjarmasin%')->first();
-        $banjarbaru  = GisWilayah::where('nama', 'like', '%Banjarbaru%')->first();
-        $banjar      = GisWilayah::where('nama', 'like', '%Kab. Banjar%')->first();
-        $tanahLaut   = GisWilayah::where('nama', 'like', '%Tanah Laut%')->first();
+        $banjarmasin = Wilayah::where('nama', 'like', '%Banjarmasin%')->first();
+        $banjarbaru  = Wilayah::where('nama', 'like', '%Banjarbaru%')->first();
+        $banjar      = Wilayah::where('nama', 'like', '%Kab. Banjar%')->first();
+        $tanahLaut   = Wilayah::where('nama', 'like', '%Tanah Laut%')->first();
 
         $wilayahId1 = $banjarmasin ? $banjarmasin->id_wilayah : 1;
         $wilayahId2 = $banjarbaru ? $banjarbaru->id_wilayah : 2;

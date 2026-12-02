@@ -24,22 +24,22 @@ return new class extends Migration
         // Mengisi data tabel
         DB::table('identitas')->insert([
             [
-                'nama' => 'Logo Website',
+                'nama' => 'Logo Website Primary',
                 'keterangan' => 'logo_1.png',
                 'link' => '/',
                 'jenis' => 'Identitas',
                 'status' => 'file'
             ],
             [
-                'nama' => 'Logo Shorcut Website',
-                'keterangan' => 'favicon.png',
-                'link' => '',
+                'nama' => 'Logo Website Secondary',
+                'keterangan' => 'logo_sec.png',
+                'link' => '/',
                 'jenis' => 'Identitas',
                 'status' => 'file'
             ],
             [
-                'nama' => 'Logo Landing Website',
-                'keterangan' => 'pre.png',
+                'nama' => 'Logo Shortcut',
+                'keterangan' => 'favicon.png',
                 'link' => '',
                 'jenis' => 'Identitas',
                 'status' => 'file'

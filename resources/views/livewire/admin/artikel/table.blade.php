@@ -51,36 +51,60 @@
                     <td style="text-align:center;"><span class="mb-1 badge text-bg-success">Publish</span></td>
                 @endif
                 <td class="text-center">
-                    <a href="{{ route('artikel.edit', $d->id_post) }}" title="Lihat Detail / Edit" class="btn mb-1 bg-info-subtle text-info rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center me-1">
-                        <i class="fs-5 ti ti-eye"></i>
-                    </a>
-                    <a href="{{ route('post.cetak-persetujuan', $d->id_post) }}" target="_blank" title="Cetak Lembar Persetujuan Kepala Balai" class="btn mb-1 bg-secondary-subtle text-secondary rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center me-1">
-                        <i class="fs-5 ti ti-printer"></i>
-                    </a>
-                    @if (auth()->user()->hasRole('Superadmin'))
-                        @if ($d->status == 1)
-                            <button wire:click="accPost({{ $d->id_post }})" title="ACC & Publish Artikel" class="btn mb-1 bg-success-subtle text-success rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center border-0 me-1">
-                                <i class="fs-5 ti ti-check"></i>
-                            </button>
-                            <button wire:click="cancelPost({{ $d->id_post }})" title="Cancel / Kembalikan ke Draft" class="btn mb-1 bg-warning-subtle text-warning rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center border-0 me-1">
-                                <i class="fs-5 ti ti-x"></i>
-                            </button>
-                        @elseif ($d->status == 2)
-                            <button wire:click="cancelPost({{ $d->id_post }})" title="Cancel / Unpublish Artikel" class="btn mb-1 bg-secondary-subtle text-secondary rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center border-0 me-1">
-                                <i class="fs-5 ti ti-rotate-clockwise"></i>
-                            </button>
-                        @endif
-                    @endif
-                    @if (auth()->id() == $d->id_user || auth()->user()->hasRole('Superadmin'))
-                        @if ($d->status < 2 || auth()->user()->hasRole('Superadmin'))
-                            <a href="{{ route('artikel.edit',$d->id_post) }}" title="Edit" class="btn mb-1 bg-primary-subtle rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center me-1">
-                                <i class="fs-5 ti ti-pencil"></i>
-                            </a>
-                            <a title="Hapus" data-id="{{ $d->id_post }}" class="hapus btn mb-1 bg-danger-subtle rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center">
-                                <i class="fs-5 ti ti-trash"></i>
-                            </a>
-                        @endif
-                    @endif
+                    <div class="dropdown">
+                        <button class="btn btn-sm bg-light text-dark rounded-circle round-40 p-0 d-inline-flex align-items-center justify-content-center border-0 shadow-xs"
+                            type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Pilihan Aksi">
+                            <i class="ti ti-dots-vertical fs-5"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('artikel.edit', $d->id_post) }}">
+                                    <i class="ti ti-eye text-info fs-5"></i> Lihat Detail
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('post.cetak-persetujuan', $d->id_post) }}" target="_blank">
+                                    <i class="ti ti-printer text-secondary fs-5"></i> Cetak Persetujuan
+                                </a>
+                            </li>
+                            @if (auth()->user()->hasRole('Superadmin'))
+                                <li><hr class="dropdown-divider my-1"></li>
+                                @if ($d->status == 1)
+                                    <li>
+                                        <button type="button" wire:click="accPost({{ $d->id_post }})" class="dropdown-item d-flex align-items-center gap-2 text-success">
+                                            <i class="ti ti-check fs-5"></i> ACC & Publish
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button" wire:click="cancelPost({{ $d->id_post }})" class="dropdown-item d-flex align-items-center gap-2 text-warning">
+                                            <i class="ti ti-x fs-5"></i> Kembalikan ke Draft
+                                        </button>
+                                    </li>
+                                @elseif ($d->status == 2)
+                                    <li>
+                                        <button type="button" wire:click="cancelPost({{ $d->id_post }})" class="dropdown-item d-flex align-items-center gap-2 text-secondary">
+                                            <i class="ti ti-rotate-clockwise fs-5"></i> Unpublish Artikel
+                                        </button>
+                                    </li>
+                                @endif
+                            @endif
+                            @if (auth()->id() == $d->id_user || auth()->user()->hasRole('Superadmin'))
+                                @if ($d->status < 2 || auth()->user()->hasRole('Superadmin'))
+                                    <li><hr class="dropdown-divider my-1"></li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2 text-primary" href="{{ route('artikel.edit',$d->id_post) }}">
+                                            <i class="ti ti-pencil fs-5"></i> Edit Artikel
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2 text-danger hapus" data-id="{{ $d->id_post }}" href="javascript:void(0)">
+                                            <i class="ti ti-trash fs-5"></i> Hapus Artikel
+                                        </a>
+                                    </li>
+                                @endif
+                            @endif
+                        </ul>
+                    </div>
                 </td>
             </tr>
             @empty

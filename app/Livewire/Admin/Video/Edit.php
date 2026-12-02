@@ -15,6 +15,7 @@ class Edit extends Component
     public $judul = '';
     public $url_youtube = '';
     public $youtube_id = '';
+    public $sumber = 'youtube';
     public $ringkasan = '';
     public $status = '0';
     public $id_kategori = '';
@@ -45,8 +46,13 @@ class Edit extends Component
     {
         $this->videoId = $video->id_video;
         $this->judul = $video->judul;
+        $this->sumber = $video->sumber ?: 'youtube';
         $this->youtube_id = $video->youtube_id;
-        $this->url_youtube = "https://www.youtube.com/watch?v={$video->youtube_id}";
+        if ($this->sumber === 'instagram') {
+            $this->url_youtube = "https://www.instagram.com/reel/{$video->youtube_id}/";
+        } else {
+            $this->url_youtube = "https://www.youtube.com/watch?v={$video->youtube_id}";
+        }
         $this->ringkasan = $video->ringkasan;
         $this->status = (string) $video->status;
         $this->id_kategori = $video->id_kategori;
@@ -67,7 +73,7 @@ class Edit extends Component
     {
         return [
             'judul.required' => 'Judul video wajib diisi.',
-            'url_youtube.required' => 'URL YouTube wajib diisi.',
+            'url_youtube.required' => 'URL Video (YouTube / Instagram) wajib diisi.',
             'id_kategori.required' => 'Kategori wajib dipilih.',
             'status.required' => 'Status wajib dipilih.',
         ];
@@ -78,7 +84,9 @@ class Edit extends Component
         $this->isDirty = true;
 
         if ($propertyName === 'url_youtube') {
-            $this->youtube_id = $this->videoService->buatYoutubeId($this->url_youtube);
+            $info = $this->videoService->ekstrakVideoInfo($this->url_youtube);
+            $this->sumber = $info['sumber'];
+            $this->youtube_id = $info['id'];
         }
     }
 
@@ -92,7 +100,9 @@ class Edit extends Component
             return false;
         }
 
-        $this->youtube_id = $this->videoService->buatYoutubeId($this->url_youtube);
+        $info = $this->videoService->ekstrakVideoInfo($this->url_youtube);
+        $this->sumber = $info['sumber'];
+        $this->youtube_id = $info['id'];
         if (!$this->youtube_id) {
             return false;
         }
@@ -102,6 +112,7 @@ class Edit extends Component
             [
                 'judul' => $this->judul,
                 'url_youtube' => $this->url_youtube,
+                'sumber' => $this->sumber,
                 'ringkasan' => $this->ringkasan,
                 'id_kategori' => $this->id_kategori,
                 'status' => $this->status
@@ -110,6 +121,7 @@ class Edit extends Component
 
         $this->videoId = $video->id_video;
         $this->youtube_id = $video->youtube_id;
+        $this->sumber = $video->sumber;
 
         return true;
     }
@@ -139,7 +151,7 @@ class Edit extends Component
             $this->dispatch('swal',
                 icon: 'warning',
                 title: 'Perhatian',
-                text: 'Lengkapi Judul, Kategori, dan URL YouTube yang valid.'
+                text: 'Lengkapi Judul, Kategori, dan URL Video (YouTube/Instagram) yang valid.'
             );
             return;
         }
@@ -163,9 +175,9 @@ class Edit extends Component
 
         $this->validate();
 
-        $youtubeId = $this->videoService->buatYoutubeId($this->url_youtube);
-        if (!$youtubeId) {
-            $this->addError('url_youtube', 'URL YouTube tidak valid.');
+        $info = $this->videoService->ekstrakVideoInfo($this->url_youtube);
+        if (!$info['id']) {
+            $this->addError('url_youtube', 'URL Video (YouTube atau Instagram) tidak valid.');
             return;
         }
 

@@ -9,7 +9,7 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> HOME</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <span class="current">VISI DAN MISI</span>
             </div>
@@ -25,6 +25,9 @@
                 <!-- Left Column: Sidebar Menu (Submenu Profil) -->
                 <aside class="profile-sidebar">
                     <div class="profile-sidebar-card">
+                        <!-- Desktop Widget Title -->
+                        <h4 class="profile-widget-title">Menu Profil</h4>
+
                         <!-- Mobile Minimalist Toggle Button -->
                         <button type="button" class="profile-sidebar-toggle" id="profileSidebarToggle">
                             <span class="toggle-text">Menu Profil</span>
@@ -33,26 +36,27 @@
 
                         <ul class="profile-menu-list" id="profileMenuList">
                             <li>
+                                <a href="{{ url('/profil/sambutan') }}" class="profile-menu-item">
+                                    <span class="label">Sambutan</span>
+                                </a>
+                            </li>
+                            <li>
                                 <a href="{{ url('/profil/tentang') }}" class="profile-menu-item">
-                                    <span class="num">01</span>
                                     <span class="label">Tentang</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ url('/profil/visimisi') }}" class="profile-menu-item active">
-                                    <span class="num">02</span>
                                     <span class="label">Visi dan Misi</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ url('/profil/struktur-organisasi') }}" class="profile-menu-item">
-                                    <span class="num">03</span>
                                     <span class="label">Struktur Organisasi</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ url('/profil/pegawai') }}" class="profile-menu-item">
-                                    <span class="num">04</span>
                                     <span class="label">Pegawai</span>
                                 </a>
                             </li>
@@ -81,35 +85,9 @@
 
                             {{-- 2. Display Visi, Misi, and Sinergi Text Cards Below --}}
                             @forelse ($visimisi->where('status', '!=', 'file') as $item)
-                                @php
-                                    $namaLower = strtolower($item->nama ?? '');
-                                    $isVisi = str_contains($namaLower, 'visi');
-                                    $isMisi = str_contains($namaLower, 'misi') && !$isVisi;
-                                    $isSinergi = str_contains($namaLower, 'sinergi');
-
-                                    if ($isVisi) {
-                                        $iconClass = 'fa-solid fa-eye';
-                                        $shapeClass = 'shape-visi';
-                                    } elseif ($isMisi) {
-                                        $iconClass = 'fa-solid fa-list-check';
-                                        $shapeClass = 'shape-misi';
-                                    } elseif ($isSinergi) {
-                                        $iconClass = 'fa-solid fa-handshake-angle';
-                                        $shapeClass = 'shape-sinergi';
-                                    } else {
-                                        $iconClass = 'fa-solid fa-bookmark';
-                                        $shapeClass = 'shape-default';
-                                    }
-                                @endphp
-
                                 <div class="profile-item-block visimisi-card">
                                     @if ($item->nama)
-                                        <div class="visimisi-title-shape {{ $shapeClass }}">
-                                            <div class="visimisi-icon-box">
-                                                <i class="{{ $iconClass }}"></i>
-                                            </div>
-                                            <h3 class="visimisi-shape-text">{{ strtoupper($item->nama) }}</h3>
-                                        </div>
+                                        <h3 class="visimisi-title">{{ strtoupper($item->nama) }}</h3>
                                     @endif
                                     <div class="profile-text-paragraph visimisi-text-box">
                                         {!! $item->keterangan !!}
@@ -117,20 +95,14 @@
                                 </div>
                             @empty
                                 <div class="profile-item-block visimisi-card">
-                                    <div class="visimisi-title-shape shape-visi">
-                                        <div class="visimisi-icon-box"><i class="fa-solid fa-eye"></i></div>
-                                        <h3 class="visimisi-shape-text">VISI</h3>
-                                    </div>
+                                    <h3 class="visimisi-title">VISI</h3>
                                     <p class="profile-text-paragraph visimisi-text-box">
                                         Mewujudkan Sumber Daya Manusia Koperasi dan Usaha Kecil Menengah Provinsi Kalimantan
                                         Selatan yang Berkualitas, Mandiri, Berdaya Saing, dan Berbasis Teknologi.
                                     </p>
                                 </div>
                                 <div class="profile-item-block visimisi-card">
-                                    <div class="visimisi-title-shape shape-misi">
-                                        <div class="visimisi-icon-box"><i class="fa-solid fa-list-check"></i></div>
-                                        <h3 class="visimisi-shape-text">MISI</h3>
-                                    </div>
+                                    <h3 class="visimisi-title">MISI</h3>
                                     <p class="profile-text-paragraph visimisi-text-box">
                                         1. Membangun Sumber Daya Manusia yang Berkualitas dan Berbudi Pekerti Luhur;<br>
                                         2. Mendorong Pertumbuhan Ekonomi yang Merata;<br>

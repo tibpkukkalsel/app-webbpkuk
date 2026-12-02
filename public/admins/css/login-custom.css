@@ -1,0 +1,528 @@
+/* =========================================================
+   PONDENET-INSPIRED MODERN LOGIN CSS - BALATKOP-UK KALSEL
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    min-height: 100vh;
+    width: 100%;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* MAIN PAGE CONTAINER */
+.pond-login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8fafc;
+    position: relative;
+}
+
+/* TOP BLUE HERO BANNER WITH CITY SKYLINE ILLUSTRATION */
+.pond-hero-banner {
+    background: linear-gradient(135deg, #0b5ed7 0%, #0066ff 50%, #0052cc 100%);
+    position: relative;
+    padding: 36px 48px 240px 48px;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* CITY BUILDINGS VECTOR SKYLINE ILLUSTRATION LAYER */
+.pond-city-skyline {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    opacity: 0.65;
+    z-index: 1;
+    pointer-events: none;
+    filter: saturate(1.2) contrast(1.05);
+}
+
+.pond-hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 94, 215, 0.45) 0%, rgba(0, 102, 255, 0.25) 50%, rgba(0, 82, 204, 0.65) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* TOP NAVBAR INSIDE BANNER */
+.pond-top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.pond-brand-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.pond-brand-logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+}
+
+.pond-brand-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.pond-brand-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    margin: 0;
+}
+
+.pond-brand-subtitle {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+}
+
+.pond-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.pond-nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.pond-nav-link:hover {
+    color: #ffffff;
+}
+
+.pond-contact-btn {
+    background: #ffffff;
+    color: #0066ff;
+    border: none;
+    padding: 9px 24px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pond-contact-btn:hover {
+    background: #f1f5f9;
+    color: #0052cc;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* FLOATING LOGIN CARD SECTION */
+.pond-card-section {
+    position: relative;
+    z-index: 20;
+    margin-top: -180px;
+    padding: 0 20px 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pond-login-card {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 25px 60px -12px rgba(0, 50, 150, 0.18), 0 10px 24px -5px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    max-width: 460px;
+    padding: 40px 36px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    position: relative;
+}
+
+/* CARD HEADER */
+.pond-card-header {
+    margin-bottom: 24px;
+}
+
+.pond-header-flex {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pond-card-logo-img {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+}
+
+.pond-header-text {
+    flex: 1;
+}
+
+.pond-card-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.pond-card-subtitle {
+    font-size: 0.88rem;
+    color: #64748b;
+    margin-top: 4px;
+    line-height: 1.45;
+}
+
+/* FORM CONTROLS */
+.pond-form-group {
+    margin-bottom: 20px;
+}
+
+.pond-form-label {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.pond-input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.pond-input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.pond-form-input {
+    width: 100%;
+    padding: 14px 18px 14px 46px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.pond-form-input::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.pond-form-input:focus {
+    border-color: #0066ff;
+    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.12);
+}
+
+.pond-password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 6px;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.pond-password-toggle:hover {
+    color: #0066ff;
+}
+
+/* CAPTCHA SECTION */
+.pond-captcha-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.pond-captcha-notice {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.pond-captcha-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.pond-captcha-img {
+    height: 72px;
+    width: auto;
+    max-width: 260px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    object-fit: contain;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.pond-captcha-refresh {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #0066ff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.2s ease;
+}
+
+.pond-captcha-refresh:hover {
+    background: #0066ff;
+    color: #ffffff;
+    border-color: #0066ff;
+}
+
+.captcha-boxes-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.captcha-pin-box {
+    width: 44px;
+    height: 50px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.captcha-pin-box:focus {
+    border-color: #0066ff;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15);
+}
+
+/* REMEMBER ME & FORGOT LINK ROW */
+.pond-options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.pond-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+}
+
+.pond-checkbox-input {
+    width: 17px;
+    height: 17px;
+    accent-color: #0066ff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.pond-forgot-link {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #0066ff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.pond-forgot-link:hover {
+    color: #0052cc;
+    text-decoration: underline;
+}
+
+/* SUBMIT BUTTON (VIBRANT BLUE PILL) */
+.pond-btn-submit {
+    width: 100%;
+    padding: 15px 24px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 102, 255, 0.32);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pond-btn-submit:hover {
+    background: linear-gradient(135deg, #0052cc 0%, #003db3 100%);
+    box-shadow: 0 12px 28px rgba(0, 102, 255, 0.45);
+    transform: translateY(-1px);
+}
+
+.pond-btn-submit:active {
+    transform: translateY(0);
+}
+
+/* DIVIDER & SECONDARY ACTION */
+.pond-divider-wrap {
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.pond-divider-wrap::before,
+.pond-divider-wrap::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.pond-divider-wrap span {
+    padding: 0 12px;
+}
+
+.pond-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 30px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    color: #334155;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pond-btn-secondary:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* ERROR MESSAGE */
+.error-msg {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ef4444;
+}
+
+/* PAGE FOOTER BELOW CARD */
+.pond-footer-note {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-top: 20px;
+}
+
+.pond-footer-note a {
+    color: #0066ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pond-footer-note a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .pond-hero-banner {
+        padding: 24px 20px 180px 20px;
+    }
+
+    .pond-brand-divider,
+    .pond-nav-link {
+        display: none;
+    }
+
+    .pond-card-section {
+        margin-top: -140px;
+        padding: 0 16px 40px 16px;
+    }
+
+    .pond-login-card {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .pond-card-title {
+        font-size: 1.5rem;
+    }
+}

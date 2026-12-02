@@ -28,10 +28,10 @@ class ProdukUmkm extends Model
     ];
 
     /**
-     * Relasi ke model GisWilayah
+     * Relasi ke model Wilayah
      */
     public function wilayah(): BelongsTo
     {
-        return $this->belongsTo(GisWilayah::class, 'id_wilayah', 'id_wilayah');
+        return $this->belongsTo(Wilayah::class, 'id_wilayah', 'id_wilayah');
     }
 }

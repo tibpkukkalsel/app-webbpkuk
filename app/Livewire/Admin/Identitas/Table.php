@@ -15,7 +15,7 @@ class Table extends Component
     {
         return view('livewire.admin.identitas.table',[
             'identitas'=>Identitas::orderBy('status')
-            ->orderBy('nama')->get()
+            ->orderBy('id_identitas')->get()
         ]);
     }
 }

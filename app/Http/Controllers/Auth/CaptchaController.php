@@ -17,59 +17,59 @@ class CaptchaController extends Controller
         $code = (string) mt_rand(100000, 999999);
         Session::put('captcha_code', $code);
 
-        // 2. Create image canvas (240x80 px)
-        $width = 240;
-        $height = 80;
+        // 2. Create image canvas (280x90 px)
+        $width = 280;
+        $height = 90;
         $image = imagecreatetruecolor($width, $height);
 
         // 3. Colors
-        $bgColor = imagecolorallocate($image, 255, 255, 255); // White background
-        $textColor = imagecolorallocate($image, 107, 17, 53); // Dark burgundy/purple
-        $noiseColor1 = imagecolorallocate($image, 180, 80, 120);
-        $noiseColor2 = imagecolorallocate($image, 210, 130, 160);
-        $lineColor = imagecolorallocate($image, 120, 20, 60);
+        $bgColor = imagecolorallocate($image, 255, 255, 255); // Pure white
+        $textColor = imagecolorallocate($image, 15, 23, 42); // Deep slate navy #0f172a
+        $noiseColor1 = imagecolorallocate($image, 203, 213, 225); // Light slate
+        $noiseColor2 = imagecolorallocate($image, 148, 163, 184);
+        $lineColor = imagecolorallocate($image, 0, 102, 255); // Blue accent
 
         // Fill background
         imagefill($image, 0, 0, $bgColor);
 
-        // 4. Render digits onto temporary canvas then scale up 2.2x for BIG font
-        $tempW = 120;
-        $tempH = 36;
+        // 4. Render digits onto compact temporary canvas then scale up 3.2x for VERY LARGE text
+        $tempW = 85;
+        $tempH = 22;
         $tempImg = imagecreatetruecolor($tempW, $tempH);
         $tempBg = imagecolorallocate($tempImg, 255, 255, 255);
-        $tempText = imagecolorallocate($tempImg, 107, 17, 53);
+        $tempText = imagecolorallocate($tempImg, 15, 23, 42);
         imagefill($tempImg, 0, 0, $tempBg);
 
         // Draw font 5 bold text on temp image
-        $charW = 18;
-        $startX = 6;
+        $charW = 13;
+        $startX = 4;
         for ($i = 0; $i < 6; $i++) {
             $char = $code[$i];
-            $cx = $startX + ($i * $charW) + mt_rand(-1, 1);
-            $cy = 8 + mt_rand(-3, 3);
+            $cx = $startX + ($i * $charW);
+            $cy = 3;
             imagestring($tempImg, 5, $cx, $cy, $char, $tempText);
             imagestring($tempImg, 5, $cx + 1, $cy, $char, $tempText);
             imagestring($tempImg, 5, $cx, $cy + 1, $char, $tempText);
         }
 
-        // Scale temp image up to main image (240x80)
+        // Scale temp image up to main image (280x90) with high crispness
         imagecopyresampled($image, $tempImg, 0, 0, 0, 0, $width, $height, $tempW, $tempH);
         imagedestroy($tempImg);
 
-        // 5. Add random noise dots over the scaled image
-        for ($i = 0; $i < 90; $i++) {
+        // 5. Add subtle noise dots around background
+        for ($i = 0; $i < 40; $i++) {
             $dotColor = ($i % 2 == 0) ? $noiseColor1 : $noiseColor2;
-            $dotSize = mt_rand(3, 7);
+            $dotSize = mt_rand(3, 5);
             imagefilledellipse($image, mt_rand(0, $width), mt_rand(0, $height), $dotSize, $dotSize, $dotColor);
         }
 
-        // 6. Add wavy noise lines over text
-        for ($i = 0; $i < 3; $i++) {
+        // 6. Add 2 light security lines
+        for ($i = 0; $i < 2; $i++) {
             $x1 = mt_rand(0, 30);
-            $y1 = mt_rand(10, $height - 10);
+            $y1 = mt_rand(15, $height - 15);
             $x2 = mt_rand($width - 40, $width);
-            $y2 = mt_rand(10, $height - 10);
-            imagesetthickness($image, mt_rand(2, 3));
+            $y2 = mt_rand(15, $height - 15);
+            imagesetthickness($image, 2);
             imageline($image, $x1, $y1, $x2, $y2, $lineColor);
         }
 

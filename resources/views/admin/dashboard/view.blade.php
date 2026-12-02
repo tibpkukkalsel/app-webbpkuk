@@ -10,17 +10,15 @@
         $isSuperadmin = $user->hasRole('Superadmin');
         $isAdminWebsite = $user->hasRole('Admin Website');
         $isAdminFasilitas = $user->hasRole('Admin Fasilitas');
-        $isAdminDiklat = $user->hasRole('Admin Diklat');
         $isAdminKemasan = $user->hasRole('Admin Layanan Kemasan');
         $isAdminHelpdesk = $user->hasRole('Admin Helpdesk');
 
         $canSeePosts = $isSuperadmin || $isAdminWebsite || $isAdminKemasan;
         $canSeeKontak = $isSuperadmin || $isAdminHelpdesk;
         $canSeeFasilitas = $isSuperadmin || $isAdminFasilitas;
-        $canSeeDiklat = $isSuperadmin || $isAdminDiklat;
-        $canSeeProdukCard = $isAdminKemasan && !$isSuperadmin;
+        $canSeeProdukCard = $isSuperadmin || $isAdminKemasan;
 
-        $visibleStatCardsCount = ($canSeePosts ? 1 : 0) + ($canSeeKontak ? 1 : 0) + ($canSeeFasilitas ? 1 : 0) + ($canSeeDiklat ? 1 : 0) + ($canSeeProdukCard ? 1 : 0);
+        $visibleStatCardsCount = ($canSeePosts ? 1 : 0) + ($canSeeKontak ? 1 : 0) + ($canSeeFasilitas ? 1 : 0) + ($canSeeProdukCard ? 1 : 0);
 
         if ($visibleStatCardsCount == 1) {
             $statColClass = 'col-12';
@@ -33,7 +31,7 @@
         }
 
         $showLeftCol = $canSeePosts || $canSeeFasilitas;
-        $showRightCol = $canSeeKontak || $canSeeDiklat || $isSuperadmin;
+        $showRightCol = $canSeeKontak || $isSuperadmin;
 
         $leftColClass = ($showLeftCol && !$showRightCol) ? 'col-lg-12' : 'col-lg-7';
         $rightColClass = (!$showLeftCol && $showRightCol) ? 'col-lg-12' : 'col-lg-5';
@@ -61,7 +59,7 @@
                     </h2>
                     <p class="mb-4 text-white text-opacity-90 fs-4" style="max-width: 680px; line-height: 1.5;">
                         Control Panel Resmi Balai Pelatihan Koperasi dan Usaha Kecil Provinsi Kalimantan Selatan. Pantau
-                        informasi publik, kelola reservasi fasilitas, dan update data diklat.
+                        informasi publik dan kelola reservasi fasilitas.
                     </p>
                     <div class="d-flex flex-wrap gap-2">
                         @hasanyrole('Superadmin|Admin Website|Admin Layanan Kemasan')
@@ -178,30 +176,7 @@
         </div>
         @endhasanyrole
 
-        <!-- Card 4: Realisasi Alumni Diklat GIS -->
-        @hasanyrole('Superadmin|Admin Diklat')
-        <div class="{{ $statColClass }}">
-            <div class="card stat-card-gradient-4 h-100 border-0 p-3">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                    <div class="glass-icon-box">
-                        <i class="ti ti-user-check"></i>
-                    </div>
-                    <span class="badge glass-pill px-3 py-1 rounded-pill fs-2">
-                        Alumni Diklat
-                    </span>
-                </div>
-                <h1 class="fw-extrabold mb-1 text-white display-5">{{ number_format($totalRealisasiDiklat) }}</h1>
-                <p class="text-white text-opacity-80 fs-3 mb-3 fw-medium">Total Alumni Terlatih</p>
-                <div
-                    class="d-flex align-items-center justify-content-between pt-2 border-top border-white border-opacity-25">
-                    <span class="badge glass-pill fs-2">Target: {{ number_format($totalTargetDiklat) }}</span>
-                    <span class="badge glass-pill fs-2">IKP: {{ number_format($totalRespondenIKP) }}</span>
-                </div>
-            </div>
-        </div>
-        @endhasanyrole
-
-        <!-- Card 5: Produk UMKM (Integrated into top stat row for Admin Layanan Kemasan) -->
+        <!-- Card 4: Produk UMKM (Layanan Kemasan) -->
         @if ($canSeeProdukCard)
         <div class="{{ $statColClass }}">
             <div class="card stat-card-gradient-4 h-100 border-0 p-3" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;">
@@ -357,8 +332,10 @@
                                                         style="max-width: 230px;" title="{{ $post->judul }}">
                                                         {{ $post->judul }}
                                                     </a>
-                                                    <small class="text-muted fs-1"><i
-                                                            class="ti ti-tag me-1"></i>{{ $post->kategori?->nama_kategori ?? 'Umum' }}</small>
+                                                    @if (!empty($post->kategori?->nama_kategori))
+                                                        <small class="text-muted fs-1"><i
+                                                                class="ti ti-tag me-1"></i>{{ $post->kategori->nama_kategori }}</small>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </td>
@@ -452,15 +429,15 @@
                                                 style="max-width: 200px;">{{ $pemesan->keperluan }}</small>
                                         </td>
                                         <td class="text-center">
-                                            @if ($pemesan->status == 'Disetujui' || $pemesan->status == 'Selesai')
+                                            @if (in_array(strtolower($pemesan->status), ['disetujui', 'selesai', 'approved']))
                                                 <span
-                                                    class="badge bg-success text-white fw-bold rounded-pill px-3 py-1 shadow-sm">{{ $pemesan->status }}</span>
-                                            @elseif($pemesan->status == 'Ditolak')
+                                                    class="badge bg-success text-white fw-bold rounded-pill px-3 py-1 shadow-sm">Disetujui</span>
+                                            @elseif(in_array(strtolower($pemesan->status), ['dibatalkan', 'ditolak', 'rejected', 'canceled']))
                                                 <span
-                                                    class="badge bg-danger text-white fw-bold rounded-pill px-3 py-1">Ditolak</span>
+                                                    class="badge bg-danger text-white fw-bold rounded-pill px-3 py-1 shadow-sm">Dibatalkan</span>
                                             @else
                                                 <span
-                                                    class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1 shadow-sm">Menunggu</span>
+                                                    class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1 shadow-sm">Menunggu Verifikasi</span>
                                             @endif
                                         </td>
                                         <td class="text-end pe-4 text-muted fs-2">
@@ -577,39 +554,6 @@
                         </div>
                         @endhasrole
 
-                        @hasanyrole('Superadmin|Admin Diklat')
-                        <div class="col-6">
-                            <a href="{{ route('layanan.view', ['tab' => 'target']) }}"
-                                class="card shortcut-card text-decoration-none p-3 h-100 shadow-sm">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="p-3 text-white rounded-3 shadow-sm"
-                                        style="background: linear-gradient(135deg, #10b981, #047857);">
-                                        <i class="ti ti-target fs-5"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold fs-3 text-dark">Target Diklat</div>
-                                        <small class="text-muted fs-1">Kuota Pelatihan</small>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-
-                        <div class="col-6">
-                            <a href="{{ route('layanan.view', ['tab' => 'realisasi']) }}"
-                                class="card shortcut-card text-decoration-none p-3 h-100 shadow-sm">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="p-3 text-white rounded-3 shadow-sm"
-                                        style="background: linear-gradient(135deg, #0ea5e9, #0369a1);">
-                                        <i class="ti ti-chart-line fs-5"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold fs-3 text-dark">Realisasi</div>
-                                        <small class="text-muted fs-1">Alumni Diklat</small>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        @endhasanyrole
 
                         @hasanyrole('Superadmin|Admin Layanan Kemasan')
                         <div class="col-6">

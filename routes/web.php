@@ -29,9 +29,11 @@ use App\Http\Controllers\InfografisController;
 use App\Http\Controllers\SeksiController;
 use App\Http\Controllers\JabatanController;
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\SambutanController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\Website\BerandaController as WebsiteBerandaController;
+use App\Http\Controllers\Website\SambutanController as WebsiteSambutanController;
 use App\Http\Controllers\Website\TentangController as WebsiteTentangController;
 use App\Http\Controllers\Website\VisimisiController as WebsiteVisimisiController;
 use App\Http\Controllers\Website\StorganisasiController as WebsiteStorganisasiController;
@@ -40,20 +42,46 @@ use App\Http\Controllers\Website\GaleriController as WebsiteGaleriController;
 use App\Http\Controllers\Website\AgendaController as WebsiteAgendaController;
 use App\Http\Controllers\Website\PegawaiController as WebsitePegawaiController;
 use App\Http\Controllers\Website\FasilitasController as WebsiteFasilitasController;
-use App\Http\Controllers\Website\DiklatController as WebsiteDiklatController;
 use App\Http\Controllers\Website\KontakController as WebsiteKontakController;
+use App\Http\Controllers\Website\SitemapController as WebsiteSitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [WebsiteBerandaController::class, 'view']);
+Route::get('/sitemap.xml', [WebsiteSitemapController::class, 'index'])->name('website.sitemap');
+Route::get('/laporan-pengembangan', function () {
+    $reportPath = storage_path('app/laporan_pengembangan.md');
+    if (!file_exists($reportPath)) {
+        $reportPath = 'C:\\Users\\sahru\\.gemini\\antigravity-ide\\brain\\90fa84ef-bf79-4844-9caf-933649965d73\\Laporan_Pengembangan_Database_dan_Aplikasi_Balatkop.md';
+    }
+    $content = file_exists($reportPath) ? file_get_contents($reportPath) : '';
+    return view('laporan-pengembangan', compact('content'));
+});
+Route::get('/laporan-relasi-tabel', function () {
+    return view('laporan-relasi-tabel');
+})->name('laporan.relasi-tabel');
+Route::get('/relasi-tabel', function () {
+    return redirect()->route('laporan.relasi-tabel');
+});
+Route::get('/profil/sambutan', [WebsiteSambutanController::class, 'view'])->name('website.profil.sambutan');
 Route::get('/profil/tentang', [WebsiteTentangController::class, 'view'])->name('website.profil.tentang');
 Route::get('/profil/visimisi', [WebsiteVisimisiController::class, 'view'])->name('website.profil.visimisi');
 Route::get('/profil/struktur-organisasi', [WebsiteStorganisasiController::class, 'view'])->name('website.profil.storganisasi');
 Route::get('/profil/pegawai', [WebsitePegawaiController::class, 'view'])->name('website.profil.pegawai');
-Route::get('/layanan/dashboard-diklat', [WebsiteDiklatController::class, 'view'])->name('website.layanan.diklat');
-Route::redirect('/layanan/peta-dan-dashboard-diklat', '/layanan/dashboard-diklat');
-Route::get('/layanan/identifikasi-kebutuhan-diklat', [WebsiteDiklatController::class, 'identifikasi'])->name('website.layanan.identifikasi');
-Route::get('/layanan/sertifikat-elektronik', [WebsiteDiklatController::class, 'sertifikat'])->name('website.layanan.sertifikat');
-Route::get('/layanan/survei-kepuasan-diklat', [WebsiteDiklatController::class, 'survei'])->name('website.layanan.survei');
+Route::get('/layanan/identifikasi-kebutuhan-diklat', function () {
+    $identitas = \App\Models\Identitas::all();
+    $tentang   = \App\Models\Tentang::all();
+    return view('pengembangan.view', compact('identitas', 'tentang'));
+})->name('website.layanan.identifikasi');
+Route::get('/layanan/sertifikat-elektronik', function () {
+    $identitas = \App\Models\Identitas::all();
+    $tentang   = \App\Models\Tentang::all();
+    return view('pengembangan.view', compact('identitas', 'tentang'));
+})->name('website.layanan.sertifikat');
+Route::get('/layanan/survei-kepuasan-diklat', function () {
+    $identitas = \App\Models\Identitas::all();
+    $tentang   = \App\Models\Tentang::all();
+    return view('pengembangan.view', compact('identitas', 'tentang'));
+})->name('website.layanan.survei');
 Route::get('/layanan/pemanfaatan-fasilitas', [WebsiteFasilitasController::class, 'view'])->name('website.layanan.fasilitas');
 Route::get('/layanan/pemanfaatan-fasilitas/pesan-online', [WebsiteFasilitasController::class, 'pesan'])
     ->middleware('throttle:15,1')
@@ -76,6 +104,7 @@ Route::get('/informasi/{slug}', [WebsiteInformasiController::class, 'detail'])->
 Route::get('/galeri', function() { return redirect('/galeri/foto'); })->name('website.galeri');
 Route::get('/galeri/foto', [WebsiteGaleriController::class, 'view'])->name('website.galeri.foto');
 Route::get('/galeri/video', [WebsiteGaleriController::class, 'viewVideo'])->name('website.galeri.video');
+Route::get('/galeri/video/{slug}', [WebsiteGaleriController::class, 'detailVideo'])->name('website.galeri.video.detail');
 Route::get('/galeri/foto/{slug}', [WebsiteGaleriController::class, 'detail'])->name('website.galeri.detail');
 Route::get('/galeri/{slug}', [WebsiteGaleriController::class, 'detail']);
 Route::get('/gallery/{slug}', [WebsiteGaleriController::class, 'detail']);
@@ -176,6 +205,9 @@ Route::prefix('cp-x14')
         //end crud INFOGRAFIS
         //end crud BERANDA
         //Start Crud PROFILE WEBSITE
+        Route::get('/profile/sambutan', [SambutanController::class, 'view'])
+            ->middleware('permission:profile.konfig')
+            ->name('sambutan.view');
         Route::get('/profile/tentang', [TentangController::class, 'view'])
             ->middleware('permission:profile.konfig')
             ->name('tentang.view');

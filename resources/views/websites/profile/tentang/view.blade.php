@@ -9,7 +9,7 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> HOME</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <span class="current">TENTANG</span>
             </div>
@@ -25,6 +25,9 @@
                 <!-- Left Column: Sidebar Menu (Submenu Profil) -->
                 <aside class="profile-sidebar">
                     <div class="profile-sidebar-card">
+                        <!-- Desktop Widget Title -->
+                        <h4 class="profile-widget-title">Menu Profil</h4>
+
                         <!-- Mobile Minimalist Toggle Button -->
                         <button type="button" class="profile-sidebar-toggle" id="profileSidebarToggle">
                             <span class="toggle-text">Menu Profil</span>
@@ -33,26 +36,27 @@
 
                         <ul class="profile-menu-list" id="profileMenuList">
                             <li>
+                                <a href="{{ url('/profil/sambutan') }}" class="profile-menu-item">
+                                    <span class="label">Sambutan</span>
+                                </a>
+                            </li>
+                            <li>
                                 <a href="{{ url('/profil/tentang') }}" class="profile-menu-item active">
-                                    <span class="num">01</span>
                                     <span class="label">Tentang</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ url('/profil/visimisi') }}" class="profile-menu-item">
-                                    <span class="num">02</span>
                                     <span class="label">Visi dan Misi</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ url('/profil/struktur-organisasi') }}" class="profile-menu-item">
-                                    <span class="num">03</span>
                                     <span class="label">Struktur Organisasi</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ url('/profil/pegawai') }}" class="profile-menu-item">
-                                    <span class="num">04</span>
                                     <span class="label">Pegawai</span>
                                 </a>
                             </li>

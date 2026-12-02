@@ -17,7 +17,6 @@ class RolePermissionSeeder extends Seeder
         $superadmin = Role::findByName('Superadmin');
         $adminWebsite = Role::findByName('Admin Website');
         $adminFasilitas = Role::findByName('Admin Fasilitas');
-        $adminDiklat = Role::findByName('Admin Diklat');
         $adminKemasan = Role::findByName('Admin Layanan Kemasan');
         $adminHelpdesk = Role::findByName('Admin Helpdesk');
 
@@ -36,11 +35,6 @@ class RolePermissionSeeder extends Seeder
             'fasilitas.konfig',
         ]);
 
-        // Admin Diklat mendapatkan permission dashboard diklat
-        $adminDiklat->syncPermissions([
-            'dashboard.view',
-            'layanan.konfig',
-        ]);
 
         // Admin Layanan Kemasan mendapatkan permission post dan produk umkm
         $adminKemasan->syncPermissions([

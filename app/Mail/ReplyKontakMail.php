@@ -27,8 +27,8 @@ class ReplyKontakMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address('bpkuk.provkalsel@gmail.com', 'Balatkop UKM Kalsel'),
-            replyTo: [new Address('bpkuk.provkalsel@gmail.com', 'Balatkop UKM Kalsel')],
+            from: new Address('bpkuk.provkalsel@gmail.com', 'Balatkop-UK Kalsel'),
+            replyTo: [new Address('bpkuk.provkalsel@gmail.com', 'Balatkop-UK Kalsel')],
             subject: $this->balasan->subjek_balasan ?? ('Re: ' . $this->kontak->subjek),
         );
     }

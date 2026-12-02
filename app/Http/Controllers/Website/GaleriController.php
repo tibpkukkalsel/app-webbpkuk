@@ -102,9 +102,10 @@ class GaleriController extends Controller
             cache()->put($viewKey, true, now()->addHour());
         }
 
-        // 5 Informasi / Galeri Terbaru
-        $latestPosts = Post::with('kategori')
+        // 5 Galeri Foto Lainnya
+        $latestPosts = Post::with(['kategori', 'galeri'])
             ->where('status', 2)
+            ->has('galeri')
             ->where('id_post', '!=', $post->id_post)
             ->latest('created_at')
             ->take(5)
@@ -132,4 +133,48 @@ class GaleriController extends Controller
             'identitas'
         ));
     }
+
+    public function detailVideo(Request $request, $slug)
+    {
+        $video = Video::with(['kategori', 'user'])
+            ->where('status', 2)
+            ->where(function ($q) use ($slug) {
+                $q->where('slug', $slug)
+                  ->orWhere('id_video', $slug);
+            })
+            ->firstOrFail();
+
+        // Increment count view per hour per device
+        $ip = $request->ip();
+        $userAgent = md5($request->userAgent() ?? '');
+        $currentHour = date('YmdH');
+        $viewKey = 'viewed_video_' . $video->id_video . '_' . md5($ip . '_' . $userAgent) . '_' . $currentHour;
+
+        if (!$request->session()->has($viewKey) && !cache()->has($viewKey)) {
+            $video->increment('view_count');
+            $request->session()->put($viewKey, true);
+            cache()->put($viewKey, true, now()->addHour());
+        }
+
+        // 5 Video Lainnya / Terbaru
+        $latestVideos = Video::with('kategori')
+            ->where('status', 2)
+            ->where('id_video', '!=', $video->id_video)
+            ->latest('created_at')
+            ->take(5)
+            ->get();
+
+        $kategoriList = \App\Models\Kategori::orderBy('kategori')->get();
+        $tentang = Tentang::all();
+        $identitas = Identitas::all();
+
+        return view('websites.galeri.detail-video', compact(
+            'video',
+            'latestVideos',
+            'kategoriList',
+            'tentang',
+            'identitas'
+        ));
+    }
 }
+

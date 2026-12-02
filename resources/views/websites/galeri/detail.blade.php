@@ -36,7 +36,7 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house me-1"></i> BERANDA</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <a href="{{ url('/galeri') }}">GALERI FOTO</a>
                 <span class="separator">/</span>
@@ -102,15 +102,10 @@
                         <div class="galeri-photos-wrapper mb-4">
                             <div class="galeri-photos-grid">
                                 @foreach ($allPhotos as $index => $photo)
-                                    <div class="galeri-photo-card" onclick="openPhotoLightboxByIndex({{ $index }})" title="Klik untuk memperbesar">
+                                    <div class="galeri-photo-card" onclick="openPhotoLightboxByIndex({{ $index }})" title="Klik untuk melihat foto">
                                         <img src="{{ $photo['src'] }}" alt="{{ $photo['caption'] }}" loading="lazy">
                                         <div class="galeri-photo-overlay">
-                                            <div class="zoom-icon-box">
-                                                <i class="fa-solid fa-magnifying-glass-plus"></i>
-                                            </div>
-                                        </div>
-                                        <div class="photo-icon-badge">
-                                            <i class="fa-regular fa-image"></i>
+                                            <i class="fa-solid fa-magnifying-glass-plus"></i>
                                         </div>
                                     </div>
                                 @endforeach
@@ -138,35 +133,43 @@
                         </div>
                     @endif
 
-                    <!-- 6. TOMBOL SHARE -->
-                    <div class="detail-share-section mt-4">
-                        <span class="share-title"><i class="fa-solid fa-share-nodes me-2 text-blue"></i> Bagikan Galeri:</span>
-                        <div class="share-buttons-wrap">
+                    <!-- 6. TOMBOL SHARE (WHATSAPP, FACEBOOK, INSTAGRAM, SALIN LINK) -->
+                    <div class="detail-share-section">
+                        <h3 class="share-heading">Bagikan</h3>
+                        <div class="share-buttons-row">
                             @php
                                 $shareUrl = url()->current();
-                                $waText = rawurlencode('Galeri Foto: ' . $post->judul . "\n" . $shareUrl);
-                                $fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' . urlencode($shareUrl);
+                                $waText = rawurlencode($post->judul . "\n" . $shareUrl);
                                 $waUrl = 'https://api.whatsapp.com/send?text=' . $waText;
+                                $fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' . urlencode($shareUrl);
                             @endphp
                             <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer"
-                                class="btn-share share-wa" title="Bagikan ke WhatsApp">
-                                <i class="fa-brands fa-whatsapp me-2"></i>
-                                <span>WhatsApp</span>
+                                class="btn-share-box" title="Bagikan ke WhatsApp">
+                                <span class="share-box-icon">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </span>
+                                <span class="share-box-label">WhatsApp</span>
                             </a>
                             <a href="{{ $fbUrl }}" target="_blank" rel="noopener noreferrer"
-                                class="btn-share share-fb" title="Bagikan ke Facebook">
-                                <i class="fa-brands fa-facebook-f me-2"></i>
-                                <span>Facebook</span>
+                                class="btn-share-box" title="Bagikan ke Facebook">
+                                <span class="share-box-icon">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </span>
+                                <span class="share-box-label">Facebook</span>
                             </a>
-                            <button type="button" class="btn-share share-ig" id="btnShareIg"
+                            <button type="button" class="btn-share-box" id="btnShareIg"
                                 onclick="shareToInstagram('{{ $shareUrl }}')" title="Bagikan ke Instagram">
-                                <i class="fa-brands fa-instagram me-2"></i>
-                                <span>Instagram</span>
+                                <span class="share-box-icon">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </span>
+                                <span class="share-box-label">Instagram</span>
                             </button>
-                            <button type="button" class="btn-share share-copy" id="btnCopyLink"
+                            <button type="button" class="btn-share-box" id="btnCopyLink"
                                 onclick="copyShareLink('{{ $shareUrl }}')" title="Salin Tautan">
-                                <i class="fa-solid fa-link me-2" id="copyBtnIcon"></i>
-                                <span id="copyBtnText">Salin Link</span>
+                                <span class="share-box-icon">
+                                    <i class="fa-solid fa-link" id="copyBtnIcon"></i>
+                                </span>
+                                <span class="share-box-label" id="copyBtnText">Salin Link</span>
                             </button>
                         </div>
                     </div>
@@ -177,55 +180,48 @@
                 <aside class="informasi-sidebar-wrap">
 
                     <!-- WIDGET 1: 5 INFORMASI TERBARU -->
+                    <!-- WIDGET 1: 5 GALERI FOTO LAINNYA -->
                     <div class="sidebar-widget-card">
                         <div class="widget-header">
                             <h3 class="widget-header-title">
-                                <i class="fa-solid fa-newspaper text-blue ms-1 me-3"></i>
-                                <span>Informasi Terbaru</span>
+                                <span>Galeri Foto Lainnya</span>
                             </h3>
                         </div>
                         <div class="widget-body">
                             <div class="latest-info-list">
                                 @forelse ($latestPosts as $lp)
                                     @php
+                                        $firstGaleriImg = $lp->galeri->first()?->gambar;
                                         $lpThumb = $lp->thumbnail
                                             ? asset('storage/post/thumbnail/' . $lp->thumbnail)
-                                            : null;
-                                        $lpJenisIcon = 'fa-solid fa-newspaper';
-                                        if (in_array(strtolower($lp->jenis ?? ''), ['tips', 'info'])) {
-                                            $lpJenisIcon = 'fa-solid fa-lightbulb';
-                                        } elseif (strtolower($lp->jenis ?? '') === 'artikel') {
-                                            $lpJenisIcon = 'fa-solid fa-file-pen';
-                                        }
+                                            : ($firstGaleriImg ? asset('storage/galeri/' . $firstGaleriImg) : null);
                                     @endphp
-                                    <a href="{{ route('website.informasi.detail', $lp->slug ?? $lp->id_post) }}"
+                                    <a href="{{ route('website.galeri.detail', $lp->slug ?? $lp->id_post) }}"
                                         class="latest-info-item">
                                         <div class="latest-info-thumb">
                                             @if ($lpThumb)
                                                 <img src="{{ $lpThumb }}" alt="{{ $lp->judul }}" loading="lazy">
                                             @else
                                                 <div class="latest-thumb-placeholder">
-                                                    <i class="{{ $lpJenisIcon }}"></i>
+                                                    <span>FOTO</span>
                                                 </div>
                                             @endif
                                         </div>
                                         <div class="latest-info-details">
                                             <span class="latest-info-meta">
-                                                <i class="fa-regular fa-calendar-days me-2"></i>
                                                 {{ $lp->created_at ? $lp->created_at->format('d') . ' ' . bulan_indo($lp->created_at) . ' ' . $lp->created_at->format('Y') : '-' }}
                                             </span>
                                             <h4 class="latest-info-title">{{ Str::limit($lp->judul, 50) }}</h4>
                                         </div>
                                     </a>
                                 @empty
-                                    <div class="sidebar-empty-text">Belum ada informasi terbaru.</div>
+                                    <div class="sidebar-empty-text">Belum ada galeri foto lainnya.</div>
                                 @endforelse
                             </div>
                         </div>
                         <div class="widget-footer text-center">
-                            <a href="{{ url('/informasi') }}" class="btn-sidebar-more">
-                                <span>Lihat Semua Informasi</span>
-                                <i class="fa-solid fa-arrow-right ms-2"></i>
+                            <a href="{{ url('/galeri') }}" class="btn-sidebar-more">
+                                <span>Lihat Semua Galeri Foto</span>
                             </a>
                         </div>
                     </div>
@@ -234,7 +230,6 @@
                     <div class="sidebar-widget-card mt-4">
                         <div class="widget-header">
                             <h3 class="widget-header-title">
-                                <i class="fa-solid fa-fire text-amber ms-1 me-3"></i>
                                 <span>Tag Populer</span>
                             </h3>
                         </div>
@@ -242,7 +237,7 @@
                             <div class="popular-tags-grid">
                                 @forelse ($popularHashtags->take(6) as $tag)
                                     <a href="{{ url('/informasi?q=' . urlencode($tag->hashtag)) }}"
-                                        class="popular-tag-item" data-tooltip="#{{ $tag->hashtag }}"
+                                        class="popular-tag-item"
                                         title="#{{ $tag->hashtag }} ({{ $tag->posts_count }} postingan)">
                                         <span class="tag-label-wrap">
                                             <span class="tag-hash">#</span><span
@@ -251,7 +246,16 @@
                                         <span class="tag-count-badge">{{ $tag->posts_count }}</span>
                                     </a>
                                 @empty
-                                    <div class="sidebar-empty-text">Belum ada tag populer.</div>
+                                    @php
+                                        $defaultPlaceholderTags = ['Balatkop', 'Koperasi', 'UMKM', 'Pelatihan', 'Kalsel', 'Informasi'];
+                                    @endphp
+                                    @foreach ($defaultPlaceholderTags as $pTag)
+                                        <a href="{{ url('/informasi?q=' . urlencode($pTag)) }}" class="popular-tag-item">
+                                            <span class="tag-label-wrap">
+                                                <span class="tag-hash">#</span><span class="tag-name">{{ $pTag }}</span>
+                                            </span>
+                                        </a>
+                                    @endforeach
                                 @endforelse
                             </div>
                         </div>

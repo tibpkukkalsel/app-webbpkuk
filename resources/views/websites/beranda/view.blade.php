@@ -94,20 +94,21 @@
 
                 <!-- Feature Quick Action Cards (3 Column) -->
                 <div class="action-cards-grid">
-                    <!-- Blue Card: Dashboard Diklat -->
-                    <a href="{{ url('/layanan/dashboard-diklat') }}" class="action-card card-blue">
+                    <!-- Blue Card: Sewa Fasilitas -->
+                    <a href="{{ url('/layanan/pemanfaatan-fasilitas') }}" class="action-card card-blue">
                         <div class="card-icon-box">
-                            <i class="fa-solid fa-chart-column"></i>
+                            <i class="fa-solid fa-building-user"></i>
                         </div>
-                        <span class="card-text">DASHBOARD DIKLAT</span>
+                        <span class="card-text">SEWA FASILITAS</span>
                     </a>
 
-                    <!-- Green Card: Identifikasi Diklat -->
-                    <a href="{{ url('/layanan/identifikasi-kebutuhan-diklat') }}" class="action-card card-green">
+                    <!-- Green Card: Layanan Kemasan -->
+                    <a href="https://pusatlayanankemasankalsel.com/" target="_blank" rel="noopener noreferrer"
+                        class="action-card card-green">
                         <div class="card-icon-box">
-                            <i class="fa-solid fa-file-pen"></i>
+                            <i class="fa-solid fa-box-open"></i>
                         </div>
-                        <span class="card-text">IDENTIFIKASI DIKLAT</span>
+                        <span class="card-text">LAYANAN KEMASAN</span>
                     </a>
 
                     <!-- Yellow/Gold Card: Layanan Lainnya Trigger Button -->
@@ -132,12 +133,9 @@
                 <!-- Modal Header -->
                 <div class="layanan-modal-header">
                     <div class="modal-header-title">
-                        <div class="modal-header-icon-box">
-                            <i class="fa-solid fa-layer-group text-blue"></i>
-                        </div>
                         <div>
-                            <h3 class="modal-main-heading">Portal Layanan Balatkop-UK</h3>
-                            <p class="modal-sub-heading">Pilih jenis layanan publik digital yang Anda butuhkan</p>
+                            <h3 class="modal-main-heading">Portal Layanan Balai Pelatihan Koperasi dan Usaha Kecil Provinsi
+                                Kalimantan Selatan</h3>
                         </div>
                     </div>
                     <button type="button" class="layanan-modal-close" id="layananModalClose" aria-label="Tutup">
@@ -149,34 +147,10 @@
                 <div class="layanan-modal-body">
                     <div class="layanan-grid-container">
 
-                        <!-- Item 1: Dashboard Diklat -->
-                        <a href="{{ url('/layanan/dashboard-diklat') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box bg-icon-blue">
-                                <i class="fa-solid fa-chart-column"></i>
-                            </div>
-                            <div class="layanan-item-info">
-                                <h4 class="layanan-item-title">Dashboard Diklat</h4>
-                                <p class="layanan-item-desc">Informasi & statistik data pelatihan Koperasi dan UMKM.</p>
-                            </div>
-                            <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
-                        </a>
-
-                        <!-- Item 2: Pemanfaatan Fasilitas -->
-                        <a href="{{ url('/layanan/pemanfaatan-fasilitas') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box bg-icon-emerald">
-                                <i class="fa-solid fa-building-user"></i>
-                            </div>
-                            <div class="layanan-item-info">
-                                <h4 class="layanan-item-title">Pemanfaatan Fasilitas</h4>
-                                <p class="layanan-item-desc">Sewa & reservasi gedung, aula, wisma, atau ruang pelatihan.</p>
-                            </div>
-                            <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
-                        </a>
-
-                        <!-- Item 3: Layanan Kemasan -->
+                        <!-- Item 1: Layanan Kemasan -->
                         <a href="https://pusatlayanankemasankalsel.com/" target="_blank" rel="noopener noreferrer"
                             class="layanan-item-card">
-                            <div class="layanan-item-icon-box bg-icon-amber">
+                            <div class="layanan-item-icon-box">
                                 <i class="fa-solid fa-box-open"></i>
                             </div>
                             <div class="layanan-item-info">
@@ -189,38 +163,52 @@
                             <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
                         </a>
 
-                        <!-- Item 4: Identifikasi Kebutuhan Pelatihan -->
+                        <!-- Item 2: Identifikasi Kebutuhan Pelatihan -->
                         <a href="{{ url('/layanan/identifikasi-kebutuhan-diklat') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box bg-icon-purple">
+                            <div class="layanan-item-icon-box">
                                 <i class="fa-solid fa-clipboard-list"></i>
                             </div>
                             <div class="layanan-item-info">
                                 <h4 class="layanan-item-title">Identifikasi Kebutuhan Pelatihan</h4>
-                                <p class="layanan-item-desc">Pengisian formulir kebutuhan diklat bagi pengurus/UMKM.</p>
+                                <p class="layanan-item-desc">Formulir usulan dan survei kebutuhan pelatihan.</p>
                             </div>
                             <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
                         </a>
 
-                        <!-- Item 5: Sertifikat Elektronik -->
+                        <!-- Item 3: Sertifikat Elektronik -->
                         <a href="{{ url('/layanan/sertifikat-elektronik') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box bg-icon-rose">
+                            <div class="layanan-item-icon-box">
                                 <i class="fa-solid fa-certificate"></i>
                             </div>
                             <div class="layanan-item-info">
                                 <h4 class="layanan-item-title">Sertifikat Elektronik</h4>
-                                <p class="layanan-item-desc">Verifikasi keabsahan & download e-sertifikat alumni diklat.</p>
+                                <p class="layanan-item-desc">Verifikasi keabsahan & download e-sertifikat alumni pelatihan.
+                                </p>
                             </div>
                             <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
                         </a>
 
-                        <!-- Item 6: Survei Kepuasan Diklat -->
+                        <!-- Item 4: Survei Kepuasan Diklat -->
                         <a href="{{ url('/layanan/survei-kepuasan-diklat') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box bg-icon-indigo">
+                            <div class="layanan-item-icon-box">
                                 <i class="fa-solid fa-square-poll-vertical"></i>
                             </div>
                             <div class="layanan-item-info">
-                                <h4 class="layanan-item-title">Survei Kepuasan Diklat (SKM)</h4>
-                                <p class="layanan-item-desc">Penilaian indeks kepuasan masyarakat atas pelayanan diklat.</p>
+                                <h4 class="layanan-item-title">Survei Kepuasan Diklat</h4>
+                                <p class="layanan-item-desc">Kuesioner evaluasi dan penilaian mutu penyelenggaraan
+                                    pelatihan.</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
+                        </a>
+
+                        <!-- Item 5: Sewa Fasilitas -->
+                        <a href="{{ url('/layanan/pemanfaatan-fasilitas') }}" class="layanan-item-card">
+                            <div class="layanan-item-icon-box">
+                                <i class="fa-solid fa-building-user"></i>
+                            </div>
+                            <div class="layanan-item-info">
+                                <h4 class="layanan-item-title">Sewa Fasilitas</h4>
+                                <p class="layanan-item-desc">Sewa gedung aula, kelas dan asrama.</p>
                             </div>
                             <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
                         </a>
@@ -251,7 +239,8 @@
                                     </a>
                                 @else
                                     <img src="{{ asset('storage/infografis/' . $info->gambar) }}"
-                                        alt="{{ $info->judul }}" class="full-banner-img" loading="lazy" decoding="async">
+                                        alt="{{ $info->judul }}" class="full-banner-img" loading="lazy"
+                                        decoding="async">
                                 @endif
                             </div>
                         </div>
@@ -530,8 +519,8 @@
                                             @endif
                                         </span>
                                         <h3 class="news-title">
-                                            <a
-                                                href="{{ route('website.informasi.detail', $b->slug ?? $b->id_post) }}">{{ $b->judul }}</a>
+                                            <a href="{{ route('website.informasi.detail', $b->slug ?? $b->id_post) }}"
+                                                title="{{ $b->judul }}">{{ Str::limit($b->judul, 75) }}</a>
                                         </h3>
                                         @php
                                             $rawSummary = !empty(trim($b->ringkasan ?? '')) ? $b->ringkasan : $b->isi;
@@ -625,8 +614,8 @@
                                         <span class="news-category-label">{{ $f->kategori?->kategori ?? 'GALERI FOTO' }}
                                             &bull; {{ $totalFoto }} FOTO</span>
                                         <h3 class="news-title">
-                                            <a
-                                                href="{{ route('website.galeri.detail', $f->slug ?? $f->id_post) }}">{{ $f->judul }}</a>
+                                            <a href="{{ route('website.galeri.detail', $f->slug ?? $f->id_post) }}"
+                                                title="{{ $f->judul }}">{{ Str::limit($f->judul, 75) }}</a>
                                         </h3>
                                     </div>
                                 </article>
@@ -671,18 +660,18 @@
                             @forelse($galeriVideo as $v)
                                 <article class="news-card">
                                     <div class="news-image-box">
-                                        <a href="https://www.youtube.com/watch?v={{ $v->youtube_id }}"
-                                            class="news-img-link" title="Putar Video" target="_blank">
-                                            <img src="https://img.youtube.com/vi/{{ $v->youtube_id }}/hqdefault.jpg"
-                                                alt="{{ $v->judul }}" loading="lazy" decoding="async"
-                                                style="width:100%; height:100%; object-fit:cover;">
+                                        <a href="{{ url('/galeri/video/' . ($v->slug ?: $v->id_video)) }}"
+                                            class="news-img-link" title="Tonton Video">
+                                            <img src="{{ $v->thumbnail_url }}" alt="{{ $v->judul }}" loading="lazy"
+                                                decoding="async" style="width:100%; height:100%; object-fit:cover;">
                                             <div class="video-play-btn-center">
                                                 <i class="fa-solid fa-play"></i>
                                             </div>
                                             <div class="blue-overlay-hover">
                                                 <div class="read-more-btn">
-                                                    <i class="fa-solid fa-circle-play"></i>
-                                                    <span>Putar Video</span>
+                                                    <i
+                                                        class="fa-solid {{ $v->is_instagram ? 'fa-brands fa-instagram' : 'fa-circle-play' }}"></i>
+                                                    <span>Tonton Video</span>
                                                 </div>
                                             </div>
                                         </a>
@@ -694,10 +683,17 @@
                                         </div>
                                     </div>
                                     <div class="news-details">
-                                        <span class="news-category-label">{{ $v->kategori?->kategori ?? 'VIDEO' }}</span>
+                                        <span class="news-category-label">
+                                            @if ($v->is_instagram)
+                                                <i class="fa-brands fa-instagram me-1 text-danger"></i> INSTAGRAM
+                                            @else
+                                                <i class="fa-solid fa-video me-1 text-blue"></i>
+                                                {{ $v->kategori?->kategori ?? 'VIDEO' }}
+                                            @endif
+                                        </span>
                                         <h3 class="news-title">
-                                            <a href="https://www.youtube.com/watch?v={{ $v->youtube_id }}"
-                                                target="_blank">{{ $v->judul }}</a>
+                                            <a href="{{ url('/galeri/video/' . ($v->slug ?: $v->id_video)) }}"
+                                                title="{{ $v->judul }}">{{ Str::limit($v->judul, 75) }}</a>
                                         </h3>
                                     </div>
                                 </article>
@@ -786,7 +782,7 @@
                                         </span>
                                     </div>
                                     <h4 class="popular-title">
-                                        {{ $pop->judul }}
+                                        {{ Str::limit($pop->judul, 65) }}
                                     </h4>
                                 </div>
                             </a>
@@ -858,6 +854,15 @@
                                 }
                             }
 
+                            // Format tanggal pendek (09.01.26)
+                            $dateShort = '-';
+                            if ($tglAwal) {
+                                $dateShort = $tglAwal->format('d.m.y');
+                                if ($tglAkhirObj && $tglAkhirObj->format('Y-m-d') !== $tglAwal->format('Y-m-d')) {
+                                    $dateShort .= ' - ' . $tglAkhirObj->format('d.m.y');
+                                }
+                            }
+
                             $jamText = '';
                             if ($a->jam_mulai) {
                                 $jamMulai = \Carbon\Carbon::parse($a->jam_mulai)->format('H:i');
@@ -888,7 +893,13 @@
                                 }
                             }
                         @endphp
-                        <div class="agenda-card">
+                        <div class="agenda-card" style="cursor: pointer;" data-title="{{ e($a->nama) }}"
+                            data-status-text="{{ $statusText }}"
+                            data-status-class="{{ $statusClass === 'status-active' ? 'status-active-badge' : ($statusClass === 'status-ended' ? 'status-ended-badge' : 'status-upcoming-badge') }}"
+                            data-date="{{ $formattedDate }}" data-date-short="{{ $dateShort }}"
+                            data-time="{{ $jamText ? $jamText . ' WITA' : '' }}"
+                            data-location="{{ e($a->tempat ?? '') }}" data-description="{{ e($a->deskripsi ?? '') }}"
+                            onclick="openAgendaModalFromCard(this)">
                             <div class="agenda-card-top">
                                 <div class="agenda-date-box">
                                     <div class="agenda-day"
@@ -899,7 +910,8 @@
                                 <div class="agenda-body">
                                     <span class="status-pill {{ $statusClass }}">{{ $statusText }}</span>
                                     <h3 class="agenda-card-title">
-                                        <a href="#">{{ $a->nama }}</a>
+                                        <a href="javascript:void(0)"
+                                            onclick="openAgendaModalFromCard(this.closest('.agenda-card')); event.stopPropagation();">{{ $a->nama }}</a>
                                     </h3>
                                 </div>
                             </div>
@@ -910,6 +922,11 @@
                                 @if ($jamText)
                                     <span class="meta-item" title="Waktu Agenda">
                                         <i class="fa-regular fa-clock"></i> {{ $jamText }} WITA
+                                    </span>
+                                @endif
+                                @if (!empty($a->tempat))
+                                    <span class="meta-item" title="Lokasi Agenda">
+                                        <i class="fa-solid fa-location-dot"></i> {{ $a->tempat }}
                                     </span>
                                 @endif
                             </div>
@@ -1045,11 +1062,280 @@
 
         </div>
     </section>
+
+    <!-- AGENDA DETAIL MODAL (MATCHING REFERENCE DESIGN) -->
+    <div class="agenda-modal-overlay" id="agendaDetailModal" role="dialog" aria-modal="true"
+        aria-labelledby="agendaModalTitle">
+        <div class="agenda-modal-backdrop" id="agendaModalBackdrop"></div>
+        <div class="agenda-modal-dialog">
+            <div class="agenda-modal-card">
+
+                <!-- Close Button (Top Right Blue Square Button) -->
+                <button type="button" class="agenda-modal-close-btn" id="agendaModalCloseBtn" aria-label="Tutup Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- Left Blue Accent Container -->
+                <div class="agenda-accent-container">
+                    <!-- Status Badge (Tetap di Atas) -->
+                    <div class="agenda-status-wrap">
+                        <span class="agenda-custom-badge" id="agendaModalStatusBadge">Belum Dimulai</span>
+                    </div>
+
+                    <!-- Judul Agenda di Atas Berwarna Biru -->
+                    <div class="agenda-field-block">
+                        <h3 class="agenda-val-title" id="agendaModalTitle">Judul Agenda Kegiatan</h3>
+                    </div>
+
+                    <!-- Mulai (Date & Time) -->
+                    <div class="agenda-field-block">
+                        <span class="agenda-field-title">Mulai</span>
+                        <div class="agenda-meta-row">
+                            <div class="agenda-meta-inline">
+                                <i class="fa-regular fa-calendar agenda-icon-blue"></i>
+                                <span class="agenda-val-bold" id="agendaModalDate">-</span>
+                            </div>
+                            <div class="agenda-meta-inline" id="agendaModalTimeWrap">
+                                <i class="fa-regular fa-clock agenda-icon-blue"></i>
+                                <span class="agenda-val-bold" id="agendaModalTime">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tempat (Location) -->
+                    <div class="agenda-field-block" id="agendaModalLocationWrap">
+                        <span class="agenda-field-title">Tempat</span>
+                        <div class="agenda-meta-row">
+                            <div class="agenda-meta-inline location-inline">
+                                <i class="fa-solid fa-location-dot agenda-icon-blue"></i>
+                                <span class="agenda-val-bold" id="agendaModalLocation">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deskripsi / Keterangan (Jika ada) -->
+                    <div class="agenda-field-block agenda-desc-block" id="agendaModalDescWrap" style="display: none;">
+                        <span class="agenda-field-title">Keterangan</span>
+                        <div class="agenda-desc-text" id="agendaModalDescBody"></div>
+                    </div>
+                </div>
+
+                <!-- Bagikan Section -->
+                <div class="agenda-share-section">
+                    <h4 class="agenda-share-heading">Bagikan</h4>
+                    <div class="agenda-share-btn-group">
+                        <!-- WhatsApp -->
+                        <button type="button" class="agenda-share-btn share-whatsapp" id="shareWhatsAppBtn"
+                            title="Bagikan ke WhatsApp">
+                            <span class="share-icon-box"><i class="fa-brands fa-whatsapp"></i></span>
+                            <span class="share-label-box">WhatsApp</span>
+                        </button>
+
+                        <!-- Facebook -->
+                        <button type="button" class="agenda-share-btn share-facebook" id="shareFacebookBtn"
+                            title="Bagikan ke Facebook">
+                            <span class="share-icon-box"><i class="fa-brands fa-facebook-f"></i></span>
+                            <span class="share-label-box">Facebook</span>
+                        </button>
+
+                        <!-- Instagram -->
+                        <button type="button" class="agenda-share-btn share-instagram" id="shareInstagramBtn"
+                            title="Bagikan ke Instagram">
+                            <span class="share-icon-box"><i class="fa-brands fa-instagram"></i></span>
+                            <span class="share-label-box">Instagram</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
     <script>
+        // Toast Helper
+        function showAgendaToast(msg) {
+            let toast = document.getElementById('agendaShareToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'agendaShareToast';
+                toast.className = 'agenda-share-toast';
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-success me-1"></i> ${msg}`;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3200);
+        }
+
+        function openAgendaModalFromCard(cardEl) {
+            if (!cardEl) return;
+
+            const title = cardEl.getAttribute('data-title') || 'Agenda Kegiatan';
+            const statusText = cardEl.getAttribute('data-status-text') || 'Belum Dimulai';
+            const statusClass = cardEl.getAttribute('data-status-class') || 'status-upcoming-badge';
+            const date = cardEl.getAttribute('data-date-short') || cardEl.getAttribute('data-date') || '-';
+            const time = cardEl.getAttribute('data-time') || '';
+            const location = cardEl.getAttribute('data-location') || '';
+            const description = cardEl.getAttribute('data-description') || '';
+
+            const modal = document.getElementById('agendaDetailModal');
+            const badgeEl = document.getElementById('agendaModalStatusBadge');
+            const titleEl = document.getElementById('agendaModalTitle');
+            const dateEl = document.getElementById('agendaModalDate');
+            const timeEl = document.getElementById('agendaModalTime');
+            const timeWrap = document.getElementById('agendaModalTimeWrap');
+            const locationEl = document.getElementById('agendaModalLocation');
+            const locationWrap = document.getElementById('agendaModalLocationWrap');
+            const descBody = document.getElementById('agendaModalDescBody');
+            const descWrap = document.getElementById('agendaModalDescWrap');
+
+            if (badgeEl) {
+                badgeEl.textContent = statusText;
+                badgeEl.className = 'agenda-custom-badge ' + statusClass;
+            }
+
+            if (titleEl) titleEl.textContent = title;
+            if (dateEl) dateEl.textContent = date;
+
+            if (time && time.trim() !== '') {
+                if (timeEl) timeEl.textContent = time;
+                if (timeWrap) timeWrap.style.display = 'inline-flex';
+            } else {
+                if (timeWrap) timeWrap.style.display = 'none';
+            }
+
+            if (location && location.trim() !== '') {
+                if (locationEl) locationEl.textContent = location;
+                if (locationWrap) locationWrap.style.display = 'flex';
+            } else {
+                if (locationWrap) locationWrap.style.display = 'none';
+            }
+
+            if (descBody) {
+                if (description && description.trim() !== '') {
+                    descBody.innerHTML = description;
+                    if (descWrap) descWrap.style.display = 'flex';
+                } else {
+                    if (descWrap) descWrap.style.display = 'none';
+                }
+            }
+
+            // Current agenda cache for sharing
+            window._currentAgenda = {
+                title: title,
+                date: date,
+                time: time,
+                location: location,
+                url: window.location.origin + '/agenda'
+            };
+
+            if (modal) {
+                modal.classList.add('is-active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeAgendaDetailModal() {
+            const modal = document.getElementById('agendaDetailModal');
+            if (modal) {
+                modal.classList.remove('is-active');
+                document.body.style.overflow = '';
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
+            const modalCloseBtn = document.getElementById('agendaModalCloseBtn');
+            const modalBackdrop = document.getElementById('agendaModalBackdrop');
+            const fbBtn = document.getElementById('shareFacebookBtn');
+            const waBtn = document.getElementById('shareWhatsAppBtn');
+            const igBtn = document.getElementById('shareInstagramBtn');
+
+            if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeAgendaDetailModal);
+            if (modalBackdrop) modalBackdrop.addEventListener('click', closeAgendaDetailModal);
+
+            document.addEventListener('keydown', function(e) {
+                const modal = document.getElementById('agendaDetailModal');
+                if (e.key === 'Escape' && modal && modal.classList.contains('is-active')) {
+                    closeAgendaDetailModal();
+                }
+            });
+
+            // Facebook Share
+            if (fbBtn) {
+                fbBtn.addEventListener('click', function() {
+                    const item = window._currentAgenda || {};
+                    const url = item.url || (window.location.origin + '/agenda');
+                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const fbUrl =
+                        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(title + ' - Balatkop-UK Prov. Kalsel')}`;
+                    window.open(fbUrl, '_blank', 'width=620,height=520,scrollbars=yes,resizable=yes');
+                });
+            }
+
+            // WhatsApp Share
+            if (waBtn) {
+                waBtn.addEventListener('click', function() {
+                    const item = window._currentAgenda || {};
+                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const date = item.date || '';
+                    const time = item.time || '';
+                    const loc = item.location || '';
+                    const url = item.url || (window.location.origin + '/agenda');
+
+                    let msg = `*${title}*\n`;
+                    if (date && date !== '-') msg += `📅 *Tanggal:* ${date}\n`;
+                    if (time) msg += `⏰ *Waktu:* ${time}\n`;
+                    if (loc) msg += `📍 *Tempat:* ${loc}\n`;
+                    msg += `\nInformasi Agenda Balatkop-UK Prov. Kalsel:\n${url}`;
+
+                    const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+                    window.open(waUrl, '_blank');
+                });
+            }
+
+            // Instagram Share
+            if (igBtn) {
+                igBtn.addEventListener('click', function() {
+                    const item = window._currentAgenda || {};
+                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const date = item.date || '';
+                    const time = item.time || '';
+                    const loc = item.location || '';
+                    const url = item.url || (window.location.origin + '/agenda');
+
+                    let copyText = `${title}\n`;
+                    if (date && date !== '-') copyText += `Tanggal: ${date}\n`;
+                    if (time) copyText += `Waktu: ${time}\n`;
+                    if (loc) copyText += `Tempat: ${loc}\n`;
+                    copyText += `Tautan: ${url}`;
+
+                    if (navigator.share) {
+                        navigator.share({
+                            title: title,
+                            text: copyText,
+                            url: url
+                        }).catch(() => {});
+                    } else {
+                        if (navigator.clipboard) {
+                            navigator.clipboard.writeText(copyText).then(() => {
+                                showAgendaToast(
+                                    'Informasi & link agenda disalin! Membuka Instagram...');
+                                setTimeout(() => {
+                                    window.open('https://www.instagram.com/', '_blank');
+                                }, 800);
+                            }).catch(() => {
+                                window.open('https://www.instagram.com/', '_blank');
+                            });
+                        } else {
+                            window.open('https://www.instagram.com/', '_blank');
+                        }
+                    }
+                });
+            }
+
             const openLayananBtn = document.getElementById('openLayananLainnyaBtn');
             const layananModal = document.getElementById('layananLainnyaModal');
             const layananBackdrop = document.getElementById('layananModalBackdrop');

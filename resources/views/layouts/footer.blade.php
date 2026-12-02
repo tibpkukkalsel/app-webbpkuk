@@ -10,21 +10,19 @@
                 <div class="footer-brand-logos">
                     @php
                         $logoPemprov = isset($identitas)
-                            ? $identitas->firstWhere('nama', 'Logo Website 1') ??
+                            ? ($identitas->firstWhere('nama', 'Logo Website Primary') ??
+                                ($identitas->firstWhere('nama', 'Logo Website 1') ??
                                 ($identitas->firstWhere('nama', 'Logo Pemprov') ??
-                                    $identitas->firstWhere('nama', 'Logo Website'))
+                                $identitas->firstWhere('nama', 'Logo Website'))))
                             : null;
-                        $logoBalatkop = isset($identitas)
-                            ? $identitas->firstWhere('nama', 'Logo Balatkop Primary') ??
-                                $identitas->firstWhere('nama', 'Logo Balatkop Sec')
-                            : null;
+                        $logo0 = isset($footer) ? $footer->firstWhere('nama', 'Logo 0') : null;
                     @endphp
-                    @if ($logoPemprov)
-                        <img src="{{ asset('storage/header/' . $logoPemprov->keterangan) }}" alt="Logo Pemprov Kalsel"
+                    @if ($logoPemprov && $logoPemprov->keterangan)
+                        <img src="{{ asset('storage/header/' . $logoPemprov->keterangan) }}" alt="Logo Website Primary"
                             class="footer-brand-img emblem">
                     @endif
-                    @if ($logoBalatkop)
-                        <img src="{{ asset('storage/header/' . $logoBalatkop->keterangan) }}" alt="Logo Balatkop Kalsel"
+                    @if ($logo0 && $logo0->keterangan)
+                        <img src="{{ asset('storage/footer/' . $logo0->keterangan) }}" alt="Logo 0"
                             class="footer-brand-img balatkop">
                     @endif
                     <div class="footer-brand-text">
@@ -62,12 +60,11 @@
                 @endphp
                 <a href="{{ $alamat?->link ?? '#' }}"
                     @if ($alamat?->link) target="_blank" rel="noopener noreferrer" @endif
-                    class="maps-card">
+                    class="maps-card" title="Lokasi Alamat">
                     <div class="maps-icon-box">
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
                     <div class="maps-info">
-                        <h4 class="maps-title">Alamat</h4>
                         <span
                             class="maps-address">{{ $alamat?->keterangan ?? 'Jl. Ahmad Yani KM. 18.200 Kec. Liang Anggang Kota Banjarbaru' }}</span>
                     </div>
@@ -105,10 +102,8 @@
                     $emailLink = $emailItem?->link ?: 'mailto:' . $emailAddr;
 
                     $instaItem = isset($identitas) ? ($identitas->firstWhere('nama', 'Instagram') ?? $identitas->firstWhere('nama', 'instagram')) : null;
+                    $instaHandle = $instaItem?->keterangan ?: '@balatkop.provkalsel';
                     $instaLink = $instaItem?->link ?: 'https://www.instagram.com/balatkop.provkalsel/';
-
-                    $ytItem = isset($identitas) ? ($identitas->firstWhere('nama', 'Youtube') ?? $identitas->firstWhere('nama', 'YouTube') ?? $identitas->firstWhere('nama', 'youtube')) : null;
-                    $ytLink = $ytItem?->link ?: 'https://www.youtube.com';
                 @endphp
                 <div class="footer-contacts-inline">
                     <a href="{{ $emailLink }}" class="footer-email-link" title="Kirim Email">
@@ -133,11 +128,11 @@
                             <span class="email-text">{{ $waNum }}</span>
                         </a>
                     @endif
-                    <a href="{{ $instaLink }}" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" title="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="{{ $ytLink }}" target="_blank" rel="noopener noreferrer" class="social-icon-btn youtube" title="YouTube">
-                        <i class="fa-brands fa-youtube"></i>
+                    <a href="{{ $instaLink }}" target="_blank" rel="noopener noreferrer" class="footer-email-link" title="Instagram">
+                        <span class="social-icon-btn instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </span>
+                        <span class="email-text">{{ $instaHandle }}</span>
                     </a>
                 </div>
             </div>
@@ -146,6 +141,7 @@
             <div class="footer-col col-profil">
                 <h3 class="footer-heading">Profil & Kontak</h3>
                 <ul class="footer-links">
+                    <li><a href="{{ url('/profil/sambutan') }}">Sambutan</a></li>
                     <li><a href="{{ url('/profil/tentang') }}">Tentang</a></li>
                     <li><a href="{{ url('/profil/visimisi') }}">Visi dan Misi</a></li>
                     <li><a href="{{ url('/profil/struktur-organisasi') }}">Struktur Organisasi</a></li>
@@ -158,12 +154,11 @@
             <div class="footer-col col-layanan">
                 <h3 class="footer-heading">Layanan</h3>
                 <ul class="footer-links">
-                    <li><a href="{{ url('/layanan/dashboard-diklat') }}">Dashboard Diklat</a></li>
-                    <li><a href="{{ url('/layanan/pemanfaatan-fasilitas') }}">Pemanfaatan Fasilitas</a></li>
                     <li><a href="https://pusatlayanankemasankalsel.com/" target="_blank">Layanan Kemasan</a></li>
                     <li><a href="{{ url('/layanan/identifikasi-kebutuhan-diklat') }}">Identifikasi Kebutuhan Pelatihan</a></li>
                     <li><a href="{{ url('/layanan/sertifikat-elektronik') }}">Sertifikat Elektronik</a></li>
                     <li><a href="{{ url('/layanan/survei-kepuasan-diklat') }}">Survei Kepuasan Diklat</a></li>
+                    <li><a href="{{ url('/layanan/pemanfaatan-fasilitas') }}">Sewa Fasilitas</a></li>
                 </ul>
             </div>
 

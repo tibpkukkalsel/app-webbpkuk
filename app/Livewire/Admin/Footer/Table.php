@@ -14,7 +14,9 @@ class Table extends Component
     public function render()
     {
         return view('livewire.admin.footer.table',[
-            'footer'=>Footer::orderBy('id_footer')->get()
+            'footer'=>Footer::orderByRaw("CASE WHEN nama = 'Logo 0' THEN 0 ELSE 1 END")
+                ->orderBy('id_footer')
+                ->get()
         ]);
     }
 }

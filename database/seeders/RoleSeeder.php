@@ -13,8 +13,8 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
-        // Hapus role 'Admin' lama jika ada
-        Role::where('name', 'Admin')->delete();
+        // Hapus role 'Admin' dan 'Admin Diklat' jika ada
+        Role::whereIn('name', ['Admin', 'Admin Diklat'])->delete();
 
         Role::firstOrCreate([
             'name' => 'Superadmin',
@@ -31,10 +31,6 @@ class RoleSeeder extends Seeder
             'guard_name' => 'web',
         ]);
 
-        Role::firstOrCreate([
-            'name' => 'Admin Diklat',
-            'guard_name' => 'web',
-        ]);
 
         Role::firstOrCreate([
             'name' => 'Admin Layanan Kemasan',

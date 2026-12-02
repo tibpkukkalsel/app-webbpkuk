@@ -1,6 +1,6 @@
 @extends('layouts.websites')
 
-@section('title', $currentHalaman ? $currentHalaman->judul : 'Daftar Pemanfaatan Fasilitas')
+@section('title', $currentHalaman ? $currentHalaman->judul : 'Daftar Sewa Fasilitas')
 
 @section('content')
     <!-- DEDICATED FASILITAS CSS & JS -->
@@ -12,14 +12,14 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> BERANDA</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <a href="{{ url('/layanan/pemanfaatan-fasilitas') }}">LAYANAN</a>
                 <span class="separator">/</span>
-                <span class="current">PEMANFAATAN FASILITAS</span>
+                <span class="current">SEWA FASILITAS</span>
             </div>
             <h1 class="profile-banner-title">
-                Pemanfaatan Fasilitas</h1>
+                Sewa Fasilitas</h1>
         </div>
     </div>
 
@@ -87,17 +87,13 @@
                             <!-- KATALOG FASILITAS TITLE HERO CARD -->
                             <div class="catalog-hero-header">
                                 <div class="catalog-hero-left">
-                                    <div class="catalog-hero-icon-box">
-                                        <i class="fa-solid fa-building-circle-check"></i>
-                                    </div>
                                     <div>
                                         <span class="catalog-hero-subtitle">Sarana & Prasarana</span>
-                                        <h2 class="catalog-hero-title">Katalog Fasilitas Balatkop & UK Prov. Kalsel</h2>
+                                        <h2 class="catalog-hero-title">Katalog Fasilitas Balatkop-UK Prov. Kalsel</h2>
                                     </div>
                                 </div>
                                 <div class="catalog-hero-right">
                                     <span class="catalog-hero-badge">
-                                        <i class="fa-solid fa-boxes-stacked"></i>
                                         <span><strong>{{ $fasilitas->count() }}</strong> Sarana & Gedung Tersedia</span>
                                     </span>
                                 </div>
@@ -121,7 +117,7 @@
 
                                             <div class="media-badges-right">
                                                 <span class="media-badge media-badge-green">
-                                                    <i class="fa-solid fa-circle-check"></i> Tersedia
+                                                    Tersedia
                                                 </span>
                                             </div>
                                         </div>
@@ -132,24 +128,22 @@
 
                                             <div class="card-meta">
                                                 @if ($item->kapasitas)
-                                                    <span><i class="fa-solid fa-users text-blue"></i>
-                                                        {{ $item->kapasitas }} Orang</span>
+                                                    <span>Kapasitas: {{ $item->kapasitas }} Orang</span>
                                                 @endif
                                                 @if ($item->jumlah)
-                                                    <span><i class="fa-solid fa-boxes-stacked text-amber"></i>
-                                                        {{ $item->jumlah }} Unit</span>
+                                                    <span>Jumlah: {{ $item->jumlah }} Unit</span>
                                                 @endif
                                             </div>
 
                                             <p class="card-desc">
-                                                {{ Str::limit($item->deskripsi, 110, '...') ?: 'Sarana pendukung kegiatan pelatihan, rapat, dan acara di UPTD Balatkop & UKM Kalsel.' }}
+                                                {{ Str::limit($item->deskripsi, 110, '...') ?: 'Sarana pendukung kegiatan pelatihan, rapat, dan acara di UPTD Balatkop-UK Kalsel.' }}
                                             </p>
 
                                             <!-- BUTTON ACTION -->
                                             <div class="card-action">
                                                 <button type="button" class="btn-detail-modal"
                                                     onclick="openFasilitasModal({{ $item->id_fasilitas }})">
-                                                    <i class="fa-solid fa-circle-info"></i> Detail Fasilitas
+                                                    Detail Fasilitas
                                                 </button>
                                             </div>
                                         </div>
@@ -164,7 +158,7 @@
                                                 </div>
                                                 <button type="button" class="modal-box-close"
                                                     onclick="closeFasilitasModal({{ $item->id_fasilitas }})">
-                                                    <i class="fa-solid fa-xmark"></i>
+                                                    &times;
                                                 </button>
                                             </div>
 
@@ -198,20 +192,17 @@
                                                 <div class="modal-specs-grid">
                                                     <div class="spec-box">
                                                         <span class="spec-label">Kapasitas</span>
-                                                        <strong class="spec-val"><i
-                                                                class="fa-solid fa-users text-blue"></i>
+                                                        <strong class="spec-val">
                                                             {{ $item->kapasitas ?? '-' }} Orang</strong>
                                                     </div>
                                                     <div class="spec-box">
                                                         <span class="spec-label">Jumlah Unit</span>
-                                                        <strong class="spec-val"><i
-                                                                class="fa-solid fa-boxes-stacked text-amber"></i>
+                                                        <strong class="spec-val">
                                                             {{ $item->jumlah ?? 1 }} Unit</strong>
                                                     </div>
                                                     <div class="spec-box">
                                                         <span class="spec-label">Lokasi</span>
-                                                        <strong class="spec-val"><i
-                                                                class="fa-solid fa-location-dot text-red"></i>
+                                                        <strong class="spec-val">
                                                             {{ $item->lokasi ?? '-' }}</strong>
                                                     </div>
                                                 </div>
@@ -219,7 +210,6 @@
                                                 <h4 class="modal-section-heading">Deskripsi Fasilitas</h4>
                                                 <p class="modal-desc-text">
                                                     {{ $item->deskripsi ?: 'Tidak ada deskripsi tambahan.' }}</p>
-
 
                                             </div>
 

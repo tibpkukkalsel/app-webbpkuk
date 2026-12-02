@@ -13,143 +13,222 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Standalone Error CSS -->
-    <link rel="stylesheet" href="{{ asset('websites/css/error-pages.css') }}">
 
     <style>
-        /* Override warna khusus 404 (biru abu, bukan kuning/orange) */
-        .error-404 .error-icon-box {
-            background: #eff6ff;
-            border-color: #bfdbfe;
-            color: #2563eb;
-            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.18);
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .error-404 .error-status-pill {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border-color: #bfdbfe;
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff;
         }
-        .error-404 .error-dot {
-            background-color: #3b82f6;
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
         }
-        .error-404 .error-hero-banner {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+
+        .error-404-full-wrapper {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
-        .error-404-code {
-            font-size: 7rem;
-            font-weight: 900;
-            line-height: 1;
-            background: linear-gradient(135deg, #bfdbfe, #3b82f6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -4px;
-            margin-bottom: 4px;
+
+        .error-404-img {
+            max-width: 720px;
+            max-height: 63vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
             display: block;
+            margin: 0 auto -3.2rem auto;
         }
-        .error-info-icon.blue { color: #2563eb; }
+
+        .error-404-heading {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #0284c7;
+            letter-spacing: -0.5px;
+            margin-top: 0;
+            margin-bottom: 0.15rem;
+            line-height: 1.2;
+            position: relative;
+            z-index: 2;
+        }
+
+        .error-404-desc {
+            font-size: 0.9rem;
+            line-height: 1.35;
+            color: #64748b;
+            max-width: 520px;
+            margin: 0 auto 0.65rem auto;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+        }
+
+        .error-404-btn-group {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-404-main {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff !important;
+            border: none;
+            padding: 9px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-404-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+            background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+        }
+
+        .btn-404-sub {
+            background: #ffffff;
+            color: #475569 !important;
+            border: 1.5px solid #cbd5e1;
+            padding: 9px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-404-sub:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            html, body {
+                height: 100%;
+                overflow-y: auto;
+            }
+
+            body {
+                align-items: center;
+                justify-content: center;
+                padding: 1.25rem 1rem;
+            }
+
+            .error-404-full-wrapper {
+                padding: 0;
+            }
+
+            .error-404-img {
+                max-width: 100%;
+                max-height: 42vh;
+                margin: 0 auto -1.25rem auto;
+            }
+
+            .error-404-heading {
+                font-size: 1.38rem;
+                margin-bottom: 0.35rem;
+                padding: 0 10px;
+            }
+
+            .error-404-desc {
+                font-size: 0.86rem;
+                line-height: 1.45;
+                margin-bottom: 1.1rem;
+                padding: 0 15px;
+            }
+
+            .error-404-btn-group {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+                gap: 10px;
+            }
+
+            .btn-404-main, .btn-404-sub {
+                width: 100%;
+                justify-content: center;
+                padding: 10px 18px;
+                font-size: 0.86rem;
+                white-space: normal;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-404-img {
+                max-height: 38vh;
+                margin: 0 auto -0.85rem auto;
+            }
+
+            .error-404-heading {
+                font-size: 1.25rem;
+            }
+
+            .error-404-desc {
+                font-size: 0.82rem;
+            }
+        }
     </style>
 </head>
 
-<body class="error-page-body error-404">
+<body>
 
-    <!-- ===== STANDALONE HEADER (sepenuhnya statis) ===== -->
-    <header class="error-header">
-        <div class="error-header-container">
-            <a href="{{ url('/') }}" class="error-brand-link">
-                <div>
-                    <div class="error-brand-title">BALATKOP-UK</div>
-                    <div class="error-brand-sub">Prov. Kalimantan Selatan</div>
-                </div>
-            </a>
-            <a href="{{ url('/') }}" class="error-header-btn">
-                <i class="fa-solid fa-house"></i> Beranda
-            </a>
-        </div>
-    </header>
+    <div class="error-404-full-wrapper">
+        <!-- FULL ILLUSTRATION (COMPACT HEIGHT) -->
+        <img src="{{ asset('websites/images/404-illustration.jpg') }}" alt="Halaman Tidak Ditemukan - Balatkop-UK Kalsel" class="error-404-img">
 
-    <!-- ===== HERO BANNER ===== -->
-    <div class="error-hero-banner">
-        <div class="error-breadcrumb">
-            <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> Home</a>
-            <span>&rsaquo;</span>
-            <span>Error 404</span>
+        <!-- HEADING -->
+        <h1 class="error-404-heading">Oops! Halaman Tidak Ditemukan...</h1>
+
+        <!-- DESCRIPTION -->
+        <p class="error-404-desc">
+            Maaf, halaman yang Anda cari tidak tersedia, telah dipindahkan, atau sedang dalam pemeliharaan.
+        </p>
+
+        <!-- ACTION BUTTONS -->
+        <div class="error-404-btn-group">
+            <a href="{{ url('/') }}" class="btn-404-main">
+                <i class="fa-solid fa-house"></i> Kembali ke Beranda
+            </a>
+            <button onclick="history.back()" class="btn-404-sub">
+                <i class="fa-solid fa-arrow-left"></i> Halaman Sebelumnya
+            </button>
         </div>
-        <h1 class="error-hero-title">Halaman Tidak Ditemukan</h1>
     </div>
-
-    <!-- ===== MAIN CONTENT ===== -->
-    <main class="error-main-wrapper">
-        <div class="error-card">
-
-            <!-- Kode Error Besar -->
-            <span class="error-404-code">404</span>
-
-            <!-- Icon -->
-            <div class="error-icon-box" style="margin-top: 10px;">
-                <i class="fa-solid fa-map-location-dot"></i>
-            </div>
-
-            <!-- Status Badge -->
-            <div class="error-status-pill">
-                <span class="error-dot"></span>
-                Halaman Tidak Ditemukan &mdash; HTTP 404
-            </div>
-
-            <!-- Heading -->
-            <h2 class="error-heading">Oops! Halaman ini tidak ada</h2>
-
-            <!-- Description -->
-            <p class="error-description">
-                Halaman yang Anda cari tidak dapat ditemukan. Kemungkinan URL yang dimasukkan salah,
-                halaman telah dipindahkan, atau konten sudah tidak tersedia.
-                Silakan kembali ke beranda atau gunakan menu navigasi untuk menemukan informasi yang Anda butuhkan.
-            </p>
-
-            <!-- Info Grid -->
-            <div class="error-info-grid">
-                <div class="error-info-item">
-                    <div class="error-info-icon blue">
-                        <i class="fa-solid fa-link-slash"></i>
-                    </div>
-                    <div>
-                        <div style="font-size:0.72rem;color:#64748b;font-weight:700;text-transform:uppercase;margin-bottom:2px;">Kemungkinan Penyebab</div>
-                        <div style="font-size:0.9rem;font-weight:700;color:#0f172a;">URL Salah / Tidak Valid</div>
-                    </div>
-                </div>
-                <div class="error-info-item">
-                    <div class="error-info-icon blue">
-                        <i class="fa-solid fa-rotate-left"></i>
-                    </div>
-                    <div>
-                        <div style="font-size:0.72rem;color:#64748b;font-weight:700;text-transform:uppercase;margin-bottom:2px;">Solusi Cepat</div>
-                        <div style="font-size:0.9rem;font-weight:700;color:#0f172a;">Kembali ke Beranda</div>
-                    </div>
-                </div>
-            </div>
-
-
-
-            <!-- Action Buttons -->
-            <div class="error-btn-group">
-                <a href="{{ url('/') }}" class="error-btn-main">
-                    <i class="fa-solid fa-house"></i> Kembali ke Beranda
-                </a>
-                <button onclick="history.back()" class="error-btn-sub">
-                    <i class="fa-solid fa-arrow-left"></i> Halaman Sebelumnya
-                </button>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- ===== STANDALONE FOOTER (statis) ===== -->
-    <footer class="error-footer">
-        &copy; {{ date('Y') }} Balai Pelatihan Koperasi &amp; Usaha Kecil Provinsi Kalimantan Selatan. Semua hak dilindungi.
-    </footer>
-
-    <!-- Standalone Error JS -->
-    <script src="{{ asset('websites/js/error-pages.js') }}"></script>
 
 </body>
 </html>

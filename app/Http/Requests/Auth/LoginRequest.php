@@ -84,7 +84,7 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey(), $decaySeconds);
 
             $sisaPercobaan = 5 - $attempts;
-            $pesanEror = trans('auth.failed');
+            $pesanEror = 'Kombinasi email/username atau kata sandi yang Anda masukkan tidak sesuai.';
 
             if ($sisaPercobaan > 0) {
                 $pesanEror .= " (Sisa percobaan login: {$sisaPercobaan}x sebelum akun/perangkat terkunci).";

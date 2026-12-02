@@ -10,7 +10,7 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> BERANDA</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <span class="current">PEGAWAI</span>
             </div>
@@ -22,78 +22,55 @@
     <section class="pegawai-page-section">
         <div class="container-websites">
 
-            <!-- FILTER SEKSI SELECTOR CONTAINER (INTERACTIVE PILLS & SELECTOR) -->
-            <div class="pegawai-filter-card">
-                <div class="pegawai-filter-header">
-                    <div class="pegawai-filter-title">
-                        <div class="filter-icon-badge">
-                            <i class="fa-solid fa-sitemap"></i>
-                        </div>
-                        <div>
-                            <h3 class="filter-main-heading">Pilih Seksi / Subbagian</h3>
-                            <p class="filter-sub-heading">Filter dan tampilkan data pegawai berdasarkan unit kerja</p>
-                        </div>
+            <!-- FILTER SEKSI (WORDPRESS STYLE CATEGORY NAVIGATION) -->
+            <div class="wp-filter-container">
+                <div class="wp-filter-header">
+                    <div class="wp-filter-title-group">
+                        <span class="wp-filter-label">
+                            Pilih Seksi / Subbagian:
+                        </span>
+                        @if ($selectedSeksi)
+                            <span class="wp-filter-current-tag">
+                                {{ $selectedSeksi->seksi }}
+                                <a href="{{ url('/profil/pegawai') }}" class="wp-filter-clear" title="Tampilkan Semua">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </a>
+                            </span>
+                        @endif
                     </div>
                 </div>
 
-                <!-- Horizontal Interactive Pill Tabs (Desktop & Laptop View) -->
-                <div class="pegawai-pills-bar">
-                    <a href="{{ url('/profil/pegawai') }}" class="pegawai-pill-item {{ !$selectedSeksi ? 'active' : '' }}">
-                        <i class="fa-solid fa-layer-group"></i>
-                        <span>Semua Seksi</span>
+                <!-- Desktop / Tablet Navigation Tabs (WordPress Style) -->
+                <div class="wp-filter-tabs">
+                    <a href="{{ url('/profil/pegawai') }}"
+                        class="wp-filter-item {{ !$selectedSeksi ? 'active' : '' }}">
+                        Semua Seksi
                     </a>
                     @foreach ($seksiList as $s)
                         <a href="{{ url('/profil/pegawai?seksi=' . ($s->slug ?? $s->id_seksi)) }}"
-                            class="pegawai-pill-item {{ ($selectedSeksi && $selectedSeksi->id_seksi == $s->id_seksi) ? 'active' : '' }}">
-                            <i class="fa-solid fa-building-user"></i>
-                            <span>{{ $s->seksi }}</span>
+                            class="wp-filter-item {{ ($selectedSeksi && $selectedSeksi->id_seksi == $s->id_seksi) ? 'active' : '' }}">
+                            {{ $s->seksi }}
                         </a>
                     @endforeach
                 </div>
 
-                <!-- Custom Select Dropdown (Mobile Responsive View) -->
-                <div class="pegawai-mobile-select-wrap">
-                    <form action="{{ url('/profil/pegawai') }}" method="GET" id="mobile-seksi-form">
-                        <div class="mobile-seksi-select-card">
-                            <div class="mobile-seksi-select-header">
-                                <div class="mobile-seksi-label">
-                                    <span class="mobile-label-title">Filter Unit Kerja</span>
-                                    <span class="mobile-label-subtitle">Pilih seksi untuk menampilkan data pegawai</span>
-                                </div>
-                            </div>
-                            <div class="mobile-seksi-select-body">
-                                <div class="mobile-select-wrapper">
-                                    <i class="fa-solid fa-building-user mobile-select-icon"></i>
-                                    <select name="seksi" class="mobile-seksi-native-select"
-                                        onchange="document.getElementById('mobile-seksi-form').submit()">
-                                        <option value="">&#9679; Semua Seksi / Subbagian</option>
-                                        @foreach ($seksiList as $s)
-                                            <option value="{{ $s->slug ?? $s->id_seksi }}"
-                                                {{ ($selectedSeksi && $selectedSeksi->id_seksi == $s->id_seksi) ? 'selected' : '' }}>
-                                                &#9679; {{ $s->seksi }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    <i class="fa-solid fa-chevron-down mobile-select-arrow"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
+                <!-- Mobile Dropdown (WordPress wp-dropdown-categories Style) -->
+                <div class="wp-filter-mobile">
+                    <div class="wp-select-wrapper">
+                        <select class="wp-filter-select" onchange="if(this.value){ window.location.href = this.value; }">
+                            <option value="{{ url('/profil/pegawai') }}" {{ !$selectedSeksi ? 'selected' : '' }}>
+                                -- Semua Seksi / Subbagian --
+                            </option>
+                            @foreach ($seksiList as $s)
+                                <option value="{{ url('/profil/pegawai?seksi=' . ($s->slug ?? $s->id_seksi)) }}"
+                                    {{ ($selectedSeksi && $selectedSeksi->id_seksi == $s->id_seksi) ? 'selected' : '' }}>
+                                    {{ $s->seksi }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <i class="fa-solid fa-chevron-down wp-select-arrow"></i>
+                    </div>
                 </div>
-            </div>
-
-            <!-- ACTIVE FILTER RESULT SUMMARY STRIP -->
-            <div class="pegawai-active-info-strip mb-4">
-                <div class="active-info-badge">
-                    <i class="fa-solid fa-layer-group"></i>
-                    <span>
-                        Unit Kerja Terpilih:
-                        <strong>{{ $selectedSeksi ? $selectedSeksi->seksi : 'Semua Seksi / Subbagian' }}</strong>
-                    </span>
-                </div>
-                <span class="active-count-badge">
-                    Total: <strong>{{ count($pegawaiList) }} Pegawai</strong>
-                </span>
             </div>
 
             <!-- PEGAWAI CARDS GRID (MATCHING REFERENCE SCREENSHOT) -->
@@ -105,9 +82,9 @@
                             <div class="pegawai-card-frame">
                                 <!-- Top Header Overlay -->
                                 <div class="pegawai-card-header-overlay">
-                                    @if ($logoleft = $identitas->firstWhere('nama', 'Logo Pemprov'))
+                                    @if ($logoleft = ($identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Pemprov')))
                                         <img src="{{ asset('storage/header/' . $logoleft->keterangan) }}"
-                                            class="pegawai-header-emblem" alt="Logo Pemprov">
+                                            class="pegawai-header-emblem" alt="Logo Website Primary">
                                     @else
                                         <i class="fa-solid fa-shield-halved text-white fs-4"></i>
                                     @endif

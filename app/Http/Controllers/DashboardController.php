@@ -6,9 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\Kontak;
 use App\Models\FasilitasPemesan;
-use App\Models\GisIdentifikasi;
-use App\Models\GisTarget;
-use App\Models\GisRealisasi;
 use App\Models\ProdukUmkm;
 use App\Models\Pegawai;
 use App\Models\Agenda;
@@ -30,10 +27,6 @@ class DashboardController extends Controller
 
         $totalPemesanFasilitas = FasilitasPemesan::count();
         $pemesanMenunggu = FasilitasPemesan::where('status', 'Menunggu Konfirmasi')->count();
-
-        $totalRespondenIKP = GisIdentifikasi::sum('jumlah_responden') ?: 0;
-        $totalTargetDiklat = GisTarget::sum('target_peserta') ?: 0;
-        $totalRealisasiDiklat = GisRealisasi::sum('jumlah_peserta') ?: 0;
 
         $totalProdukUmkm = ProdukUmkm::count();
         $totalPegawai = Pegawai::count();
@@ -64,9 +57,6 @@ class DashboardController extends Controller
             'kontakMenunggu',
             'totalPemesanFasilitas',
             'pemesanMenunggu',
-            'totalRespondenIKP',
-            'totalTargetDiklat',
-            'totalRealisasiDiklat',
             'totalProdukUmkm',
             'totalPegawai',
             'totalAgenda',

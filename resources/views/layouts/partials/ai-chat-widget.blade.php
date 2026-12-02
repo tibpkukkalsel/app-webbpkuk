@@ -546,7 +546,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return "Halo Kakak! 😊 Salam hangat dari **Aira** (Asisten Virtual Balatkop-UK Prov. Kalsel) 🌸\n\nAira siap membantu Kakak memberikan informasi seputar pelatihan diklat UMKM, pemanfaatan sewa gedung/fasilitas, klinik kemasan, dan agenda kegiatan Balatkop.\n\nAda yang bisa Aira bantu untuk Kakak hari ini?";
         }
         if (/(sewa|gedung|fasilitas|asrama|aula|lab|pinjam|pesan gedung|ruangan|kamar)/i.test(msgLower)) {
-            return "Halo Kakak! 🏢 Berikut beberapa **Fasilitas Pelatihan & Gedung** unggulan yang ada di Balatkop-UK Prov. Kalsel:\n\n- 🏛️ **Gedung Aula Utama Pelatihan** (Kapasitas besar untuk seminar & workshop)\n- 🏨 **Asrama Peserta Diklat** (Kamar AC & tempat tidur nyaman)\n- 💻 **Laboratorium Komputer & TI** (Untuk pelatihan digital & TI)\n- 🛍️ **Klinik Kemasan UMKM** (Konsultasi desain & cetak mockup)\n\n📝 **Prosedur Pemesanan / Sewa:**\nKakak dapat mengecek estimasi tarif dan ketersediaan langsung di menu [Pemanfaatan Fasilitas](/layanan/pemanfaatan-fasilitas) ya Kak! Aira siap membantu 🙏🌸";
+            return "Halo Kakak! 🏢 Berikut beberapa **Fasilitas Pelatihan & Gedung** unggulan yang ada di Balatkop-UK Prov. Kalsel:\n\n- 🏛️ **Gedung Aula Utama Pelatihan** (Kapasitas besar untuk seminar & workshop)\n- 🏨 **Asrama Peserta Diklat** (Kamar AC & tempat tidur nyaman)\n- 💻 **Laboratorium Komputer & TI** (Untuk pelatihan digital & TI)\n- 🛍️ **Klinik Kemasan UMKM** (Konsultasi desain & cetak mockup)\n\n📝 **Prosedur Pemesanan / Sewa:**\nKakak dapat mengecek estimasi tarif dan ketersediaan langsung di menu [Sewa Fasilitas](/layanan/pemanfaatan-fasilitas) ya Kak! Aira siap membantu 🙏🌸";
         }
         if (/(agenda|jadwal|pelatihan|diklat|kegiatan|acara|daftar pelatihan|ikut diklat|sebutkan agenda)/i.test(msgLower)) {
             return "Halo Kak! 📅 Mengenai **Jadwal Pelatihan & Agenda Kegiatan** Balatkop-UK Prov. Kalsel, berikut beberapa agenda unggulan kami:\n\n• **Pelatihan Digital Marketing & Branding Produk UMKM** (Kampus Balatkop Banjarbaru)\n• **Bimtek Akselerasi Manajerial & Keuangan Koperasi Modern** (Kampus Balatkop Banjarbaru)\n\n💡 **Informasi Selengkapnya & Pendaftaran:**\nKakak dapat memantau seluruh rincian kualifikasi dan mendaftar secara online melalui halaman [Agenda Kegiatan](/agenda) ya Kak! ✨🌸";
@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return "Sama-sama Kakak! 🥰 Aira senang sekali bisa membantu Kakak. Semoga usaha dan kegiatan Kakak selalu sukses dan sukses terus UMKM Kalimantan Selatan! 🌸✨";
         }
 
-        return "Terima kasih atas pertanyaannya ya Kak! 😊\n\nMengenai hal tersebut, Aira rekomendasikan Kakak untuk mengecek menu layanan utama kami:\n- 🏢 [Pemanfaatan Fasilitas Gedung](/layanan/pemanfaatan-fasilitas)\n- 📅 [Jadwal & Agenda Pelatihan](/agenda)\n- 📞 [Kontak Helpdesk Resmi](/kontak)\n\nAtau Kakak bisa menanyakan pertanyaan lain seputar pelatihan Koperasi & UMKM Kalimantan Selatan. Aira siap membantu Kak! 🌸";
+        return "Terima kasih atas pertanyaannya ya Kak! 😊\n\nMengenai hal tersebut, Aira rekomendasikan Kakak untuk mengecek menu layanan utama kami:\n- 🏢 [Sewa Fasilitas Gedung](/layanan/pemanfaatan-fasilitas)\n- 📅 [Jadwal & Agenda Pelatihan](/agenda)\n- 📞 [Kontak Helpdesk Resmi](/kontak)\n\nAtau Kakak bisa menanyakan pertanyaan lain seputar pelatihan Koperasi & UMKM Kalimantan Selatan. Aira siap membantu Kak! 🌸";
     }
 
     // SEND MESSAGE TO BACKEND API WITH FAILSAFE LOCAL AI FALLBACK

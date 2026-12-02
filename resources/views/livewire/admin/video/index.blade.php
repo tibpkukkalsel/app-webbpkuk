@@ -40,14 +40,23 @@
                     <td class="text-center">{{ $videos->firstItem() + $loop->index }}</td>
                     <td class="text-center">
                         @if($d->youtube_id)
-                            <a href="https://www.youtube.com/watch?v={{ $d->youtube_id }}" target="_blank">
-                                <img src="https://img.youtube.com/vi/{{ $d->youtube_id }}/hqdefault.jpg" class="img-thumbnail" style="height:80px; width:120px; object-fit:cover;">
+                            <a href="{{ $d->is_instagram ? 'https://www.instagram.com/p/'.$d->youtube_id.'/' : 'https://www.youtube.com/watch?v='.$d->youtube_id }}" target="_blank">
+                                <img src="{{ $d->thumbnail_url }}" class="img-thumbnail" style="height:70px; width:110px; object-fit:cover;">
                             </a>
                         @else
                             <span class="text-muted">No Video</span>
                         @endif
                     </td>
-                    <td><b>{{ $d->judul }}</b></td>
+                    <td>
+                        <b>{{ $d->judul }}</b>
+                        <div class="mt-1">
+                            @if($d->is_instagram)
+                                <span class="badge bg-danger-subtle text-danger"><i class="ti ti-brand-instagram me-1"></i> Instagram Reel</span>
+                            @else
+                                <span class="badge bg-danger-subtle text-danger"><i class="ti ti-brand-youtube me-1"></i> YouTube Video</span>
+                            @endif
+                        </div>
+                    </td>
                     <td>{{ \Illuminate\Support\Str::limit($d->ringkasan, 70, '...') }}</td>
                     <td class="text-center">{{ \Carbon\Carbon::parse($d->created_at)->format('d/m/Y') }}</td>
                     <td class="text-center">{{ $d->kategori?->kategori ?? '-' }}</td>

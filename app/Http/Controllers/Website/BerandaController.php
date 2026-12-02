@@ -73,7 +73,7 @@ class BerandaController extends Controller
             ->take(4)
             ->get();
 
-        $galeriVideo = Video::select(['id_video', 'judul', 'slug', 'youtube_id', 'id_kategori', 'created_at'])
+        $galeriVideo = Video::select(['id_video', 'judul', 'slug', 'sumber', 'youtube_id', 'id_kategori', 'created_at'])
             ->with('kategori:id_kategori,kategori')
             ->where('status', 2)
             ->latest('created_at')

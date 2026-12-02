@@ -10,7 +10,7 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> BERANDA</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <span class="current">INFORMASI</span>
             </div>
@@ -22,116 +22,89 @@
     <section class="informasi-main-section">
         <div class="informasi-container">
 
+            @php
+                $hasActiveFilter = !empty($selectedJenis) || !empty($selectedKategori) || !empty($search);
+            @endphp
+
             <!-- Section Header & Filter Button -->
-            <div class="informasi-header-row">
-                <h2 class="informasi-section-heading">
+            <div class="informasi-header-row align-items-center mb-4">
+                <h2 class="informasi-section-heading mb-0" style="font-size: 1.55rem; font-weight: 700; color: #1e293b;">
                     Informasi Balatkop-UK Prov. Kalsel
                 </h2>
 
-                <button type="button"
-                    class="btn-filter-toggle {{ !empty($selectedJenis) || !empty($selectedKategori) ? 'has-filter' : '' }}"
-                    id="informasiFilterToggle">
-                    <i class="fa-solid fa-sliders"></i>
-                    <span>Filter</span>
-                    @if (!empty($selectedJenis) || !empty($selectedKategori))
-                        <span class="filter-dot-active"></span>
-                    @endif
-                </button>
+                <div class="informasi-action-buttons">
+                    <button type="button"
+                        class="btn-filter-toggle {{ $hasActiveFilter ? 'has-filter is-open' : '' }}"
+                        id="informasiFilterToggle" title="Tampilkan / Sembunyikan Filter">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Filter</span>
+                        @if ($hasActiveFilter)
+                            <span class="filter-dot-active"></span>
+                        @endif
+                    </button>
+                </div>
             </div>
 
-            <!-- FILTER MODAL DIALOG -->
-            <div class="informasi-filter-modal" id="informasiFilterModal" aria-hidden="true">
-                <div class="filter-modal-backdrop" id="filterModalBackdrop"></div>
-                <div class="filter-modal-dialog">
-                    <div class="filter-modal-content">
-                        <!-- Modal Header -->
-                        <div class="filter-modal-header">
-                            <div class="modal-header-title">
-                                <i class="fa-solid fa-sliders me-1 text-blue"></i>
-                                <span>Filter Informasi</span>
+            <!-- INLINE FILTER ROW (MUNCUL DI BAWAH KETIKA TOMBOL FILTER DITEKAN) -->
+            <div class="page-filter-collapse mb-4 {{ $hasActiveFilter ? 'show' : '' }}" id="informasiFilterCollapse"
+                style="{{ $hasActiveFilter ? 'display: block;' : 'display: none;' }}">
+                <form action="{{ url('/informasi') }}" method="GET" id="informasiInlineFilterForm" class="page-inline-filter-form">
+                    <div class="page-filter-row cols-3">
+                        <!-- Input Jenis -->
+                        <div class="page-filter-col">
+                            <label class="page-filter-label" for="filterJenis">Jenis Informasi</label>
+                            <div class="page-select-wrapper">
+                                <select name="jenis" id="filterJenis" class="page-filter-select">
+                                    <option value="" {{ empty($selectedJenis) ? 'selected' : '' }}>Semua Jenis</option>
+                                    <option value="berita" {{ strtolower($selectedJenis ?? '') === 'berita' ? 'selected' : '' }}>Berita</option>
+                                    <option value="tips" {{ in_array(strtolower($selectedJenis ?? ''), ['tips', 'info', 'info-dan-tips']) ? 'selected' : '' }}>Info &amp; Tips</option>
+                                    <option value="artikel" {{ strtolower($selectedJenis ?? '') === 'artikel' ? 'selected' : '' }}>Artikel</option>
+                                </select>
+                                <span class="page-select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                             </div>
-                            <button type="button" class="filter-modal-close" id="filterModalClose" aria-label="Tutup">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
                         </div>
 
-                        <!-- Modal Body -->
-                        <div class="filter-modal-body">
-                            <form action="{{ url('/informasi') }}" method="GET" id="filterModalForm">
-                                <input type="hidden" name="jenis" id="filterJenisInput"
-                                    value="{{ $selectedJenis ?? '' }}">
-                                <input type="hidden" name="kategori" id="filterKategoriInput"
-                                    value="{{ $selectedKategori ?? '' }}">
-
-                                <!-- Filter Group: Search Input -->
-                                <div class="filter-group filter-group-search">
-                                    <label class="filter-group-label"><i class="fa-solid fa-magnifying-glass me-1"></i>
-                                        Cari Informasi:</label>
-                                    <div class="filter-search-box">
-                                        <input type="text" name="q" class="filter-search-input"
-                                            id="filterQueryInput" placeholder="Ketik Kata Kunci ..."
-                                            value="{{ $search ?? '' }}">
-                                        <button type="button" class="clear-search-btn" id="clearSearchInputBtn"
-                                            title="Hapus Teks Pencarian"
-                                            style="{{ empty($search) ? 'display:none;' : '' }}">
-                                            <i class="fa-solid fa-circle-xmark"></i>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                 <!-- Filter Group: Jenis -->
-                                <div class="filter-group">
-                                    <label class="filter-group-label"><i class="fa-solid fa-layer-group me-1"></i> Jenis
-                                        Informasi:</label>
-                                    <div class="filter-pills-wrap" id="jenisPillsGroup">
-                                        <button type="button"
-                                            class="filter-pill-btn {{ empty($selectedJenis) ? 'active' : '' }}"
-                                            data-val="">Semua</button>
-                                        <button type="button"
-                                            class="filter-pill-btn {{ strtolower($selectedJenis ?? '') === 'berita' ? 'active' : '' }}"
-                                            data-val="berita">Berita</button>
-                                        <button type="button"
-                                            class="filter-pill-btn {{ in_array(strtolower($selectedJenis ?? ''), ['tips', 'info']) ? 'active' : '' }}"
-                                            data-val="tips">Info & Tips</button>
-                                        <button type="button"
-                                            class="filter-pill-btn {{ strtolower($selectedJenis ?? '') === 'artikel' ? 'active' : '' }}"
-                                            data-val="artikel">Artikel</button>
-                                    </div>
-                                </div>
-
-                                <!-- Filter Group: Kategori -->
-                                @if ($kategoriList->count() > 0)
-                                    <div class="filter-group">
-                                        <label class="filter-group-label"><i class="fa-solid fa-tags me-1"></i> Kategori
-                                            Sub-Bidang:</label>
-                                        <div class="filter-pills-wrap" id="kategoriPillsGroup">
-                                            <button type="button"
-                                                class="filter-pill-btn {{ empty($selectedKategori) ? 'active' : '' }}"
-                                                data-val="">Semua Kategori</button>
-                                            @foreach ($kategoriList as $kat)
-                                                <button type="button"
-                                                    class="filter-pill-btn {{ in_array(($selectedKategori ?? ''), [$kat->slug, (string)$kat->id_kategori]) ? 'active' : '' }}"
-                                                    data-val="{{ $kat->slug ?? $kat->id_kategori }}">
-                                                    {{ $kat->kategori }}
-                                                </button>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                @endif
-                            </form>
+                        <!-- Input Kategori -->
+                        <div class="page-filter-col">
+                            <label class="page-filter-label" for="filterKategori">Kategori</label>
+                            <div class="page-select-wrapper">
+                                <select name="kategori" id="filterKategori" class="page-filter-select">
+                                    <option value="" {{ empty($selectedKategori) ? 'selected' : '' }}>Semua Kategori</option>
+                                    @foreach ($kategoriList as $kat)
+                                        <option value="{{ $kat->slug ?? $kat->id_kategori }}"
+                                            {{ (string)($selectedKategori ?? '') === (string)($kat->slug ?? '') || (string)($selectedKategori ?? '') === (string)$kat->id_kategori ? 'selected' : '' }}>
+                                            {{ $kat->kategori }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <span class="page-select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                            </div>
                         </div>
 
-                        <!-- Modal Footer -->
-                        <div class="filter-modal-footer">
-                            <a href="{{ url('/informasi') }}" class="btn-reset-filter-modal">
-                                <i class="fa-solid fa-rotate-left me-1"></i> Reset Filter
-                            </a>
-                            <button type="submit" form="filterModalForm" class="btn-apply-modal" id="filterModalApply">
-                                Cari & Terapkan
-                            </button>
+                        <!-- Pencarian -->
+                        <div class="page-filter-col">
+                            <label class="page-filter-label" for="filterSearch">Pencarian</label>
+                            <div class="page-search-wrapper">
+                                <input type="text" name="q" id="filterSearch" class="page-filter-input"
+                                    placeholder="Ketik kata kunci ..." value="{{ $search ?? '' }}">
+                            </div>
                         </div>
                     </div>
-                </div>
+
+                    <!-- Tombol Aksi Filter -->
+                    <div class="page-filter-actions">
+                        <button type="submit" class="page-filter-btn-submit">
+                            <i class="fa-solid fa-filter"></i>
+                            <span>Terapkan Filter</span>
+                        </button>
+                        @if ($hasActiveFilter)
+                            <a href="{{ url('/informasi') }}" class="page-filter-btn-reset" title="Hapus Filter">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Reset Filter</span>
+                            </a>
+                        @endif
+                    </div>
+                </form>
             </div>
 
             <!-- Posts Cards Grid (3 Columns) -->
@@ -155,12 +128,7 @@
                                         <i class="fa-solid fa-newspaper placeholder-icon"></i>
                                     </div>
                                 @endif
-                                <div class="blue-overlay-hover">
-                                    <div class="read-more-btn">
-                                        <i class="fa-solid fa-book-open"></i>
-                                        <span>Baca Selengkapnya</span>
-                                    </div>
-                                </div>
+                                <div class="blue-overlay-hover"></div>
                             </a>
                             <!-- Date Badge Overlay at Bottom Right -->
                             <div class="date-badge">
@@ -276,3 +244,28 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterToggle = document.getElementById('informasiFilterToggle');
+            const filterCollapse = document.getElementById('informasiFilterCollapse');
+
+            if (filterToggle && filterCollapse) {
+                filterToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const isHidden = window.getComputedStyle(filterCollapse).display === 'none';
+                    if (isHidden) {
+                        filterCollapse.style.display = 'block';
+                        filterCollapse.classList.add('show');
+                        filterToggle.classList.add('is-open');
+                    } else {
+                        filterCollapse.style.display = 'none';
+                        filterCollapse.classList.remove('show');
+                        filterToggle.classList.remove('is-open');
+                    }
+                });
+            }
+        });
+    </script>
+@endpush

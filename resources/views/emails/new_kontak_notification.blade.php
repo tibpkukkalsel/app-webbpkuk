@@ -144,23 +144,14 @@
         <div class="email-header">
             @php
                 $identitas = \App\Models\Identitas::all();
-                $logoPemprov = $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website');
-                $logoBalatkop = $identitas->firstWhere('nama', 'Logo Balatkop Primary') ?? $identitas->firstWhere('nama', 'Logo Balatkop Sec');
-
-                $logoPemprovPath = ($logoPemprov && file_exists(public_path('storage/header/' . $logoPemprov->keterangan)))
-                    ? public_path('storage/header/' . $logoPemprov->keterangan) : null;
-                $logoBalatkopPath = ($logoBalatkop && file_exists(public_path('storage/header/' . $logoBalatkop->keterangan)))
-                    ? public_path('storage/header/' . $logoBalatkop->keterangan) : null;
+                $logoPrimary = $identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website');
+                $logoPrimaryPath = ($logoPrimary && file_exists(public_path('storage/header/' . $logoPrimary->keterangan)))
+                    ? public_path('storage/header/' . $logoPrimary->keterangan) : null;
             @endphp
 
-            @if(isset($message) && ($logoPemprovPath || $logoBalatkopPath))
+            @if(isset($message) && $logoPrimaryPath)
                 <div style="text-align: center; margin-bottom: 14px;">
-                    @if($logoPemprovPath)
-                        <img src="{{ $message->embed($logoPemprovPath) }}" alt="Logo Pemprov Kalsel" style="max-height: 52px; width: auto; margin: 0 8px; display: inline-block; vertical-align: middle;">
-                    @endif
-                    @if($logoBalatkopPath)
-                        <img src="{{ $message->embed($logoBalatkopPath) }}" alt="Logo Balatkop-UK" style="max-height: 52px; width: auto; margin: 0 8px; display: inline-block; vertical-align: middle;">
-                    @endif
+                    <img src="{{ $message->embed($logoPrimaryPath) }}" alt="Logo Website Primary" style="max-height: 52px; width: auto; margin: 0 8px; display: inline-block; vertical-align: middle;">
                 </div>
             @endif
 

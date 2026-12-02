@@ -10,7 +10,7 @@
         <div class="profile-banner-overlay"></div>
         <div class="profile-banner-container">
             <div class="profile-breadcrumb">
-                <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> BERANDA</a>
+                <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
                 <span class="current">GALERI FOTO</span>
             </div>
@@ -22,94 +22,75 @@
     <section class="informasi-main-section">
         <div class="informasi-container">
 
+            @php
+                $hasActiveFilter = !empty($selectedKategori) || !empty($search);
+            @endphp
+
             <!-- Section Header & Filter Button -->
-            <div class="informasi-header-row">
-                <h2 class="informasi-section-heading">
+            <div class="informasi-header-row align-items-center mb-4">
+                <h2 class="informasi-section-heading mb-0" style="font-size: 1.55rem; font-weight: 700; color: #1e293b;">
                     Galeri Foto Balatkop-UK Prov. Kalsel
                 </h2>
 
-                <button type="button"
-                    class="btn-filter-toggle {{ !empty($selectedKategori) || !empty($search) ? 'has-filter' : '' }}"
-                    id="informasiFilterToggle">
-                    <i class="fa-solid fa-sliders"></i>
-                    <span>Filter</span>
-                    @if (!empty($selectedKategori) || !empty($search))
-                        <span class="filter-dot-active"></span>
-                    @endif
-                </button>
+                <div class="informasi-action-buttons">
+                    <button type="button"
+                        class="btn-filter-toggle {{ $hasActiveFilter ? 'has-filter is-open' : '' }}"
+                        id="informasiFilterToggle" title="Tampilkan / Sembunyikan Filter">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Filter</span>
+                        @if ($hasActiveFilter)
+                            <span class="filter-dot-active"></span>
+                        @endif
+                    </button>
+                </div>
             </div>
 
-            <!-- FILTER MODAL DIALOG -->
-            <div class="informasi-filter-modal" id="informasiFilterModal" aria-hidden="true">
-                <div class="filter-modal-backdrop" id="filterModalBackdrop"></div>
-                <div class="filter-modal-dialog">
-                    <div class="filter-modal-content">
-                        <!-- Modal Header -->
-                        <div class="filter-modal-header">
-                            <div class="modal-header-title">
-                                <i class="fa-solid fa-sliders me-1 text-blue"></i>
-                                <span>Filter Galeri Foto</span>
+            <!-- INLINE FILTER ROW (MUNCUL DI BAWAH KETIKA TOMBOL FILTER DITEKAN) -->
+            <div class="page-filter-collapse mb-4 {{ $hasActiveFilter ? 'show' : '' }}" id="galeriFilterCollapse"
+                style="{{ $hasActiveFilter ? 'display: block;' : 'display: none;' }}">
+                <form action="{{ url('/galeri') }}" method="GET" id="galeriInlineFilterForm" class="page-inline-filter-form">
+                    <div class="page-filter-row cols-2">
+                        <!-- Input Kategori -->
+                        <div class="page-filter-col">
+                            <label class="page-filter-label" for="galeriFilterKategori">Kategori</label>
+                            <div class="page-select-wrapper">
+                                <select name="kategori" id="galeriFilterKategori" class="page-filter-select">
+                                    <option value="" {{ empty($selectedKategori) ? 'selected' : '' }}>Semua Kategori</option>
+                                    @foreach ($kategoriList as $kat)
+                                        <option value="{{ $kat->id_kategori }}"
+                                            {{ (string) ($selectedKategori ?? '') === (string) $kat->id_kategori ? 'selected' : '' }}>
+                                            {{ $kat->kategori }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <span class="page-select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                             </div>
-                            <button type="button" class="filter-modal-close" id="filterModalClose" aria-label="Tutup">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
                         </div>
 
-                        <!-- Modal Body -->
-                        <div class="filter-modal-body">
-                            <form action="{{ url('/galeri') }}" method="GET" id="filterModalForm">
-                                <input type="hidden" name="kategori" id="filterKategoriInput"
-                                    value="{{ $selectedKategori ?? '' }}">
-
-                                <!-- Filter Group: Search Input -->
-                                <div class="filter-group filter-group-search">
-                                    <label class="filter-group-label"><i class="fa-solid fa-magnifying-glass me-1"></i>
-                                        Cari Galeri Foto:</label>
-                                    <div class="filter-search-box">
-                                        <input type="text" name="q" class="filter-search-input"
-                                            id="filterQueryInput" placeholder="Ketik Kata Kunci Galeri ..."
-                                            value="{{ $search ?? '' }}">
-                                        <button type="button" class="clear-search-btn" id="clearSearchInputBtn"
-                                            title="Hapus Teks Pencarian"
-                                            style="{{ empty($search) ? 'display:none;' : '' }}">
-                                            <i class="fa-solid fa-circle-xmark"></i>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- Filter Group: Kategori -->
-                                @if ($kategoriList->count() > 0)
-                                    <div class="filter-group">
-                                        <label class="filter-group-label"><i class="fa-solid fa-tags me-1"></i>
-                                            Kategori:</label>
-                                        <div class="filter-pills-wrap" id="kategoriPillsGroup">
-                                            <button type="button"
-                                                class="filter-pill-btn {{ empty($selectedKategori) ? 'active' : '' }}"
-                                                data-val="">Semua Kategori</button>
-                                            @foreach ($kategoriList as $kat)
-                                                <button type="button"
-                                                    class="filter-pill-btn {{ (string) ($selectedKategori ?? '') === (string) $kat->id_kategori ? 'active' : '' }}"
-                                                    data-val="{{ $kat->id_kategori }}">
-                                                    {{ $kat->kategori }}
-                                                </button>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                @endif
-                            </form>
-                        </div>
-
-                        <!-- Modal Footer -->
-                        <div class="filter-modal-footer">
-                            <a href="{{ url('/galeri') }}" class="btn-reset-filter-modal">
-                                <i class="fa-solid fa-rotate-left me-1"></i> Reset Filter
-                            </a>
-                            <button type="submit" form="filterModalForm" class="btn-apply-modal" id="filterModalApply">
-                                Cari & Terapkan
-                            </button>
+                        <!-- Pencarian -->
+                        <div class="page-filter-col">
+                            <label class="page-filter-label" for="galeriFilterSearch">Pencarian</label>
+                            <div class="page-search-wrapper">
+                                <input type="text" name="q" id="galeriFilterSearch" class="page-filter-input"
+                                    placeholder="Ketik kata kunci galeri foto ..." value="{{ $search ?? '' }}">
+                            </div>
                         </div>
                     </div>
-                </div>
+
+                    <!-- Tombol Aksi Filter -->
+                    <div class="page-filter-actions">
+                        <button type="submit" class="page-filter-btn-submit">
+                            <i class="fa-solid fa-filter"></i>
+                            <span>Terapkan Filter</span>
+                        </button>
+                        @if ($hasActiveFilter)
+                            <a href="{{ url('/galeri') }}" class="page-filter-btn-reset" title="Hapus Filter">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Reset Filter</span>
+                            </a>
+                        @endif
+                    </div>
+                </form>
             </div>
 
             <!-- Galeri Cards Grid (3 Columns) -->
@@ -234,66 +215,23 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const filterToggle = document.getElementById('informasiFilterToggle');
-            const filterModal = document.getElementById('informasiFilterModal');
-            const filterBackdrop = document.getElementById('filterModalBackdrop');
-            const filterClose = document.getElementById('filterModalClose');
+            const filterCollapse = document.getElementById('galeriFilterCollapse');
 
-            const queryInput = document.getElementById('filterQueryInput');
-            const clearSearchBtn = document.getElementById('clearSearchInputBtn');
-
-            const kategoriInput = document.getElementById('filterKategoriInput');
-
-            function openFilterModal() {
-                if (filterModal) {
-                    filterModal.classList.add('is-active');
-                    document.body.style.overflow = 'hidden';
-                }
-            }
-
-            function closeFilterModal() {
-                if (filterModal) {
-                    filterModal.classList.remove('is-active');
-                    document.body.style.overflow = '';
-                }
-            }
-
-            if (filterToggle) filterToggle.addEventListener('click', openFilterModal);
-            if (filterBackdrop) filterBackdrop.addEventListener('click', closeFilterModal);
-            if (filterClose) filterClose.addEventListener('click', closeFilterModal);
-
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && filterModal && filterModal.classList.contains('is-active')) {
-                    closeFilterModal();
-                }
-            });
-
-            if (queryInput && clearSearchBtn) {
-                queryInput.addEventListener('input', function() {
-                    if (this.value.trim() !== '') {
-                        clearSearchBtn.style.display = 'flex';
+            if (filterToggle && filterCollapse) {
+                filterToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const isHidden = window.getComputedStyle(filterCollapse).display === 'none';
+                    if (isHidden) {
+                        filterCollapse.style.display = 'block';
+                        filterCollapse.classList.add('show');
+                        filterToggle.classList.add('is-open');
                     } else {
-                        clearSearchBtn.style.display = 'none';
+                        filterCollapse.style.display = 'none';
+                        filterCollapse.classList.remove('show');
+                        filterToggle.classList.remove('is-open');
                     }
-                });
-
-                clearSearchBtn.addEventListener('click', function() {
-                    queryInput.value = '';
-                    this.style.display = 'none';
-                    queryInput.focus();
                 });
             }
-
-            // Kategori Pill Selection
-            const kategoriPills = document.querySelectorAll('#kategoriPillsGroup .filter-pill-btn');
-            kategoriPills.forEach(pill => {
-                pill.addEventListener('click', function() {
-                    kategoriPills.forEach(p => p.classList.remove('active'));
-                    this.classList.add('active');
-                    if (kategoriInput) {
-                        kategoriInput.value = this.getAttribute('data-val') || '';
-                    }
-                });
-            });
         });
     </script>
 @endpush

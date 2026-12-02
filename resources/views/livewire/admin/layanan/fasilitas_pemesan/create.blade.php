@@ -178,8 +178,6 @@
                 <select class="form-select @error('status') is-invalid @enderror" wire:model="status">
                     <option value="menunggu">Menunggu Verifikasi</option>
                     <option value="disetujui">Disetujui</option>
-                    <option value="ditolak">Ditolak</option>
-                    <option value="selesai">Selesai</option>
                     <option value="dibatalkan">Dibatalkan</option>
                 </select>
                 @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror

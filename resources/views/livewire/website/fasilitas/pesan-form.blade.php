@@ -1,16 +1,8 @@
 <div id="pesan-form-top">
-    <!-- HERO HEADER CARD FOR BOOKING FORM -->
-    <div class="catalog-hero-header mb-4">
-        <div class="catalog-hero-left">
-            <div class="catalog-hero-icon-box"
-                style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #d97706;">
-                <i class="fa-solid fa-calendar-check"></i>
-            </div>
-            <div>
-                <span class="catalog-hero-subtitle" style="color: #d97706;">Pesan Online Resmi</span>
-                <h2 class="catalog-hero-title">Formulir Pemesanan Gedung & Ruang</h2>
-            </div>
-        </div>
+    <!-- PAGE HEADER -->
+    <div class="fasilitas-page-header">
+        <span class="fasilitas-page-subtitle">Layanan Pemesanan Online</span>
+        <h2 class="fasilitas-page-title">Formulir Pemesanan Fasilitas</h2>
     </div>
 
     <!-- HONEYPOT HIDDEN FIELD FOR BOT PROTECTION -->
@@ -20,39 +12,37 @@
 
     @if ($bookingBerhasil)
         <!-- SUCCESS BOOKING RESULT SCREEN -->
-        <div class="booking-success-card text-center">
+        <div class="booking-success-card">
             <div class="success-icon-badge">
                 <i class="fa-solid fa-check"></i>
             </div>
 
-            <h2 class="success-title text-center my-3">Pengajuan Pemesanan Berhasil Dikirim!</h2>
-            <p class="success-desc text-center mx-auto mb-4">
+            <h2 class="success-title">Pengajuan Pemesanan Berhasil Dikirim</h2>
+            <p class="success-desc">
                 Terima kasih, <strong>{{ $createdPemesan->nama_pemohon }}</strong>. Pengajuan sewa fasilitas Anda telah
                 masuk ke sistem kami dan sedang menunggu verifikasi admin.
             </p>
 
             <div class="text-center my-4">
                 <span class="badge-status-pending">
-                    <i class="fa-solid fa-hourglass-half me-1"></i> Status: Menunggu Verifikasi Admin
+                    Status: Menunggu Verifikasi Admin
                 </span>
             </div>
 
             <!-- DIGITAL TICKET CARD -->
             <div class="booking-ticket-box">
-                <div class="ticket-label">NOMOR BOOKING RESMI UNIK</div>
+                <div class="ticket-label">NOMOR BOOKING RESMI</div>
                 <div class="ticket-number">{{ $createdNomorBooking }}</div>
                 <p class="ticket-note">
-                    <i class="fa-solid fa-circle-info text-blue me-1"></i> Simpan atau screenshot nomor booking ini
-                    untuk pelacakan status sewa Anda.
+                    Simpan atau screenshot nomor booking ini untuk pelacakan status sewa Anda.
                 </p>
             </div>
 
             <!-- RECEIPT SUMMARY TABLE CARD -->
             <div class="receipt-summary-card">
                 <div class="receipt-summary-title">
-                    <span><i class="fa-solid fa-receipt text-blue me-2"></i> Rincian Bukti Pengajuan</span>
-                    <span
-                        class="badge bg-success bg-opacity-10 text-success fs-7 px-3 py-1 rounded-pill">Terkirim</span>
+                    <span>Rincian Bukti Pengajuan</span>
+                    <span class="badge bg-success bg-opacity-10 text-success fs-7 px-3 py-1 rounded-pill">Terkirim</span>
                 </div>
                 <table class="receipt-table w-100">
                     <tr>
@@ -86,14 +76,13 @@
                         <td>Tujuan Pemakaian</td>
                         <td>: {{ $createdPemesan->keperluan }}</td>
                     </tr>
-
                 </table>
             </div>
 
             <!-- ACTION BUTTONS -->
             <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
                 <a href="{{ url('/layanan/pemanfaatan-fasilitas') }}" class="btn-pesan-primary">
-                    <i class="fa-solid fa-building me-2"></i> Kembali ke Katalog Fasilitas
+                    Kembali ke Katalog Fasilitas
                 </a>
             </div>
         </div>
@@ -101,43 +90,22 @@
         <!-- MULTI-STEP WIZARD INDICATOR -->
         <div class="booking-wizard-steps mb-4">
             <div class="wizard-step-item {{ $currentStep == 1 ? 'active' : ($currentStep > 1 ? 'completed' : '') }}">
-                <div class="step-icon">
-                    @if ($currentStep > 1)
-                        <i class="fa-solid fa-check"></i>
-                    @else
-                        1
-                    @endif
-                </div>
-                <div class="step-label">
-                    <span class="step-num">Langkah 1</span>
-                    <span class="step-title">Identitas Pemohon</span>
-                </div>
+                <span class="step-badge">1</span>
+                <span class="step-title">Identitas Pemohon</span>
             </div>
 
-            <div class="wizard-step-line {{ $currentStep > 1 ? 'completed' : '' }}"></div>
+            <div class="wizard-step-divider"></div>
 
             <div class="wizard-step-item {{ $currentStep == 2 ? 'active' : ($currentStep > 2 ? 'completed' : '') }}">
-                <div class="step-icon">
-                    @if ($currentStep > 2)
-                        <i class="fa-solid fa-check"></i>
-                    @else
-                        2
-                    @endif
-                </div>
-                <div class="step-label">
-                    <span class="step-num">Langkah 2</span>
-                    <span class="step-title">Jadwal & Fasilitas</span>
-                </div>
+                <span class="step-badge">2</span>
+                <span class="step-title">Jadwal & Fasilitas</span>
             </div>
 
-            <div class="wizard-step-line {{ $currentStep > 2 ? 'completed' : '' }}"></div>
+            <div class="wizard-step-divider"></div>
 
             <div class="wizard-step-item {{ $currentStep == 3 ? 'active' : '' }}">
-                <div class="step-icon">3</div>
-                <div class="step-label">
-                    <span class="step-num">Langkah 3</span>
-                    <span class="step-title">Konfirmasi & Kirim</span>
-                </div>
+                <span class="step-badge">3</span>
+                <span class="step-title">Konfirmasi</span>
             </div>
         </div>
 
@@ -147,11 +115,8 @@
             <!-- STEP 1: IDENTITAS PEMOHON -->
             @if ($currentStep == 1)
                 <div class="form-step-content">
-                    <h3 class="form-section-title">
-                        <i class="fa-solid fa-id-card text-blue me-2"></i> Data Identitas Pemohon & Instansi
-                    </h3>
-                    <p class="form-section-desc">Masukkan informasi identitas diri dan instansi yang bertanggung jawab
-                        atas pemesanan fasilitas.</p>
+                    <h3 class="form-section-title">Data Identitas Pemohon & Instansi</h3>
+                    <p class="form-section-desc">Masukkan informasi identitas diri dan instansi yang bertanggung jawab atas pemesanan fasilitas.</p>
 
                     <div class="form-grid-2col">
                         <!-- ROW 1 -->
@@ -165,8 +130,7 @@
                         </div>
 
                         <div class="form-item-group">
-                            <label class="form-item-label">Nomor Induk Kependudukan (NIK) <span
-                                    class="text-red">*</span></label>
+                            <label class="form-item-label">Nomor Induk Kependudukan (NIK) <span class="text-red">*</span></label>
                             <input type="text" inputmode="numeric" maxlength="16"
                                 oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                 class="form-item-input @error('nik') is-invalid @enderror"
@@ -178,8 +142,7 @@
 
                         <!-- ROW 2 -->
                         <div class="form-item-group">
-                            <label class="form-item-label">Instansi / Organisasi / Pribadi <span
-                                    class="text-red">*</span></label>
+                            <label class="form-item-label">Instansi / Organisasi / Pribadi <span class="text-red">*</span></label>
                             <input type="text" class="form-item-input @error('instansi') is-invalid @enderror"
                                 placeholder="Contoh: Dinas Koperasi Kalsel / Nama Organisasi / Pribadi"
                                 wire:model="instansi">
@@ -210,31 +173,27 @@
                         </div>
 
                         <div class="form-item-group">
-                            <label class="form-item-label">Upload Foto KTP Pemohon <span
-                                    class="text-red">*</span></label>
+                            <label class="form-item-label">Upload Foto KTP Pemohon <span class="text-red">*</span></label>
                             <input type="file" class="form-item-input @error('foto_ktp') is-invalid @enderror"
                                 accept="image/png,image/jpeg,image/jpg,image/webp" wire:model="foto_ktp">
                             @error('foto_ktp')
                                 <span class="form-error-msg">{{ $message }}</span>
                             @enderror
-                            <div wire:loading wire:target="foto_ktp" class="text-blue mt-1">
-                                <small><i class="fa-solid fa-spinner fa-spin me-1"></i> Mengunggah foto KTP...</small>
+                            <div wire:loading wire:target="foto_ktp" class="text-muted mt-1" style="font-size: 0.82rem;">
+                                <span>Mengunggah foto KTP...</span>
                             </div>
 
                             @if ($foto_ktp)
                                 <div class="ktp-preview-box mt-2">
-                                    <img src="{{ $foto_ktp->temporaryUrl() }}" alt="Preview KTP"
-                                        class="ktp-img-preview">
-                                    <span class="ktp-preview-tag"><i class="fa-solid fa-check me-1"></i> Foto KTP
-                                        Siap</span>
+                                    <img src="{{ $foto_ktp->temporaryUrl() }}" alt="Preview KTP" class="ktp-img-preview">
+                                    <span class="ktp-preview-tag">Foto KTP Siap</span>
                                 </div>
                             @endif
                         </div>
 
                         <!-- ROW 4 -->
                         <div class="form-item-group">
-                            <label class="form-item-label">Alamat Lengkap Pemohon / Instansi <span
-                                    class="text-red">*</span></label>
+                            <label class="form-item-label">Alamat Lengkap Pemohon / Instansi <span class="text-red">*</span></label>
                             <textarea rows="2" class="form-item-input @error('alamat') is-invalid @enderror"
                                 placeholder="Alamat domisili atau alamat resmi instansi..." wire:model="alamat"></textarea>
                             @error('alamat')
@@ -243,8 +202,7 @@
                         </div>
 
                         <div class="form-item-group">
-                            <label class="form-item-label">Keperluan / Tujuan Pemanfaatan <span
-                                    class="text-red">*</span></label>
+                            <label class="form-item-label">Keperluan / Tujuan Pemanfaatan <span class="text-red">*</span></label>
                             <textarea rows="2" class="form-item-input @error('keperluan') is-invalid @enderror"
                                 placeholder="Jelaskan jenis kegiatan/acara yang akan dilaksanakan..." wire:model="keperluan"></textarea>
                             @error('keperluan')
@@ -255,7 +213,7 @@
 
                     <div class="form-action-footer mt-4">
                         <button type="button" class="btn-pesan-primary ms-auto" wire:click="nextStep">
-                            Lanjut ke Jadwal & Fasilitas &nbsp; <i class="fa-solid fa-arrow-right ms-2"></i>
+                            Lanjut ke Jadwal & Fasilitas
                         </button>
                     </div>
                 </div>
@@ -264,13 +222,10 @@
             <!-- STEP 2: JADWAL & MULTI-ITEM FASILITAS -->
             @if ($currentStep == 2)
                 <div class="form-step-content">
-                    <h3 class="form-section-title">
-                        <i class="fa-solid fa-calendar-days text-blue me-2"></i> Jadwal & Pilihan Gedung/Ruangan
-                    </h3>
-                    <p class="form-section-desc">Tentukan waktu pemakaian dan pilih satu atau lebih fasilitas yang
-                        ingin dipesan.</p>
+                    <h3 class="form-section-title">Jadwal & Pilihan Gedung/Ruangan</h3>
+                    <p class="form-section-desc">Tentukan waktu pemakaian dan pilih satu atau lebih fasilitas yang ingin dipesan.</p>
 
-                    <!-- JADWAL WAKTU (GRID 2-KOLOM SAMA SEPERTI STEP 1) -->
+                    <!-- JADWAL WAKTU -->
                     <div class="form-grid-2col">
                         <!-- ROW 1: TANGGAL -->
                         <div class="form-item-group">
@@ -314,59 +269,46 @@
                     </div>
 
                     <!-- MULTI ITEM FASILITAS SELECTION -->
-                    <div class="d-flex justify-content-between align-items-center mt-5 mb-4 pt-3 flex-wrap gap-3">
-                        <h4 class="form-subsection-title mb-0">
-                            <i class="fa-solid fa-boxes-stacked text-amber me-2"></i> Daftar Fasilitas yang Dipesan
-                        </h4>
-                        <br>
-                        <button type="button" class="btn-add-item-custom ms-auto" wire:click="tambahItem">
-                            <i class="fa-solid fa-plus me-1"></i> Tambah Fasilitas Lain
+                    <div class="selected-items-header-bar">
+                        <h4 class="form-subsection-title mb-0">Daftar Fasilitas yang Dipesan</h4>
+                        <button type="button" class="btn-add-item-custom" wire:click="tambahItem">
+                            Tambah Fasilitas Lain
                         </button>
                     </div>
 
-                    <br>
                     <div class="selected-items-wrapper">
                         @foreach ($selectedItems as $index => $item)
-                            <div class="selected-item-card mb-4" wire:key="item-row-{{ $index }}">
-                                <!-- ITEM HEADER WITH DEDICATED RIGHT TRASH BUTTON -->
-                                <div
-                                    class="selected-item-header d-flex justify-content-between align-items-center mb-3">
-                                    <span class="selected-item-number"><i
-                                            class="fa-solid fa-building text-blue me-2"></i> Fasilitas
-                                        #{{ $index + 1 }}</span>
+                            <div class="selected-item-card" wire:key="item-row-{{ $index }}">
+                                <div class="selected-item-header">
+                                    <span class="selected-item-number">Fasilitas #{{ $index + 1 }}</span>
                                     @if (count($selectedItems) > 1)
-                                        <button type="button" class="btn-remove-item ms-auto"
+                                        <button type="button" class="btn-remove-item"
                                             wire:click="hapusItem({{ $index }})" title="Hapus Fasilitas">
-                                            <i class="fa-solid fa-trash-can me-1"></i>
+                                            Hapus
                                         </button>
                                     @endif
                                 </div>
 
-                                <!-- INPUT FIELDS GRID -->
                                 <div class="row g-3 align-items-center">
-                                    <!-- SELECT FASILITAS -->
                                     <div class="col-md-8 col-12">
                                         <div class="form-item-group mb-0">
-                                            <label class="form-item-label">Pilih Gedung / Sarana <span
-                                                    class="text-red">*</span></label>
+                                            <label class="form-item-label">Pilih Gedung / Sarana <span class="text-red">*</span></label>
                                             <select class="form-item-input"
                                                 wire:model.live="selectedItems.{{ $index }}.id_fasilitas">
                                                 @foreach ($fasilitasAll as $fas)
                                                     <option value="{{ $fas->id_fasilitas }}">
-                                                        {{ $fas->nama }} (Kapasitas: {{ $fas->kapasitas ?? '-' }}
-                                                        orang)
+                                                        {{ $fas->nama }} (Kapasitas: {{ $fas->kapasitas ?? '-' }} orang)
                                                     </option>
                                                 @endforeach
                                             </select>
                                         </div>
                                     </div>
 
-                                    <!-- JUMLAH UNIT -->
                                     <div class="col-md-4 col-12">
                                         <div class="form-item-group mb-0">
-                                            <label class="form-item-label text-center d-block">Jumlah Unit</label>
+                                            <label class="form-item-label text-md-center text-start d-block">Jumlah Unit</label>
                                             <input type="number" min="1"
-                                                class="form-item-input text-center"
+                                                class="form-item-input text-md-center text-start"
                                                 wire:model.live="selectedItems.{{ $index }}.jumlah">
                                         </div>
                                     </div>
@@ -375,12 +317,12 @@
                         @endforeach
                     </div>
 
-                    <div class="form-action-footer mt-5 pt-4">
+                    <div class="form-action-footer mt-4 pt-3">
                         <button type="button" class="btn-pesan-secondary" wire:click="prevStep">
-                            <i class="fa-solid fa-arrow-left me-2"></i> Kembali
+                            Kembali
                         </button>
                         <button type="button" class="btn-pesan-primary ms-auto" wire:click="nextStep">
-                            Lanjut ke Konfirmasi &nbsp; <i class="fa-solid fa-arrow-right ms-2"></i>
+                            Lanjut ke Konfirmasi
                         </button>
                     </div>
                 </div>
@@ -389,80 +331,51 @@
             <!-- STEP 3: KONFIRMASI & KIRIM -->
             @if ($currentStep == 3)
                 <div class="form-step-content">
-                    <h3 class="form-section-title">
-                        <i class="fa-solid fa-file-check text-blue me-2"></i> Konfirmasi Pengajuan Pemesanan
-                    </h3>
-                    <p class="form-section-desc">Mohon periksa kembali rincian pemesanan Anda sebelum mengirimkan
-                        pengajuan sewa.</p>
+                    <h3 class="form-section-title">Konfirmasi Pengajuan Pemesanan</h3>
+                    <p class="form-section-desc">Mohon periksa kembali rincian pemesanan Anda sebelum mengirimkan pengajuan sewa.</p>
 
-                    <!-- SUMMARY GRID -->
-                    <div class="row g-4 mb-4">
-                        <div class="col-md-6">
-                            <div class="summary-box">
-                                <h4 class="summary-box-title"><i class="fa-solid fa-user me-2"></i> Data Pemohon</h4>
-                                <table class="summary-table">
-                                    <tr>
-                                        <td>Nama Pemohon</td>
-                                        <td>: <strong>{{ $nama_pemohon }}</strong></td>
-                                    </tr>
-                                    <tr>
-                                        <td>NIK KTP</td>
-                                        <td>: {{ $nik }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Instansi / Organisasi</td>
-                                        <td>: {{ $instansi }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Email / WhatsApp</td>
-                                        <td>: {{ $email }} / {{ $no_hp }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Tujuan Pemakaian</td>
-                                        <td>: {{ $keperluan }}</td>
-                                    </tr>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="summary-box">
-                                <h4 class="summary-box-title"><i class="fa-solid fa-clock me-2"></i> Jadwal Pemakaian
-                                </h4>
-                                <table class="summary-table">
-                                    <tr>
-                                        <td>Tanggal Mulai</td>
-                                        <td>:
-                                            <strong>{{ \Carbon\Carbon::parse($tanggal_mulai)->format('d/m/Y') }}</strong>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Tanggal Selesai</td>
-                                        <td>:
-                                            <strong>{{ \Carbon\Carbon::parse($tanggal_selesai)->format('d/m/Y') }}</strong>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Jam Kegiatan</td>
-                                        <td>: {{ $jam_mulai }} s.d {{ $jam_selesai }} WITA</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Total Fasilitas Dipesan</td>
-                                        <td>: <strong>{{ count($selectedItems) }} Gedung / Ruang</strong></td>
-                                    </tr>
-                                </table>
-                            </div>
-                        </div>
+                    <!-- DATA PEMOHON & JADWAL TABLE CARD -->
+                    <h4 class="form-subsection-title" style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-top: 10px; margin-bottom: 20px;">Rincian Data Pemohon & Jadwal</h4>
+                    <div class="receipt-summary-card w-100 ms-0 me-0" style="max-width: 100%; border: 1px solid #cbd5e1; padding: 24px 28px; background: #ffffff; border-radius: 10px; margin-bottom: 48px;">
+                        <table class="receipt-table w-100">
+                            <tr>
+                                <td style="padding: 10px 0; color: #64748b; width: 190px;">Nama Pemohon</td>
+                                <td style="padding: 10px 0;">: <strong>{{ $nama_pemohon }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px 0; color: #64748b;">NIK KTP</td>
+                                <td style="padding: 10px 0;">: {{ $nik }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px 0; color: #64748b;">Instansi / Organisasi</td>
+                                <td style="padding: 10px 0;">: {{ $instansi ?: '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px 0; color: #64748b;">Email / WhatsApp</td>
+                                <td style="padding: 10px 0;">: {{ $email }} / {{ $no_hp }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px 0; color: #64748b;">Jadwal Pemakaian</td>
+                                <td style="padding: 10px 0;">: <strong>{{ \Carbon\Carbon::parse($tanggal_mulai)->format('d/m/Y') }} s.d {{ \Carbon\Carbon::parse($tanggal_selesai)->format('d/m/Y') }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px 0; color: #64748b;">Jam Kegiatan</td>
+                                <td style="padding: 10px 0;">: {{ $jam_mulai }} s.d {{ $jam_selesai }} WITA</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px 0; color: #64748b;">Keperluan / Tujuan</td>
+                                <td style="padding: 10px 0;">: {{ $keperluan }}</td>
+                            </tr>
+                        </table>
                     </div>
 
                     <!-- SUMMARY ITEM LIST TABLE -->
-                    <h4 class="form-subsection-title mt-6 mb-3 pt-3"><i
-                            class="fa-solid fa-boxes-stacked text-blue me-2"></i> Rincian Fasilitas yang Dipesan</h4>
-                    <div class="summary-table-wrap summary-section-spacer">
+                    <h4 class="form-subsection-title" style="margin-top: 48px; margin-bottom: 20px; font-size: 1.05rem; font-weight: 700; color: #0f172a;">Rincian Fasilitas yang Dipesan</h4>
+                    <div class="summary-table-wrap" style="margin-bottom: 48px;">
                         <table class="summary-item-table">
                             <thead>
                                 <tr>
-                                    <th style="text-align: center !important;">Fasilitas / Gedung</th>
+                                    <th style="text-align: left !important;">Fasilitas / Gedung</th>
                                     <th style="text-align: center !important;">Jumlah Unit</th>
                                 </tr>
                             </thead>
@@ -472,7 +385,7 @@
                                         $fObj = \App\Models\Fasilitas::find($st['id_fasilitas']);
                                     @endphp
                                     <tr>
-                                        <td style="text-align: center !important;">
+                                        <td style="text-align: left !important;">
                                             <strong>{{ $fObj ? $fObj->nama : 'Fasilitas' }}</strong>
                                         </td>
                                         <td style="text-align: center !important;">{{ $st['jumlah'] ?? 1 }} Unit</td>
@@ -482,14 +395,14 @@
                         </table>
                     </div>
 
-                    <div class="form-action-footer mt-6 pt-4">
+                    <div class="form-action-footer" style="margin-top: 56px; padding-top: 28px; border-top: 1px solid #e2e8f0;">
                         <button type="button" class="btn-pesan-secondary" wire:click="prevStep">
-                            <i class="fa-solid fa-arrow-left me-2"></i> Kembali Edit
+                            Kembali Edit
                         </button>
                         <button type="button" class="btn-pesan-submit ms-auto" wire:click="bukaModalKonfirmasi"
                             wire:loading.attr="disabled">
-                            <span wire:loading.remove><i class="fa-regular fa-paper-plane me-1"></i> Kirim Pengajuan Pemesanan</span>
-                            <span wire:loading><i class="fa-solid fa-spinner fa-spin me-1"></i> Memproses...</span>
+                            <span wire:loading.remove>Kirim Pengajuan Pemesanan</span>
+                            <span wire:loading>Memproses...</span>
                         </button>
                     </div>
                 </div>
@@ -498,14 +411,10 @@
         </div>
     @endif
 
-    <!-- MODAL KONFIRMASI PENGIRIMAN ("Kirim Pengajuan Pemesanan?") -->
+    <!-- MODAL KONFIRMASI PENGIRIMAN -->
     @if ($showConfirmModal)
         <div class="custom-modal-overlay" wire:click.self="tutupModalKonfirmasi">
             <div class="custom-modal-card">
-                <div class="confirm-modal-icon">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </div>
-
                 <h3 class="confirm-modal-title">Kirim Pengajuan Pemesanan?</h3>
 
                 <p class="confirm-modal-desc">
@@ -515,12 +424,12 @@
 
                 <div class="confirm-modal-actions">
                     <button type="button" class="btn-pesan-secondary" wire:click="tutupModalKonfirmasi">
-                        <i class="fa-solid fa-xmark me-2"></i> Batal / Edit
+                        Batal / Edit
                     </button>
                     <button type="button" class="btn-pesan-submit" wire:click="kirimPemesanan"
                         wire:loading.attr="disabled">
-                        <span wire:loading.remove><i class="fa-solid fa-check me-2"></i> Ya, Kirim!</span>
-                        <span wire:loading><i class="fa-solid fa-spinner fa-spin me-2"></i> Mengirim...</span>
+                        <span wire:loading.remove>Ya, Kirim!</span>
+                        <span wire:loading>Mengirim...</span>
                     </button>
                 </div>
             </div>
@@ -547,3 +456,4 @@
         });
     });
 </script>
+
