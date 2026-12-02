@@ -57,12 +57,13 @@ Route::get('/sitemap.xml', [WebsiteSitemapController::class, 'index'])->name('we
 //     $content = file_exists($reportPath) ? file_get_contents($reportPath) : '';
 //     return view('laporan-pengembangan', compact('content'));
 // });
-Route::get('/laporan-relasi-tabel', function () {
-    return view('laporan-relasi-tabel');
-})->name('laporan.relasi-tabel');
-Route::get('/relasi-tabel', function () {
-    return redirect()->route('laporan.relasi-tabel');
-});
+// Nonaktifkan halaman laporan relasi tabel
+// Route::get('/laporan-relasi-tabel', function () {
+//     return view('laporan-relasi-tabel');
+// })->name('laporan.relasi-tabel');
+// Route::get('/relasi-tabel', function () {
+//     return redirect()->route('laporan.relasi-tabel');
+// });
 Route::get('/profil/sambutan', [WebsiteSambutanController::class, 'view'])->name('website.profil.sambutan');
 Route::get('/profil/tentang', [WebsiteTentangController::class, 'view'])->name('website.profil.tentang');
 Route::get('/profil/visimisi', [WebsiteVisimisiController::class, 'view'])->name('website.profil.visimisi');
