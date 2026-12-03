@@ -63,7 +63,7 @@ class Edit extends Component
         'tempat.required'=>'Tempat wajib diisi.',
         ]);
 
-        Agenda::where('id_agenda', $this->id_agenda)->update([
+        Agenda::findOrFail($this->id_agenda)->update([
             'nama' => $this->nama,
             'deskripsi' => $this->deskripsi,
             'slug' => $this->buatSlug($this->nama),

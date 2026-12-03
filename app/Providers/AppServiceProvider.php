@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Helpers\DateHelper;
+use App\Observers\AdminAuditObserver;
 use App\Services\LayoutService;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -36,5 +37,43 @@ class AppServiceProvider extends ServiceProvider
             $layoutService = app(LayoutService::class);
             $view->with($layoutService->getLayoutData());
         });
+
+        $auditedModels = [
+            \App\Models\Post::class,
+            \App\Models\PostGaleri::class,
+            \App\Models\Agenda::class,
+            \App\Models\Video::class,
+            \App\Models\FasilitasPemesan::class,
+            \App\Models\Fasilitas::class,
+            \App\Models\FasilitasTarif::class,
+            \App\Models\FasilitasFoto::class,
+            \App\Models\FasilitasHalaman::class,
+            \App\Models\Kontak::class,
+            \App\Models\KontakBalasan::class,
+            \App\Models\User::class,
+            \App\Models\Pegawai::class,
+            \App\Models\Jabatan::class,
+            \App\Models\Seksi::class,
+            \App\Models\Kategori::class,
+            \App\Models\Hashtag::class,
+            \App\Models\HeroBanner::class,
+            \App\Models\Infografis::class,
+            \App\Models\LinkTerkait::class,
+            \App\Models\Beranda::class,
+            \App\Models\Layanan::class,
+            \App\Models\ProdukUmkm::class,
+            \App\Models\Sambutan::class,
+            \App\Models\Tentang::class,
+            \App\Models\Visimisi::class,
+            \App\Models\Storganisasi::class,
+            \App\Models\Identitas::class,
+            \App\Models\Footer::class,
+        ];
+
+        foreach ($auditedModels as $modelClass) {
+            if (class_exists($modelClass)) {
+                $modelClass::observe(AdminAuditObserver::class);
+            }
+        }
     }
 }

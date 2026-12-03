@@ -54,7 +54,7 @@ class Edit extends Component
             $updateData['foto'] = $namaFile;
         }
 
-        FasilitasFoto::where('id_foto', $this->id_foto)->update($updateData);
+        FasilitasFoto::findOrFail($this->id_foto)->update($updateData);
 
         $this->dispatch('foto-refresh');
         $this->dispatch('close-edit-foto-modal');

@@ -83,10 +83,10 @@ class PostService
 
     public function publish($idPost,$status)
     {
-        Post::where('id_post',$idPost)
-            ->update([
-                'status'=>$status
-            ]);
+        $post = Post::find($idPost);
+        if ($post && (string) $post->status !== (string) $status) {
+            $post->update(['status' => $status]);
+        }
     }
 
     public function load($idPost)

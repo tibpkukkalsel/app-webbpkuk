@@ -1038,7 +1038,7 @@
                                             <!-- Pengiriman -->
                                             <div class="meta-item" style="display: flex; align-items: center; gap: 10px;">
                                                 <i class="fa-solid fa-truck-fast"
-                                                    style="color: #0284c7; width: 16px; text-align: center; font-size: 0.85rem; flex-shrink: 0;"></i>
+                                                    style="color: #0ea5e9; width: 16px; text-align: center; font-size: 0.85rem; flex-shrink: 0;"></i>
                                                 <span>Pengiriman: {{ $prod->pengiriman ?: 'Seluruh Indonesia' }}</span>
                                             </div>
                                         </div>

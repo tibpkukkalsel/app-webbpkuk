@@ -40,4 +40,21 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Pegawai::class, 'id_pegawai', 'id_pegawai');
     }
+
+    /**
+     * Resolve avatar URL consistently across header, profile, and login logs.
+     */
+    public function avatarUrl(?string $fallback = null): ?string
+    {
+        $pegawai = $this->pegawai;
+        if ($pegawai && $pegawai->foto && file_exists(public_path('storage/pegawai/' . $pegawai->foto))) {
+            return asset('storage/pegawai/' . $pegawai->foto);
+        }
+
+        if ($this->foto && file_exists(public_path('storage/user/' . $this->foto))) {
+            return asset('storage/user/' . $this->foto);
+        }
+
+        return $fallback;
+    }
 }

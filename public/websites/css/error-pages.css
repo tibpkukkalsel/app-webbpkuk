@@ -2,8 +2,8 @@
    STANDALONE ERROR PAGES DESIGN SYSTEM (404, 429, 500)
    ========================================================= */
 :root {
-    --error-primary: #0284c7;
-    --error-primary-dark: #0369a1;
+    --error-primary: #0ea5e9;
+    --error-primary-dark: #0284c7;
     --error-bg-start: #0f172a;
     --error-bg-end: #1e293b;
     --error-card-bg: #ffffff;
@@ -152,7 +152,7 @@ body.error-page-body {
     left: 0;
     right: 0;
     height: 5px;
-    background: linear-gradient(90deg, #f59e0b, #3b82f6, #10b981);
+    background: linear-gradient(90deg, #f59e0b, #38bdf8, #10b981);
 }
 
 .error-icon-box {

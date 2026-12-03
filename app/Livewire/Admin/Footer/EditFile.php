@@ -44,7 +44,7 @@ class EditFile extends Component
 
         $this->gambar->storeAs('footer',$namaFile,'public');
 
-        Footer::where('id_footer',$this->id_footer)->update([
+        Footer::findOrFail($this->id_footer)->update([
             'keterangan'=>$namaFile
         ]);
 

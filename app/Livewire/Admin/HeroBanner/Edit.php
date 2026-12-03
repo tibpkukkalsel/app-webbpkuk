@@ -55,7 +55,7 @@ class Edit extends Component
             $this->gambarBaru->storeAs('hero-banner', $namaFile, 'public');
         }
 
-        HeroBanner::where('id_hero_banner', $this->id_hero_banner)->update([
+        HeroBanner::findOrFail($this->id_hero_banner)->update([
             'judul'  => $this->judul,
             'gambar' => $namaFile,
             'urutan' => $this->urutan,

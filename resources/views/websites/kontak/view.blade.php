@@ -152,7 +152,7 @@
                                         text: "{{ session('success_kontak') }}",
                                         icon: 'success',
                                         confirmButtonText: 'Selesai & Terima Kasih',
-                                        confirmButtonColor: '#1d72e7',
+                                        confirmButtonColor: '#0ea5e9',
                                         allowOutsideClick: true,
                                         customClass: {
                                             popup: 'rounded-4 shadow-lg'

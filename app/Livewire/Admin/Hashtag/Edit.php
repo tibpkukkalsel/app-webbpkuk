@@ -28,7 +28,7 @@ class Edit extends Component
             'hashtag' => 'required|unique:hashtag,hashtag,' . $this->id_hashtag . ',id_hashtag'
         ]);
 
-        hashtag::where('id_hashtag', $this->id_hashtag)->update([
+        Hashtag::findOrFail($this->id_hashtag)->update([
             'hashtag' => $this->hashtag
         ]);
 

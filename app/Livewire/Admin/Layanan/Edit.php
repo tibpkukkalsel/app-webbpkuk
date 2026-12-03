@@ -65,7 +65,7 @@ class Edit extends Component
             $this->gambar->storeAs('layanan',$thumbnail,'public');
         }
 
-        Layanan::where('id_layanan',$this->id_layanan)->update([
+        Layanan::findOrFail($this->id_layanan)->update([
             'nama'=>$this->nama,
             'slug'=>$this->buatSlug($this->nama),
             'thumbnail'=>$thumbnail,

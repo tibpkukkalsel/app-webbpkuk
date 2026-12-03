@@ -34,7 +34,7 @@ class Edit extends Component
             'status' => 'required|in:0,1',
         ]);
 
-        Jabatan::where('id_jabatan', $this->id_jabatan)->update([
+        Jabatan::findOrFail($this->id_jabatan)->update([
             'jabatan' => $this->jabatan,
             'kelas' => $this->kelas,
             'status' => $this->status,

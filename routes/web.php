@@ -147,6 +147,9 @@ Route::prefix('cp-x14')
         Route::get('/log-pengguna', function () {
             return view('admin.log-pengguna.index');
         })->middleware('role:Superadmin')->name('log-pengguna.view');
+        Route::get('/audit-aktivitas', function () {
+            return view('admin.audit-aktivitas.index');
+        })->middleware('role:Superadmin')->name('audit-aktivitas.view');
         //end crud PENGGUNA
         //Start Crud KATEGORI
         Route::get('/kategori', [KategoriController::class, 'view'])

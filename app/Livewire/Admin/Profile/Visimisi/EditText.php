@@ -30,7 +30,7 @@ class EditText extends Component
             'keterangan'=>'required'
         ]);
 
-        Visimisi::where('id_visimisi',$this->id_visimisi)->update([
+        Visimisi::findOrFail($this->id_visimisi)->update([
             'keterangan'=>$this->keterangan
         ]);
 

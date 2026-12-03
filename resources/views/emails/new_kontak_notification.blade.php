@@ -27,7 +27,7 @@
         }
 
         .email-header {
-            background: linear-gradient(135deg, #000000 0%, #18181b 50%, #3f3f46 100%);
+            background-color: #0f172a;
             padding: 32px 24px;
             text-align: center;
             color: #ffffff;
@@ -35,8 +35,8 @@
 
         .header-tag {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: #1e293b;
+            border: 1px solid #334155;
             color: #ffffff;
             font-size: 12px;
             font-weight: 700;

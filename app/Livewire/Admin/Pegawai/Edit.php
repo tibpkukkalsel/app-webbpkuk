@@ -5,6 +5,7 @@ namespace App\Livewire\Admin\Pegawai;
 use App\Models\Pegawai;
 use App\Models\Jabatan;
 use App\Models\Seksi;
+use App\Models\User;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Storage;
@@ -64,7 +65,7 @@ class Edit extends Component
             $fotoPath = $filename;
         }
 
-        Pegawai::where('id_pegawai', $this->id_pegawai)->update([
+        Pegawai::findOrFail($this->id_pegawai)->update([
             'nama' => $this->nama,
             'nip' => $this->nip,
             'jenis' => $this->jenis ?: '1',
@@ -73,6 +74,18 @@ class Edit extends Component
             'id_seksi' => $this->id_seksi ?: null,
             'status' => $this->status,
         ]);
+
+        if ($this->foto) {
+            User::where('id_pegawai', $this->id_pegawai)->each(function ($linkedUser) use ($fotoPath) {
+                if ($linkedUser->foto && $linkedUser->foto !== $fotoPath && Storage::disk('public')->exists('user/' . $linkedUser->foto)) {
+                    Storage::disk('public')->delete('user/' . $linkedUser->foto);
+                }
+                if (Storage::disk('public')->exists('pegawai/' . $fotoPath)) {
+                    Storage::disk('public')->copy('pegawai/' . $fotoPath, 'user/' . $fotoPath);
+                }
+                $linkedUser->update(['foto' => $fotoPath]);
+            });
+        }
 
         $this->dispatch('pegawai-refresh');
         $this->dispatch('close-edit-modal');

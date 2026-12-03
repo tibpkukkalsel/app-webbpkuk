@@ -37,7 +37,7 @@ class Table extends Component
             return;
         }
 
-        Post::where('id_post', $id)->update(['status' => 2]);
+        Post::findOrFail($id)->update(['status' => 2]);
         $this->dispatch('swal', icon: 'success', title: 'Berhasil ACC', text: 'Berita berhasil di-ACC dan dipublikasikan.');
         $this->dispatch('berita-refresh');
     }
@@ -49,7 +49,7 @@ class Table extends Component
             return;
         }
 
-        Post::where('id_post', $id)->update(['status' => 0]);
+        Post::findOrFail($id)->update(['status' => 0]);
         $this->dispatch('swal', icon: 'info', title: 'Dibatalkan', text: 'Status berita dikembalikan ke Draft.');
         $this->dispatch('berita-refresh');
     }

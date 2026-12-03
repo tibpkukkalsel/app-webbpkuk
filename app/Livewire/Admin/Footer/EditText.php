@@ -32,7 +32,7 @@ class EditText extends Component
             'keterangan'=>'required'
         ]);
 
-        Footer::where('id_footer',$this->id_footer)->update([
+        Footer::findOrFail($this->id_footer)->update([
             'keterangan'=>$this->keterangan,
             'link'=>$this->link
         ]);

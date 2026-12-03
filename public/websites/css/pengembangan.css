@@ -1,272 +1,325 @@
 /* =========================================================
-   HALAMAN SEDANG DIBANGUN / PENGEMBANGAN (GENERAL DESIGN SYSTEM)
+   HALAMAN SEDANG DALAM PENGEMBANGAN (LIGHT VECTOR SYSTEM)
    ========================================================= */
-:root {
-    --uc-bg-main: #0b132b;
-    --uc-bg-card: #0f172a;
-    --uc-bg-header: #1e293b;
-    --uc-accent-cyan: #38bdf8;
-    --uc-accent-blue: #0ea5e9;
-    --uc-accent-indigo: #6366f1;
-    --uc-text-white: #ffffff;
-    --uc-text-muted: #94a3b8;
-    --uc-text-dim: #64748b;
-    --uc-border: rgba(255, 255, 255, 0.12);
+
+/* Pastikan header website selalu tampil solid terang & terbaca di halaman ini */
+#mainHeader {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(13, 37, 69, 0.06);
 }
 
+#mainHeader .nav-link {
+    color: #1e293b !important;
+}
+
+#mainHeader .nav-item:hover .nav-link,
+#mainHeader .nav-item.active .nav-link {
+    color: #0ea5e9 !important;
+}
+
+#mainHeader .font-chevron {
+    color: #475569;
+}
+
+#mainHeader .header-home-btn {
+    color: #1e293b !important;
+    border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+#mainHeader .mobile-toggle {
+    color: #0d2545 !important;
+}
+
+#mainHeader .logo-white {
+    display: none !important;
+}
+
+#mainHeader .logo-blue {
+    display: inline-block !important;
+}
+
+/* Section Wrapper */
 .uc-wrapper {
-    background-color: var(--uc-bg-main);
-    background-image: 
-        radial-gradient(circle at 15% 20%, rgba(2, 132, 199, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-    color: #f8fafc;
-    padding-top: 150px;
-    padding-bottom: 90px;
-    min-height: 88vh;
+    position: relative;
+    background-color: #f6f8fb;
+    min-height: 86vh;
+    padding: 135px 0 80px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    position: relative;
     overflow: hidden;
 }
 
-.uc-content-center {
-    text-align: center;
-    max-width: 820px;
+.uc-bg-blob {
+    position: absolute;
+    inset: 0;
+    left: 24%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.uc-bg-blob svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Grid 2 Kolom */
+.uc-container {
+    width: 100%;
+    max-width: 1220px;
     margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
 }
 
-.uc-top-badge-bar {
-    display: flex;
+.uc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr);
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
+    gap: 32px;
 }
 
-.uc-badge-yellow {
-    background: rgba(245, 158, 11, 0.14);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    padding: 6px 16px;
-    border-radius: 50px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.uc-badge-sub {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--uc-text-muted);
-    border: 1px solid var(--uc-border);
-    padding: 6px 16px;
-    border-radius: 50px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+.uc-left {
+    max-width: 500px;
 }
 
 .uc-heading {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1.18;
-    letter-spacing: -1px;
-    color: #ffffff;
-    margin-bottom: 20px;
-    text-align: center;
+    font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.6px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
 }
 
-.uc-heading span {
-    background: linear-gradient(135deg, var(--uc-accent-cyan) 0%, var(--uc-accent-indigo) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.uc-heading-dark {
+    display: block;
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    color: #0d2545;
+}
+
+.uc-heading-blue {
+    display: block;
+    font-size: clamp(2.05rem, 3.6vw, 2.85rem);
+    color: #0ea5e9;
+    margin-top: 4px;
 }
 
 .uc-description {
-    color: var(--uc-text-muted);
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin-bottom: 32px;
-    max-width: 660px;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.72;
+    margin-bottom: 28px;
 }
 
 .uc-btn-group {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 32px;
 }
 
 .uc-btn-primary {
-    background: linear-gradient(135deg, var(--uc-accent-blue) 0%, #0284c7 100%);
+    background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
     color: #ffffff !important;
-    border: none;
-    padding: 13px 28px;
-    border-radius: 12px;
+    border: 2px solid #0ea5e9;
+    padding: 11px 26px;
+    border-radius: 50px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     text-decoration: none;
-    box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
     transition: all 0.25s ease;
 }
 
 .uc-btn-primary:hover {
+    background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+    border-color: #38bdf8;
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(14, 165, 233, 0.5);
+    box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
 }
 
 .uc-btn-secondary {
-    background: rgba(255, 255, 255, 0.06);
-    color: #e2e8f0 !important;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 13px 28px;
-    border-radius: 12px;
+    background-color: #ffffff;
+    color: #0ea5e9;
+    border: 1.5px solid #7dd3fc;
+    padding: 11px 22px;
+    border-radius: 50px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    text-decoration: none;
+    gap: 8px;
+    cursor: pointer;
     transition: all 0.25s ease;
 }
 
 .uc-btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.3);
+    background-color: #e0f2fe;
+    border-color: #0ea5e9;
+    color: #0ea5e9;
     transform: translateY(-2px);
 }
 
-.uc-terminal-card {
-    background: var(--uc-bg-card);
-    border: 1px solid var(--uc-border);
-    border-radius: 18px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-    overflow: hidden;
-    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
-    max-width: 580px;
-    margin: 0 auto;
-    text-align: left;
-}
-
-.uc-terminal-header {
-    background: var(--uc-bg-header);
-    padding: 12px 18px;
+/* Ilustrasi Vektor Kanan */
+.uc-right {
     display: flex;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.uc-window-dots {
-    display: flex;
-    gap: 8px;
+.uc-illustration-box {
+    width: 100%;
+    max-width: 650px;
 }
 
-.uc-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-}
-.uc-dot.red { background: #ef4444; }
-.uc-dot.yellow { background: #f59e0b; }
-.uc-dot.green { background: #10b981; }
-
-.uc-terminal-title {
-    color: var(--uc-text-dim);
-    font-size: 0.8rem;
+.uc-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
 }
 
-.uc-terminal-body {
-    padding: 22px 24px;
-    color: #e2e8f0;
-    font-size: 0.85rem;
-    line-height: 1.8;
+/* =========================================================
+   ANIMASI SVG
+   ========================================================= */
+@keyframes ucSpinCW {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
 }
 
-.uc-cmd-prompt { color: var(--uc-accent-cyan); }
-.uc-cmd-success { color: #4ade80; }
-.uc-cmd-muted { color: var(--uc-text-dim); }
-
-.uc-progress-wrap {
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+@keyframes ucSpinCCW {
+    from { transform: rotate(360deg); }
+    to   { transform: rotate(0deg); }
 }
 
-.uc-progress-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--uc-text-muted);
-    margin-bottom: 8px;
-    letter-spacing: 0.5px;
+@keyframes ucFloatCloud {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-7px); }
 }
 
-.uc-progress-bar-bg {
-    height: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    overflow: hidden;
+@keyframes ucFloatSideArrow {
+    0%, 100% { transform: translateY(0px); opacity: 0.95; }
+    50%      { transform: translateY(-10px); opacity: 0.7; }
 }
 
-.uc-progress-bar-fill {
-    height: 100%;
-    width: 30%;
-    background: linear-gradient(90deg, var(--uc-accent-blue) 0%, var(--uc-accent-indigo) 100%);
-    border-radius: 10px;
+@keyframes ucWrenchWork {
+    0%, 100% { transform: rotate(0deg) translateY(0px); }
+    50%      { transform: rotate(-3.5deg) translateY(-2px); }
 }
 
-.uc-timer-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 20px;
+@keyframes ucClockRotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
 }
 
-.uc-timer-box {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 12px 6px;
-    text-align: center;
+@keyframes ucArrowSyncDown {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(2.5px); }
 }
 
-.uc-timer-num {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1;
-    margin-bottom: 4px;
+@keyframes ucArrowSyncUp {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-2.5px); }
 }
 
-.uc-timer-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    color: var(--uc-text-dim);
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+.uc-gear-cw {
+    animation: ucSpinCW 9s linear infinite;
+    transform-origin: 0 0;
 }
 
-@media (max-width: 991px) {
-    .uc-heading { font-size: 2.2rem; }
-    .uc-wrapper { padding-top: 130px; padding-bottom: 60px; }
+.uc-gear-ccw {
+    animation: ucSpinCCW 5.5s linear infinite;
+    transform-origin: 0 0;
+}
+
+.uc-gear-cw-slow {
+    animation: ucSpinCW 7s linear infinite;
+    transform-origin: 0 0;
+}
+
+.uc-float-cloud {
+    animation: ucFloatCloud 3.8s ease-in-out infinite;
+}
+
+.uc-float-side-arrow {
+    animation: ucFloatSideArrow 3s ease-in-out infinite;
+}
+
+.uc-wrench-work {
+    animation: ucWrenchWork 2.8s ease-in-out infinite;
+    transform-origin: 42px 86px;
+}
+
+.uc-clock-minute {
+    animation: ucClockRotate 14s linear infinite;
+    transform-origin: 0 0;
+}
+
+.uc-clock-hour {
+    animation: ucClockRotate 60s linear infinite;
+    transform-origin: 0 0;
+}
+
+.uc-arrow-down {
+    animation: ucArrowSyncDown 1.6s ease-in-out infinite;
+}
+
+.uc-arrow-up {
+    animation: ucArrowSyncUp 1.6s ease-in-out infinite;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET & MOBILE
+   ========================================================= */
+@media (max-width: 991.98px) {
+    .uc-wrapper {
+        padding: 120px 0 65px;
+    }
+
+    .uc-bg-blob {
+        left: 0;
+        top: 38%;
+    }
+
+    .uc-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        text-align: center;
+    }
+
+    .uc-left {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .uc-btn-group {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .uc-wrapper {
+        padding: 105px 0 50px;
+    }
+
+    .uc-heading-dark {
+        font-size: 1.6rem;
+    }
+
+    .uc-heading-blue {
+        font-size: 1.85rem;
+    }
+
+    .uc-description {
+        font-size: 0.93rem;
+    }
 }

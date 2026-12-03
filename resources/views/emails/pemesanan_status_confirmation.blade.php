@@ -23,15 +23,15 @@
             border: 1px solid #e2e8f0;
         }
         .email-header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background-color: #0f172a;
             color: #ffffff;
             padding: 24px 28px;
             text-align: center;
         }
         .header-tag {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: #1e293b;
+            border: 1px solid #334155;
             color: #ffffff;
             font-size: 12px;
             font-weight: 700;

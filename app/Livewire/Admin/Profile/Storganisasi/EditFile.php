@@ -44,7 +44,7 @@ class EditFile extends Component
 
         $this->gambar->storeAs('profileweb',$namaFile,'public');
 
-        Storganisasi::where('id_storganisasi',$this->id_storganisasi)->update([
+        Storganisasi::findOrFail($this->id_storganisasi)->update([
             'keterangan'=>$namaFile
         ]);
 

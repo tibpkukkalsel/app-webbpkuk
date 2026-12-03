@@ -30,7 +30,7 @@ class EditText extends Component
             'keterangan'=>'required'
         ]);
 
-        Storganisasi::where('id_storganisasi',$this->id_storganisasi)->update([
+        Storganisasi::findOrFail($this->id_storganisasi)->update([
             'keterangan'=>$this->keterangan
         ]);
 

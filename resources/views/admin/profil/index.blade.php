@@ -64,11 +64,7 @@
                     <div class="card-body p-4 text-center">
                         @php
                             $userPegawai = $user->pegawai;
-                            $userFoto = ($userPegawai && $userPegawai->foto && file_exists(public_path('storage/pegawai/' . $userPegawai->foto)))
-                                ? asset('storage/pegawai/' . $userPegawai->foto)
-                                : (($user->foto && file_exists(public_path('storage/user/' . $user->foto)))
-                                    ? asset('storage/user/' . $user->foto)
-                                    : asset('admins/images/profile/user-1.jpg'));
+                            $userFoto = $user->avatarUrl(asset('admins/images/profile/user-1.jpg'));
                             $userName = $userPegawai?->nama ?? $user->name;
                             $userRole = $user->getRoleNames()->first() ?? 'Administrator';
                         @endphp

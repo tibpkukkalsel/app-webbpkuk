@@ -32,7 +32,7 @@ class EditText extends Component
             'keterangan'=>'required'
         ]);
 
-        Identitas::where('id_identitas',$this->id_identitas)->update([
+        Identitas::findOrFail($this->id_identitas)->update([
             'keterangan'=>$this->keterangan,
             'link'=>$this->link
         ]);

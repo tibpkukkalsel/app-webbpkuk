@@ -143,14 +143,7 @@
                         <td>
                             <div class="d-flex align-items-center">
                                 @php
-                                    $avatarUrl = null;
-                                    if ($log->user) {
-                                        if ($log->user->foto && file_exists(public_path('storage/user/' . $log->user->foto))) {
-                                            $avatarUrl = asset('storage/user/' . $log->user->foto);
-                                        } elseif ($log->user->pegawai && $log->user->pegawai->foto && file_exists(public_path('storage/pegawai/' . $log->user->pegawai->foto))) {
-                                            $avatarUrl = asset('storage/pegawai/' . $log->user->pegawai->foto);
-                                        }
-                                    }
+                                    $avatarUrl = $log->user?->avatarUrl();
                                 @endphp
 
                                 @if ($avatarUrl)

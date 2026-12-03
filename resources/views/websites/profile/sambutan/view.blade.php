@@ -225,7 +225,7 @@
         }
         .sambutan-tab-btn.active {
             background: #ffffff;
-            color: #0284c7;
+            color: #0ea5e9;
             font-weight: 700;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
         }
@@ -269,7 +269,7 @@
             background: #cbd5e1;
         }
         .divider-diamond {
-            color: #0284c7;
+            color: #0ea5e9;
             font-size: 0.72rem;
         }
 
@@ -354,14 +354,14 @@
         /* Pullquote / Lead Quote */
         .sambutan-pullquote {
             background: #fafaf9;
-            border-left: 4px solid #0284c7;
+            border-left: 4px solid #0ea5e9;
             border-radius: 0 10px 10px 0;
             padding: 18px 24px;
             margin-bottom: 28px;
             position: relative;
         }
         .pullquote-icon {
-            color: #0284c7;
+            color: #0ea5e9;
             font-size: 1.25rem;
             opacity: 0.35;
             margin-bottom: 6px;

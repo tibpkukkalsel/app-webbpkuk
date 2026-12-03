@@ -1,19 +1,21 @@
 <!-- Sticky Header Navigation -->
 <header class="header" id="mainHeader">
     <div class="header-container">
-        <!-- Left: Logo Website (Secondary at top of website, Primary on scrolled sticky header) -->
+        <!-- Left: Logo Website (Primary on Desktop, Secondary on Mobile) -->
         <a href="/" class="brand-logo left-logo" title="Beranda">
             @php
                 $logoPrimary = $identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website');
                 $logoSecondary = $identitas->firstWhere('nama', 'Logo Website Secondary') ?? $identitas->firstWhere('nama', 'Logo Secondary');
             @endphp
-            @if ($logoSecondary && $logoSecondary->keterangan)
-                <img src="{{ asset('storage/header/' . $logoSecondary->keterangan) }}" class="kalsel-emblem-svg logo-top"
-                    alt="Logo Website Secondary">
-            @endif
             @if ($logoPrimary && $logoPrimary->keterangan)
-                <img src="{{ asset('storage/header/' . $logoPrimary->keterangan) }}" class="kalsel-emblem-svg logo-scrolled {{ empty($logoSecondary?->keterangan) ? 'logo-standalone' : '' }}"
+                <img src="{{ asset('storage/header/' . $logoPrimary->keterangan) }}"
+                    class="kalsel-emblem-svg logo-primary {{ empty($logoSecondary?->keterangan) ? 'logo-standalone' : '' }}"
                     alt="Logo Website Primary">
+            @endif
+            @if ($logoSecondary && $logoSecondary->keterangan)
+                <img src="{{ asset('storage/header/' . $logoSecondary->keterangan) }}"
+                    class="kalsel-emblem-svg logo-secondary"
+                    alt="Logo Website Secondary">
             @endif
         </a>
 

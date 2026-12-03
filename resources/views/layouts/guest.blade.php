@@ -7,6 +7,8 @@
 
         <title>{{ config('app.name', 'Balatkop-UK Kalsel') }} - Login Admin</title>
 
+        <link rel="shortcut icon" type="image/png" href="{{ asset('admins/images/logos/favicon.png') }}" />
+
         <!-- Fonts & Icons -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +16,12 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
         <!-- Dedicated Custom Login CSS -->
-        <link rel="stylesheet" href="{{ asset('admins/css/login-custom.css') }}">
+        <link rel="stylesheet" href="{{ asset('admins/css/login-custom.css') }}?v={{ filemtime(public_path('admins/css/login-custom.css')) }}">
     </head>
     <body>
         {{ $slot }}
 
         <!-- Dedicated Custom Login JS -->
-        <script src="{{ asset('admins/js/login-custom.js') }}"></script>
+        <script src="{{ asset('admins/js/login-custom.js') }}?v={{ filemtime(public_path('admins/js/login-custom.js')) }}"></script>
     </body>
 </html>

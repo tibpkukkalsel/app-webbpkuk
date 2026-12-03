@@ -1,60 +1,55 @@
 /* =========================================================
-   CUSTOM DEDICATED LOGIN JS - BALATKOP KALSEL
+   CUSTOM DEDICATED LOGIN JS - BALATKOP-UK PROV. KALSEL
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // --- 1. HERO BACKGROUND SLIDER ANIMATION ---
-    const slides = document.querySelectorAll('.login-hero-slide');
-    const dots = document.querySelectorAll('.slide-dots-wrap .slide-dot');
+    // --- 1. STACKED INPUT ROW FOCUS & EMAIL VALIDATION BADGE ---
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const emailRow = document.getElementById('emailFieldRow');
+    const passwordRow = document.getElementById('passwordFieldRow');
+    const emailValidBadge = document.getElementById('emailValidBadge');
 
-    if (slides.length > 1) {
-        let currentIndex = 0;
-        const totalSlides = slides.length;
-        const duration = 6500; // 6.5 seconds per slide
+    function syncEmailValidState() {
+        if (!emailInput || !emailValidBadge) return;
+        const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        emailValidBadge.classList.toggle('is-valid', isValid);
+    }
 
-        setInterval(() => {
-            const prevIndex = currentIndex;
-            currentIndex = (currentIndex + 1) % totalSlides;
+    if (emailRow && emailInput) {
+        emailRow.addEventListener('click', () => emailInput.focus());
+        emailInput.addEventListener('focus', () => emailRow.classList.add('is-focused'));
+        emailInput.addEventListener('blur', () => emailRow.classList.remove('is-focused'));
+        emailInput.addEventListener('input', syncEmailValidState);
+        syncEmailValidState();
+    }
 
-            slides[prevIndex].classList.remove('active');
-            slides[prevIndex].classList.add('exiting');
-
-            slides[currentIndex].classList.remove('exiting');
-            slides[currentIndex].classList.add('active');
-
-            // Update dots
-            if (dots.length > 0) {
-                dots.forEach((dot, idx) => {
-                    if (idx === currentIndex) {
-                        dot.classList.add('active');
-                    } else {
-                        dot.classList.remove('active');
-                    }
-                });
+    if (passwordRow && passwordInput) {
+        passwordRow.addEventListener('click', function (e) {
+            if (!e.target.closest('#togglePasswordBtn')) {
+                passwordInput.focus();
             }
-
-            setTimeout(() => {
-                slides[prevIndex].classList.remove('exiting');
-            }, 1800);
-        }, duration);
+        });
+        passwordInput.addEventListener('focus', () => passwordRow.classList.add('is-focused'));
+        passwordInput.addEventListener('blur', () => passwordRow.classList.remove('is-focused'));
     }
 
     // --- 2. PASSWORD SHOW / HIDE TOGGLE ---
     const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-    const passwordInput = document.getElementById('password');
     const togglePasswordIcon = document.getElementById('togglePasswordIcon');
 
     if (togglePasswordBtn && passwordInput && togglePasswordIcon) {
         togglePasswordBtn.addEventListener('click', function () {
             const isPassword = passwordInput.type === 'password';
             passwordInput.type = isPassword ? 'text' : 'password';
-            togglePasswordIcon.className = isPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+            togglePasswordIcon.className = isPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
         });
     }
 
-    // --- 3. CAPTCHA AUTO-FOCUS & PIN LOGIC ---
+    // --- 3. CAPTCHA AUTO-FOCUS & 6-DIGIT PIN LOGIC ---
     const boxes = document.querySelectorAll('.captcha-pin-box');
+    const loginForm = document.getElementById('adminLoginForm');
 
     if (boxes.length > 0) {
         boxes.forEach((box, index) => {
@@ -71,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
-            box.addEventListener('input', function (e) {
+            box.addEventListener('input', function () {
                 const val = box.value.replace(/[^0-9]/g, '');
                 box.value = val.slice(0, 1);
 
@@ -97,12 +92,17 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+    if (loginForm) {
+        loginForm.addEventListener('submit', function () {
+            updateHiddenCaptchaValue();
+        });
+    }
 });
 
 function refreshCaptchaImage() {
     const img = document.getElementById('captcha-img-element');
     if (img) {
-        // preserve base route URL
         const baseSrc = img.src.split('?')[0];
         img.src = baseSrc + '?v=' + new Date().getTime();
     }

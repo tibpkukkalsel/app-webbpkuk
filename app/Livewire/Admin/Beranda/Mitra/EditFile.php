@@ -58,7 +58,7 @@ class EditFile extends Component
             $data['keterangan_1']=$namaFile;
         }
 
-        Beranda::where('id_beranda',$this->id_beranda)->update($data);
+        Beranda::findOrFail($this->id_beranda)->update($data);
 
         $this->dispatch('beranda-refresh');
         $this->dispatch('close-edit-file');

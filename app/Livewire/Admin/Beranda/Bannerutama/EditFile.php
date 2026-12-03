@@ -44,7 +44,7 @@ class EditFile extends Component
 
         $this->gambar->storeAs('beranda',$namaFile,'public');
 
-        Beranda::where('id_beranda',$this->id_beranda)->update([
+        Beranda::findOrFail($this->id_beranda)->update([
             'keterangan_1'=>$namaFile
         ]);
 

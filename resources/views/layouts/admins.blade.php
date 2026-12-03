@@ -185,7 +185,7 @@
                             </ul>
                         </li>
                         <li class="sidebar-item">
-                            <a class="sidebar-link has-arrow {{ request()->routeIs('pengguna*') || request()->routeIs('log-pengguna*') ? 'active' : '' }}" href="javascript:void(0)" aria-expanded="false">
+                            <a class="sidebar-link has-arrow {{ request()->routeIs('pengguna*') || request()->routeIs('log-pengguna*') || request()->routeIs('audit-aktivitas*') ? 'active' : '' }}" href="javascript:void(0)" aria-expanded="false">
                                 <span class="d-flex">
                                     <i class="ti ti-users"></i>
                                 </span>
@@ -209,6 +209,15 @@
                                             <i class="ti ti-history"></i>
                                         </div>
                                         <span class="hide-menu">Log Pengguna</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="{{ route('audit-aktivitas.view') }}"
+                                        class="sidebar-link {{ request()->routeIs('audit-aktivitas*') ? 'active' : '' }}">
+                                        <div class="round-16 d-flex align-items-center justify-content-center">
+                                            <i class="ti ti-clipboard-check"></i>
+                                        </div>
+                                        <span class="hide-menu">Audit Aktivitas</span>
                                     </a>
                                 </li>
                                 @endhasrole
@@ -650,11 +659,8 @@
                                     @php
                                         $authUser = auth()->user();
                                         $userPegawai = $authUser?->pegawai;
-                                        $userFoto = ($userPegawai && $userPegawai->foto && file_exists(public_path('storage/pegawai/' . $userPegawai->foto)))
-                                            ? asset('storage/pegawai/' . $userPegawai->foto)
-                                            : (($authUser?->foto && file_exists(public_path('storage/user/' . $authUser->foto)))
-                                                ? asset('storage/user/' . $authUser->foto)
-                                                : asset('admins/images/profile/user-1.jpg'));
+                                        $userFoto = $authUser?->avatarUrl(asset('admins/images/profile/user-1.jpg'))
+                                            ?? asset('admins/images/profile/user-1.jpg');
                                         $userName = $userPegawai?->nama ?? ($authUser?->name ?? 'Pengguna');
                                         $userRole = $authUser?->getRoleNames()->first() ?? 'Administrator';
                                         $userEmail = $authUser?->email ?? '-';

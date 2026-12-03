@@ -48,7 +48,7 @@ class EditFile extends Component
             $namaFile = $this->normalizeSquareFavicon($namaFile);
         }
 
-        Identitas::where('id_identitas',$this->id_identitas)->update([
+        Identitas::findOrFail($this->id_identitas)->update([
             'keterangan'=>$namaFile
         ]);
 

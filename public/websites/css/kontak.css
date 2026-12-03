@@ -122,7 +122,7 @@
 
 .kt-office-icon {
     font-size: 1.85rem;
-    color: #1d72e7;
+    color: #0ea5e9;
     width: 36px;
     display: flex;
     align-items: center;
@@ -162,8 +162,8 @@
 }
 
 a.kt-detail-value:hover {
-    color: #1d72e7;
-    border-bottom-color: #1d72e7;
+    color: #0ea5e9;
+    border-bottom-color: #0ea5e9;
 }
 
 .kt-detail-value-plain {
@@ -201,7 +201,7 @@ a.kt-detail-value:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #1d72e7;
+    color: #0ea5e9;
     font-size: 1.15rem;
     flex-shrink: 0;
     margin-top: 2px;
@@ -232,8 +232,8 @@ a.kt-detail-value:hover {
 }
 
 .kt-map-link-btn:hover .kt-map-link-text {
-    color: #1d72e7;
-    border-bottom-color: #1d72e7;
+    color: #0ea5e9;
+    border-bottom-color: #0ea5e9;
 }
 
 .kt-map-link-line {
@@ -297,7 +297,7 @@ a.kt-detail-value:hover {
 }
 
 .kt-form-input:focus {
-    border-color: #1d72e7;
+    border-color: #0ea5e9;
 }
 
 .kt-form-textarea {
@@ -320,7 +320,7 @@ a.kt-detail-value:hover {
 .kt-btn-submit-ref {
     width: 100%;
     padding: 14px 20px;
-    background: #1d72e7;
+    background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -329,7 +329,7 @@ a.kt-detail-value:hover {
     text-transform: uppercase;
     letter-spacing: 0.8px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -337,11 +337,11 @@ a.kt-detail-value:hover {
 }
 
 .kt-btn-submit-ref:hover {
-    background: #1558b0;
+    background: #0ea5e9;
 }
 
 .kt-btn-submit-ref:active {
-    background: #0f428c;
+    background: #0284c7;
 }
 
 /* ALERT MESSAGES */

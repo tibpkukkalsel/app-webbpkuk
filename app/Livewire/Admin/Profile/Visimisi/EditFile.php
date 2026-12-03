@@ -44,7 +44,7 @@ class EditFile extends Component
 
         $this->gambar->storeAs('profileweb',$namaFile,'public');
 
-        Visimisi::where('id_visimisi',$this->id_visimisi)->update([
+        Visimisi::findOrFail($this->id_visimisi)->update([
             'keterangan'=>$namaFile
         ]);
 

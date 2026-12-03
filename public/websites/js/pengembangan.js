@@ -1,37 +1,48 @@
 /* =========================================================
-   HALAMAN SEDANG DIBANGUN / PENGEMBANGAN JAVASCRIPT (GENERAL)
+   HALAMAN SEDANG DALAM PENGEMBANGAN - PROGRESS BAR ANIMATION
    ========================================================= */
 
 (function () {
     'use strict';
 
-    var targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 40);
+    var container = document.getElementById('ucProgressSegments');
+    var percentText = document.getElementById('ucPercentText');
+    if (!container) return;
 
-    function updateCountdown() {
-        var now = new Date().getTime();
-        var distance = targetDate.getTime() - now;
+    var totalBars = 28;
+    var activeBars = 24; // ~85%
+    var startX = 335;
+    var barY = 305;
+    var barWidth = 3.2;
+    var barGap = 5.45;
 
-        if (distance < 0) return;
-
-        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-        var daysEl = document.getElementById('uc-days');
-        var hoursEl = document.getElementById('uc-hours');
-        var minutesEl = document.getElementById('uc-minutes');
-        var secondsEl = document.getElementById('uc-seconds');
-
-        if (daysEl) daysEl.innerText = days < 10 ? '0' + days : days;
-        if (hoursEl) hoursEl.innerText = hours < 10 ? '0' + hours : hours;
-        if (minutesEl) minutesEl.innerText = minutes < 10 ? '0' + minutes : minutes;
-        if (secondsEl) secondsEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+    for (var i = 0; i < totalBars; i++) {
+        var rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', (startX + i * barGap).toFixed(2));
+        rect.setAttribute('y', barY);
+        rect.setAttribute('width', barWidth);
+        rect.setAttribute('height', '6');
+        rect.setAttribute('rx', '0.8');
+        rect.setAttribute('fill', i < activeBars ? '#ffffff' : 'rgba(255,255,255,0.28)');
+        rect.setAttribute('data-index', i);
+        container.appendChild(rect);
     }
 
-    if (document.getElementById('uc-days')) {
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-    }
+    var currentPercent = 82;
+    var step = 1;
+
+    setInterval(function () {
+        currentPercent += step;
+        if (currentPercent >= 92) step = -1;
+        if (currentPercent <= 78) step = 1;
+
+        var litCount = Math.round((currentPercent / 100) * totalBars);
+        var rects = container.querySelectorAll('rect');
+        for (var j = 0; j < rects.length; j++) {
+            rects[j].setAttribute('fill', j < litCount ? '#ffffff' : 'rgba(255,255,255,0.28)');
+        }
+        if (percentText) {
+            percentText.textContent = currentPercent + '%';
+        }
+    }, 380);
 })();

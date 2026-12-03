@@ -76,7 +76,7 @@ class Edit extends Component
             $updateData['thumbnail'] = $namaFile;
         }
 
-        Fasilitas::where('id_fasilitas', $this->id_fasilitas)->update($updateData);
+        Fasilitas::findOrFail($this->id_fasilitas)->update($updateData);
 
         $this->dispatch('fasilitas-refresh');
         $this->dispatch('close-edit-modal');

@@ -92,10 +92,22 @@ class UsersController extends Controller
         }
 
         $user = User::where('id', $id)->first();
+        $oldRole = $user->getRoleNames()->first();
         $update = $user->update($data);
 
         if ($request->has('role') && $request->role != '') {
             $user->syncRoles($request->role);
+            if ($oldRole !== $request->role) {
+                \App\Models\AdminActivityLog::record(
+                    module: 'Pengguna',
+                    action: 'Edit',
+                    description: "Mengubah role pengguna {$user->name} ({$user->email}) dari '{$oldRole}' menjadi '{$request->role}'.",
+                    subject: $user,
+                    subjectLabel: "{$user->name} ({$user->email})",
+                    oldValues: ['role' => $oldRole],
+                    newValues: ['role' => $request->role]
+                );
+            }
         }
 
         if ($update) {
@@ -110,7 +122,8 @@ class UsersController extends Controller
     {
         $id = Crypt::decrypt($request->id);
 
-        $delete = User::where('id', $id)->delete();
+        $user = User::find($id);
+        $delete = $user ? $user->delete() : false;
 
         if ($delete) {
             return Redirect::back()->with(['success' => 'Data Berhasil Dihapus']);

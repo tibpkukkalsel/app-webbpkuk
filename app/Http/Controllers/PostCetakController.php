@@ -23,6 +23,19 @@ class PostCetakController extends Controller
             ->where('status', 1)
             ->first();
 
+        \App\Models\AdminActivityLog::record(
+            module: match (strtolower((string) $post->jenis)) {
+                'berita' => 'Berita',
+                'artikel' => 'Artikel',
+                'tips', 'info', 'info dan tips' => 'Info & Tips',
+                default => 'Informasi',
+            },
+            action: 'Cetak',
+            description: "Mencetak lembar persetujuan untuk \"{$post->judul}\".",
+            subject: $post,
+            subjectLabel: $post->judul
+        );
+
         return view('admin.post.cetak-persetujuan', compact('post', 'identitas', 'kepalaBalai'));
     }
 }

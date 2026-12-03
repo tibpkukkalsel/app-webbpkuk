@@ -30,7 +30,7 @@ class EditText extends Component
             'keterangan'=>'required'
         ]);
 
-        Tentang::where('id_tentang',$this->id_tentang)->update([
+        Tentang::findOrFail($this->id_tentang)->update([
             'keterangan'=>$this->keterangan
         ]);
 
