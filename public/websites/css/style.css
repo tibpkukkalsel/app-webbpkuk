@@ -6085,6 +6085,20 @@ a.maps-card:hover .maps-address,
     box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22);
 }
 
+.pegawai-card-frame--clean {
+    background: transparent;
+    border: none;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+}
+
+.pegawai-card-photo-clean {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
 .pegawai-card-header-overlay {
     position: absolute;
     top: 0;
@@ -6159,6 +6173,19 @@ a.maps-card:hover .maps-address,
     font-size: 4rem;
 }
 
+.pegawai-card-photo-placeholder-plain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #38bdf8 0%, #0ea5e9 100%);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 4.5rem;
+}
+
 .pegawai-card-banner-overlay {
     position: absolute;
     bottom: 0;
@@ -6173,37 +6200,48 @@ a.maps-card:hover .maps-address,
 
 .pegawai-banner-name {
     color: #ffffff;
-    font-size: 0.72rem;
+    font-size: 0.65rem;
     font-weight: 800;
     margin: 0 0 2px 0;
-    line-height: 1.22;
+    line-height: 1.25;
     text-transform: uppercase;
-    letter-spacing: 0.25px;
+    letter-spacing: 0.2px;
     text-shadow: 0 1px 2px rgba(0,0,0,0.5);
     border-bottom: 2px solid rgba(255, 255, 255, 0.4);
     padding-bottom: 2px;
-    display: inline-block;
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .pegawai-banner-title {
     color: rgba(255, 255, 255, 0.92);
-    font-size: 0.62rem;
+    font-size: 0.56rem;
     font-weight: 600;
     margin: 0;
     line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .pegawai-card-info-external {
-    margin-top: 10px;
+    margin-top: 9px;
     width: 100%;
+    min-width: 0;
 }
 
 .pegawai-external-name {
     color: #1e3a8a;
-    font-size: 0.94rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    margin: 0 0 3px 0;
-    line-height: 1.32;
+    margin: 0 0 2px 0;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: color 0.2s ease;
 }
 
@@ -6213,10 +6251,13 @@ a.maps-card:hover .maps-address,
 
 .pegawai-external-title {
     color: #475569;
-    font-size: 0.82rem;
+    font-size: 0.72rem;
     font-weight: 600;
     margin: 0;
     line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .pegawai-page-section {
