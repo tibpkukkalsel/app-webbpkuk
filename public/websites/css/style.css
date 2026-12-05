@@ -6181,6 +6181,19 @@ a.maps-card:hover .maps-address,
     margin-bottom: 40px;
 }
 
+.container-websites {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 36px;
+}
+
+@media (max-width: 768px) {
+    .container-websites {
+        padding: 0 18px;
+    }
+}
+
 /* ==========================================================================
    WORDPRESS STYLE PEGAWAI CATEGORY / SEKSI FILTER
    ========================================================================== */
