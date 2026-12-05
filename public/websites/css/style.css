@@ -2257,16 +2257,16 @@ body {
 }
 
 .brand-dinas {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.brand-balai {
     font-size: 0.85rem;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: 0.2px;
-}
-
-.brand-balai {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #cbd5e1;
 }
 
 .brand-prov {
@@ -2903,11 +2903,11 @@ a.maps-card:hover .maps-address,
     }
 
     .brand-dinas {
-        font-size: 0.82rem !important;
+        font-size: 0.78rem !important;
     }
 
     .brand-balai {
-        font-size: 0.78rem !important;
+        font-size: 0.82rem !important;
     }
 
     .brand-prov {
