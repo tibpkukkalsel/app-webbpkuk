@@ -37,7 +37,7 @@ class Create extends Component
             'judul' => 'required|min:3|max:255',
             'url_youtube' => 'required',
             'id_kategori' => 'required|exists:kategori,id_kategori',
-            'status' => 'required',
+            'status' => 'required|in:0,1,2',
             'ringkasan' => 'nullable|max:1000',
         ];
     }
@@ -76,6 +76,12 @@ class Create extends Component
             return false;
         }
 
+        $targetStatus = (string) $this->status;
+        if (!auth()->user()?->hasRole('Superadmin') && $targetStatus === '2') {
+            $targetStatus = '0';
+            $this->status = '0';
+        }
+
         $video = $this->videoService->saveDraft(
             $this->videoId,
             [
@@ -84,7 +90,7 @@ class Create extends Component
                 'sumber' => $this->sumber,
                 'ringkasan' => $this->ringkasan,
                 'id_kategori' => $this->id_kategori,
-                'status' => $this->status
+                'status' => $targetStatus
             ]
         );
 
@@ -149,15 +155,19 @@ class Create extends Component
             return;
         }
 
-        $this->videoService->publish($this->videoId, $this->status);
+        $targetStatus = (string) $this->status;
+        if (!auth()->user()?->hasRole('Superadmin') && $targetStatus === '2') {
+            $targetStatus = '0';
+            $this->status = '0';
+        }
+
+        $this->videoService->publish($this->videoId, $targetStatus);
 
         $this->dispatch('swal',
             icon: 'success',
             title: 'Berhasil',
             text: 'Video berhasil disimpan.'
         );
-
-        $this->dispatch('simpan-berhasil');
     }
 
     public function render()

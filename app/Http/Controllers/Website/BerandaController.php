@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Website;
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
 use App\Models\Beranda;
+use App\Models\Foto;
 use App\Models\HeroBanner;
 use App\Models\Identitas;
 use App\Models\Infografis;
@@ -62,14 +63,14 @@ class BerandaController extends Controller
             ->take(6)
             ->get();
 
-        $galeriFoto = Post::select(['id_post', 'judul', 'slug', 'thumbnail', 'id_kategori', 'created_at'])
-            ->has('galeri')
+        $galeriFoto = Foto::select(['id_foto', 'judul', 'slug', 'id_kategori', 'created_at'])
             ->with([
                 'kategori:id_kategori,kategori',
-                'galeri:id_galeri,id_post,gambar'
+                'items:id_foto_item,id_foto,gambar',
             ])
+            ->withCount('items')
             ->where('status', 2)
-            ->latest('id_post')
+            ->latest('id_foto')
             ->take(4)
             ->get();
 

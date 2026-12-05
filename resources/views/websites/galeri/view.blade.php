@@ -48,7 +48,7 @@
             <!-- INLINE FILTER ROW (MUNCUL DI BAWAH KETIKA TOMBOL FILTER DITEKAN) -->
             <div class="page-filter-collapse mb-4 {{ $hasActiveFilter ? 'show' : '' }}" id="galeriFilterCollapse"
                 style="{{ $hasActiveFilter ? 'display: block;' : 'display: none;' }}">
-                <form action="{{ url('/galeri') }}" method="GET" id="galeriInlineFilterForm" class="page-inline-filter-form">
+                <form action="{{ route('website.galeri.foto') }}" method="GET" id="galeriInlineFilterForm" class="page-inline-filter-form">
                     <div class="page-filter-row cols-2">
                         <!-- Input Kategori -->
                         <div class="page-filter-col">
@@ -84,7 +84,7 @@
                             <span>Terapkan Filter</span>
                         </button>
                         @if ($hasActiveFilter)
-                            <a href="{{ url('/galeri') }}" class="page-filter-btn-reset" title="Hapus Filter">
+                            <a href="{{ route('website.galeri.foto') }}" class="page-filter-btn-reset" title="Hapus Filter">
                                 <i class="fa-solid fa-rotate-left"></i>
                                 <span>Reset Filter</span>
                             </a>
@@ -97,16 +97,13 @@
             <div class="informasi-grid-wrapper">
                 @forelse ($galeriFoto as $b)
                     @php
-                        $thumbUrl = $b->thumbnail
-                            ? asset('storage/post/thumbnail/' . $b->thumbnail)
-                            : ($b->galeri->first()?->gambar
-                                ? asset('storage/post/galeri/' . $b->galeri->first()->gambar)
-                                : null);
-                        $totalFoto = $b->galeri->count() + ($b->thumbnail ? 1 : 0);
+                        $thumbUrl = $b->cover_url;
+                        $totalFoto = $b->items_count ?? $b->items->count();
+                        $detailUrl = route('website.galeri.detail', $b->slug ?: $b->id_foto);
                     @endphp
                     <article class="news-card">
                         <div class="news-image-box">
-                            <a href="{{ route('website.galeri.detail', $b->slug ?? $b->id_post) }}" class="news-img-link"
+                            <a href="{{ $detailUrl }}" class="news-img-link"
                                 title="{{ $b->judul }}">
                                 @if ($thumbUrl)
                                     <img src="{{ $thumbUrl }}" alt="{{ $b->judul }}" loading="lazy"
@@ -125,9 +122,9 @@
                             </a>
                             <!-- Date Badge Overlay at Bottom Right -->
                             <div class="date-badge">
-                                <span class="day-text">{{ $b->created_at ? $b->created_at->format('d') : '01' }}</span>
+                                <span class="day-text">{{ $b->created_at ? $b->created_at->timezone('Asia/Makassar')->format('d') : '01' }}</span>
                                 <span class="month-text">{{ bulan_indo($b->created_at) }}
-                                    {{ $b->created_at ? $b->created_at->format('Y') : '2026' }}</span>
+                                    {{ $b->created_at ? $b->created_at->timezone('Asia/Makassar')->format('Y') : '2026' }}</span>
                             </div>
                         </div>
                         <div class="news-details">
@@ -140,8 +137,7 @@
                             </span>
 
                             <h3 class="news-title">
-                                <a
-                                    href="{{ route('website.galeri.detail', $b->slug ?? $b->id_post) }}">{{ $b->judul }}</a>
+                                <a href="{{ $detailUrl }}">{{ $b->judul }}</a>
                             </h3>
                         </div>
                     </article>
@@ -150,7 +146,7 @@
                         <i class="fa-solid fa-images empty-icon"></i>
                         <h3 class="empty-title">Tidak Ada Galeri Foto</h3>
                         <p class="empty-desc">Maaf, belum ada data galeri foto yang sesuai dengan filter pilihan Anda.</p>
-                        <a href="{{ url('/galeri') }}" class="btn-outline-blue mt-3">Reset Filter</a>
+                        <a href="{{ route('website.galeri.foto') }}" class="btn-outline-blue mt-3">Reset Filter</a>
                     </div>
                 @endforelse
             </div>

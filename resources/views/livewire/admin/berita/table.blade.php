@@ -78,7 +78,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if (auth()->user()->hasRole('Superadmin'))
+                            @if (auth()->user()->hasRole('Superadmin') && in_array((int) $d->status, [1, 2], true))
                                 <li><hr class="dropdown-divider my-1"></li>
                                 @if ($d->status == 1)
                                     <li>

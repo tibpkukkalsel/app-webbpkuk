@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Website;
 
 use App\Http\Controllers\Controller;
-use App\Models\Post;
-use App\Models\Video;
+use App\Models\Foto;
 use App\Models\Hashtag;
-use App\Models\Tentang;
 use App\Models\Identitas;
+use App\Models\Kategori;
+use App\Models\Tentang;
+use App\Models\Video;
 use Illuminate\Http\Request;
 
 class GaleriController extends Controller
@@ -17,14 +18,16 @@ class GaleriController extends Controller
         $search = $request->query('q');
         $selectedKategori = $request->query('kategori');
 
-        $query = Post::with(['kategori', 'galeri'])
-            ->where('status', 2)
-            ->has('galeri');
+        $query = Foto::with(['kategori', 'items'])
+            ->withCount('items')
+            ->where('status', 2);
 
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('judul', 'like', "%{$search}%")
-                  ->orWhere('isi', 'like', "%{$search}%");
+                    ->orWhereHas('items', function ($itemQuery) use ($search) {
+                        $itemQuery->where('keterangan', 'like', "%{$search}%");
+                    });
             });
         }
 
@@ -34,7 +37,7 @@ class GaleriController extends Controller
 
         $galeriFoto = $query->latest('created_at')->paginate(9)->withQueryString();
 
-        $kategoriList = \App\Models\Kategori::orderBy('kategori')->get();
+        $kategoriList = Kategori::orderBy('kategori')->get();
         $tentang = Tentang::all();
         $identitas = Identitas::all();
 
@@ -66,7 +69,7 @@ class GaleriController extends Controller
 
         $galeriVideo = $query->latest('created_at')->paginate(9)->withQueryString();
 
-        $kategoriList = \App\Models\Kategori::orderBy('kategori')->get();
+        $kategoriList = Kategori::orderBy('kategori')->get();
         $tentang = Tentang::all();
         $identitas = Identitas::all();
 
@@ -82,11 +85,11 @@ class GaleriController extends Controller
 
     public function detail(Request $request, $slug)
     {
-        $post = Post::with(['kategori', 'user', 'galeri', 'hashtags'])
+        $foto = Foto::with(['kategori', 'user', 'items'])
             ->where('status', 2)
             ->where(function ($q) use ($slug) {
                 $q->where('slug', $slug)
-                  ->orWhere('id_post', $slug);
+                    ->orWhere('id_foto', $slug);
             })
             ->firstOrFail();
 
@@ -94,24 +97,24 @@ class GaleriController extends Controller
         $ip = $request->ip();
         $userAgent = md5($request->userAgent() ?? '');
         $currentHour = date('YmdH');
-        $viewKey = 'viewed_galeri_' . $post->id_post . '_' . md5($ip . '_' . $userAgent) . '_' . $currentHour;
+        $viewKey = 'viewed_galeri_foto_' . $foto->id_foto . '_' . md5($ip . '_' . $userAgent) . '_' . $currentHour;
 
         if (!$request->session()->has($viewKey) && !cache()->has($viewKey)) {
-            $post->increment('view_count');
+            $foto->increment('view_count');
             $request->session()->put($viewKey, true);
             cache()->put($viewKey, true, now()->addHour());
         }
 
         // 5 Galeri Foto Lainnya
-        $latestPosts = Post::with(['kategori', 'galeri'])
+        $latestFotos = Foto::with(['kategori', 'items'])
+            ->withCount('items')
             ->where('status', 2)
-            ->has('galeri')
-            ->where('id_post', '!=', $post->id_post)
+            ->where('id_foto', '!=', $foto->id_foto)
             ->latest('created_at')
             ->take(5)
             ->get();
 
-        // Tag Populer
+        // Tag Populer (widget sidebar)
         $popularHashtags = Hashtag::whereHas('posts', function ($query) {
             $query->where('status', 2);
         })
@@ -126,8 +129,8 @@ class GaleriController extends Controller
         $identitas = Identitas::all();
 
         return view('websites.galeri.detail', compact(
-            'post',
-            'latestPosts',
+            'foto',
+            'latestFotos',
             'popularHashtags',
             'tentang',
             'identitas'
@@ -140,7 +143,7 @@ class GaleriController extends Controller
             ->where('status', 2)
             ->where(function ($q) use ($slug) {
                 $q->where('slug', $slug)
-                  ->orWhere('id_video', $slug);
+                    ->orWhere('id_video', $slug);
             })
             ->firstOrFail();
 
@@ -164,7 +167,7 @@ class GaleriController extends Controller
             ->take(5)
             ->get();
 
-        $kategoriList = \App\Models\Kategori::orderBy('kategori')->get();
+        $kategoriList = Kategori::orderBy('kategori')->get();
         $tentang = Tentang::all();
         $identitas = Identitas::all();
 
@@ -177,4 +180,3 @@ class GaleriController extends Controller
         ));
     }
 }
-

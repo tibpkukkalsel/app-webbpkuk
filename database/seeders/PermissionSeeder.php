@@ -46,6 +46,8 @@ class PermissionSeeder extends Seeder
             'post.konfig',
             //video
             'video.konfig',
+            //foto
+            'foto.konfig',
             //kontak / helpdesk
             'kontak.view',
             'kontak.reply',

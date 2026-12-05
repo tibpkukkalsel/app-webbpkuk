@@ -196,6 +196,9 @@ class VideoService
     public function getPaginatedData($search = '', $perPage = 10)
     {
         return Video::with(['kategori', 'user'])
+            ->when(!Auth::user()?->hasRole('Superadmin'), function ($q) {
+                $q->where('id_user', Auth::id());
+            })
             ->when($search, function ($q) use ($search) {
                 $q->where('judul', 'like', '%' . $search . '%');
             })

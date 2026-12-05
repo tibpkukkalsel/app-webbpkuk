@@ -536,11 +536,23 @@
                         </li>
                         @endhasanyrole
 
-                        @hasrole('Superadmin')
+                        @if(auth()->user()?->hasRole('Superadmin') || auth()->user()?->can('foto.konfig') || auth()->user()?->can('video.konfig'))
                         <li class="nav-small-cap">
                             <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
                             <span class="hide-menu">Media</span>
                         </li>
+                        @if(auth()->user()?->hasRole('Superadmin') || auth()->user()?->can('foto.konfig'))
+                        <li class="sidebar-item">
+                            <a class="sidebar-link {{ request()->routeIs('foto*') ? 'active' : '' }}"
+                                href="{{ route('foto.view') }}" aria-expanded="false">
+                                <span class="d-flex">
+                                    <i class="ti ti-photo"></i>
+                                </span>
+                                <span class="hide-menu">Foto</span>
+                            </a>
+                        </li>
+                        @endif
+                        @if(auth()->user()?->hasRole('Superadmin') || auth()->user()?->can('video.konfig'))
                         <li class="sidebar-item">
                             <a class="sidebar-link {{ request()->routeIs('video*') ? 'active' : '' }}"
                                 href="{{ route('video.view') }}" aria-expanded="false">
@@ -550,7 +562,8 @@
                                 <span class="hide-menu">Video</span>
                             </a>
                         </li>
-                        @endhasrole
+                        @endif
+                        @endif
                     </ul>
                 </nav>
 

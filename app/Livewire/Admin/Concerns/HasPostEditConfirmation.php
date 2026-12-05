@@ -13,26 +13,32 @@ trait HasPostEditConfirmation
 
     abstract protected function editRouteName(): string;
 
+    protected function targetModelClass(): string
+    {
+        return Post::class;
+    }
+
     /**
-     * Prepare edit confirmation modal for non-Superadmin authors when editing a non-Draft post.
+     * Prepare edit confirmation modal for non-Superadmin authors when editing a non-Draft item.
      */
     public function prepareEdit(int $id): void
     {
-        $post = Post::findOrFail($id);
+        $modelClass = $this->targetModelClass();
+        $record = $modelClass::findOrFail($id);
 
-        if ($post->id_user != auth()->id() && !auth()->user()?->hasRole('Superadmin')) {
-            $this->dispatch('swal', icon: 'error', title: 'Akses Ditolak', text: 'Anda tidak berhak mengedit postingan milik pengguna lain.');
+        if ($record->id_user != auth()->id() && !auth()->user()?->hasRole('Superadmin')) {
+            $this->dispatch('swal', icon: 'error', title: 'Akses Ditolak', text: 'Anda tidak berhak mengedit data milik pengguna lain.');
             return;
         }
 
-        if (auth()->user()?->hasRole('Superadmin') || (int) $post->status === 0) {
-            $this->redirectRoute($this->editRouteName(), $post->id_post);
+        if (auth()->user()?->hasRole('Superadmin') || (int) $record->status === 0) {
+            $this->redirectRoute($this->editRouteName(), $record->getKey());
             return;
         }
 
-        $this->confirmEditPostId = (int) $post->id_post;
-        $this->confirmEditJudul = (string) $post->judul;
-        $this->confirmEditStatus = (int) $post->status;
+        $this->confirmEditPostId = (int) $record->getKey();
+        $this->confirmEditJudul = (string) $record->judul;
+        $this->confirmEditStatus = (int) $record->status;
         $this->confirmEditAgreed = false;
         $this->resetErrorBag('confirmEditAgreed');
 
@@ -52,7 +58,7 @@ trait HasPostEditConfirmation
     }
 
     /**
-     * Revert approved/submitted post back to Draft after author consent and redirect to edit page.
+     * Revert approved/submitted item back to Draft after author consent and redirect to edit page.
      */
     public function confirmEditToDraft(): void
     {
@@ -65,17 +71,18 @@ trait HasPostEditConfirmation
             return;
         }
 
-        $post = Post::findOrFail($this->confirmEditPostId);
+        $modelClass = $this->targetModelClass();
+        $record = $modelClass::findOrFail($this->confirmEditPostId);
 
-        if ($post->id_user != auth()->id() && !auth()->user()?->hasRole('Superadmin')) {
-            $this->dispatch('swal', icon: 'error', title: 'Akses Ditolak', text: 'Anda tidak berhak mengedit postingan milik pengguna lain.');
+        if ($record->id_user != auth()->id() && !auth()->user()?->hasRole('Superadmin')) {
+            $this->dispatch('swal', icon: 'error', title: 'Akses Ditolak', text: 'Anda tidak berhak mengedit data milik pengguna lain.');
             $this->cancelConfirmEdit();
             $this->dispatch('close-post-edit-confirm-modal');
             return;
         }
 
-        $post->update(['status' => 0]);
-        $redirectId = $post->id_post;
+        $record->update(['status' => 0]);
+        $redirectId = $record->getKey();
 
         $this->cancelConfirmEdit();
         $this->dispatch('close-post-edit-confirm-modal');

@@ -13,6 +13,7 @@ use App\Http\Controllers\FasilitasHalamanController;
 use App\Http\Controllers\FasilitasPemesanController;
 use App\Http\Controllers\FasilitasRiwayatController;
 use App\Http\Controllers\FooterController;
+use App\Http\Controllers\FotoController;
 use App\Http\Controllers\HalamanutamaController;
 use App\Http\Controllers\HashtagController;
 use App\Http\Controllers\IdentitasController;
@@ -316,6 +317,20 @@ Route::prefix('cp-x14')
             ->middleware('permission:post.konfig')
             ->name('artikel.edit');
         //end Crud ARTIKEL
+        //Start Crud FOTO
+        Route::get('/foto', [FotoController::class, 'view'])
+            ->middleware('permission:foto.konfig')
+            ->name('foto.view');
+        Route::get('/foto/create', [FotoController::class, 'create'])
+            ->middleware('permission:foto.konfig')
+            ->name('foto.create');
+        Route::get('/foto/edit/{id}', [FotoController::class, 'edit'])
+            ->middleware('permission:foto.konfig')
+            ->name('foto.edit');
+        Route::get('/foto/{id}/cetak-persetujuan', [\App\Http\Controllers\PostCetakController::class, 'cetakPersetujuanFoto'])
+            ->middleware('permission:foto.konfig')
+            ->name('foto.cetak-persetujuan');
+        //end Crud FOTO
         //Start Crud VIDEO
         Route::get('/video', [VideoController::class, 'view'])
             ->middleware('permission:video.konfig')
@@ -326,6 +341,9 @@ Route::prefix('cp-x14')
         Route::get('/video/edit/{id}', [VideoController::class, 'edit'])
             ->middleware('permission:video.konfig')
             ->name('video.edit');
+        Route::get('/video/{id}/cetak-persetujuan', [\App\Http\Controllers\PostCetakController::class, 'cetakPersetujuanVideo'])
+            ->middleware('permission:video.konfig')
+            ->name('video.cetak-persetujuan');
         //end Crud VIDEO
         //end Crud VIDEO
         //Start Crud KONTAK HELPDESK

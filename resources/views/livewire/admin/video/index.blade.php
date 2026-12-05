@@ -71,17 +71,79 @@
                         @endif
                     </td>
                     <td class="text-center">
-                        <a href="{{ route('video.edit', $d->id_video) }}" title="Lihat Detail / Edit" class="btn mb-1 bg-info-subtle text-info rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center me-1">
-                            <i class="fs-5 ti ti-eye"></i>
-                        </a>
-                        @if (auth()->id() == $d->id_user || auth()->user()->hasRole('Superadmin'))
-                            <a href="{{ route('video.edit', $d->id_video) }}" title="Edit" class="btn mb-1 bg-primary-subtle rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center me-1">
-                                <i class="fs-5 ti ti-pencil"></i>
-                            </a>
-                            <button type="button" data-id="{{ $d->id_video }}" title="Hapus" class="hapus btn mb-1 bg-danger-subtle rounded-circle round-40 btn-sm d-inline-flex align-items-center justify-content-center">
-                                <i class="fs-5 ti ti-trash"></i>
+                        <div class="dropdown">
+                            <button class="btn btn-sm bg-light text-dark rounded-circle round-40 p-0 d-inline-flex align-items-center justify-content-center border-0 shadow-xs"
+                                type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Pilihan Aksi">
+                                <i class="ti ti-dots-vertical fs-5"></i>
                             </button>
-                        @endif
+                            @php
+                                $statusInt = (int) $d->status;
+                                $hasTopItem = in_array($statusInt, [1, 2], true);
+                                $hasSuperadminItem = auth()->user()->hasRole('Superadmin') && in_array($statusInt, [1, 2], true);
+                            @endphp
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                @if ($statusInt === 2)
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('website.galeri.video.detail', $d->slug ?: $d->id_video) }}" target="_blank">
+                                            <i class="ti ti-world text-success fs-5"></i> Lihat Situs
+                                        </a>
+                                    </li>
+                                @endif
+                                @if ($statusInt === 1)
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('video.cetak-persetujuan', $d->id_video) }}" target="_blank">
+                                            <i class="ti ti-printer text-secondary fs-5"></i> Cetak Persetujuan
+                                        </a>
+                                    </li>
+                                @endif
+                                @if ($hasSuperadminItem)
+                                    @if ($hasTopItem)
+                                        <li><hr class="dropdown-divider my-1"></li>
+                                    @endif
+                                    @if ($statusInt === 1)
+                                        <li>
+                                            <button type="button" wire:click="accPost({{ $d->id_video }})" class="dropdown-item d-flex align-items-center gap-2 text-success">
+                                                <i class="ti ti-check fs-5"></i> ACC &amp; Publish
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" wire:click="cancelPost({{ $d->id_video }})" class="dropdown-item d-flex align-items-center gap-2 text-warning">
+                                                <i class="ti ti-x fs-5"></i> Kembalikan ke Draft
+                                            </button>
+                                        </li>
+                                    @elseif ($statusInt === 2)
+                                        <li>
+                                            <button type="button" wire:click="cancelPost({{ $d->id_video }})" class="dropdown-item d-flex align-items-center gap-2 text-secondary">
+                                                <i class="ti ti-rotate-clockwise fs-5"></i> Unpublish Video
+                                            </button>
+                                        </li>
+                                    @endif
+                                @endif
+                                @if (auth()->id() == $d->id_user || auth()->user()->hasRole('Superadmin'))
+                                    @if ($hasTopItem || $hasSuperadminItem)
+                                        <li><hr class="dropdown-divider my-1"></li>
+                                    @endif
+                                    <li>
+                                        @if (!auth()->user()->hasRole('Superadmin') && $statusInt > 0)
+                                            <button type="button" wire:click="prepareEdit({{ $d->id_video }})" class="dropdown-item d-flex align-items-center gap-2 text-primary">
+                                                <i class="ti ti-pencil fs-5"></i> Edit Video
+                                            </button>
+                                        @else
+                                            <a class="dropdown-item d-flex align-items-center gap-2 text-primary" href="{{ route('video.edit', $d->id_video) }}">
+                                                <i class="ti ti-pencil fs-5"></i> Edit Video
+                                            </a>
+                                        @endif
+                                    </li>
+                                    @if ($statusInt < 2 || auth()->user()->hasRole('Superadmin'))
+                                        <li>
+                                            <a class="dropdown-item d-flex align-items-center gap-2 text-danger hapus" data-id="{{ $d->id_video }}" href="javascript:void(0)">
+                                                <i class="ti ti-trash fs-5"></i> Hapus Video
+                                            </a>
+                                        </li>
+                                    @endif
+                                @endif
+                            </ul>
+                        </div>
                     </td>
                 </tr>
                 @empty
@@ -101,4 +163,6 @@
             {{ $videos->links() }}
         </div>
     </div>
+
+    @include('livewire.admin.partials.post-edit-confirm-modal', ['editPostLabel' => 'Video'])
 </div>

@@ -99,13 +99,21 @@
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Status</label>
                             <select wire:model="status" class="form-select" @if($isReadOnly) disabled @endif>
-                                <option value="2">Publish</option>
                                 <option value="0">Draft</option>
+                                <option value="1">Kirim</option>
+                                @if (auth()->user()->hasRole('Superadmin') || (string) $status === '2')
+                                    <option value="2">Publish</option>
+                                @endif
                             </select>
                             @error('status')
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror
                         </div>
+                        @if (!auth()->user()->hasRole('Superadmin') && (string) $status === '2')
+                            <div class="alert alert-warning py-2 px-3 fs-2 mb-3">
+                                Video berstatus <strong>Publish</strong>. Jika Anda mengedit dan menyimpan perubahan, status akan otomatis kembali ke <strong>Draft</strong> untuk dikirim ulang.
+                            </div>
+                        @endif
 
                         <div class="d-grid gap-2">
                             @if(!$isReadOnly)
@@ -115,6 +123,11 @@
                             @else
                                 <a href="{{ route('video.view') }}" class="btn btn-secondary">
                                     <i class="ti ti-arrow-left me-1"></i> Kembali ke Daftar
+                                </a>
+                            @endif
+                            @if($videoId && (string) $status === '1')
+                                <a href="{{ route('video.cetak-persetujuan', $videoId) }}" target="_blank" class="btn btn-outline-secondary">
+                                    <i class="ti ti-printer me-1"></i> Cetak Lembar Persetujuan
                                 </a>
                             @endif
                         </div>

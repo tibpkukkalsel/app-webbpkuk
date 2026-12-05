@@ -32,16 +32,6 @@
 
 @push('myscript')
 <script>
-document.addEventListener('livewire:init', () => {
-    Livewire.on('simpan-berhasil', () => {
-        setTimeout(() => {
-            window.location = "{{ route('video.view') }}";
-        }, 1500);
-    });
-});
-</script>
-
-<script>
 let autoSaveTimer;
 
 function jadwalAutoSave(){

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akses Dibatasi Sementara (429) | Balatkop-UK Prov. Kalsel</title>
+    @include('errors.partials.favicon')
     <meta name="description" content="Perangkat Anda mengirimkan terlalu banyak permintaan dalam waktu singkat. Silakan tunggu sebentar dan coba lagi.">
     <meta name="robots" content="noindex, nofollow">
 

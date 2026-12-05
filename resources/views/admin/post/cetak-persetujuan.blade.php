@@ -1,10 +1,23 @@
+@php
+    $docType = $docType ?? 'post';
+    $docItem = match ($docType) {
+        'foto' => $foto,
+        'video' => $video,
+        default => $post,
+    };
+    $jenisLabel = match ($docType) {
+        'foto' => 'GALERI FOTO',
+        'video' => 'VIDEO',
+        default => strtoupper($post->jenis ?? 'BERITA'),
+    };
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lembar Persetujuan Publikasi - {{ $post->judul }}</title>
+    <title>Lembar Persetujuan Publikasi - {{ $docItem->judul }}</title>
 
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/png" href="{{ asset('admins/images/logos/favicon.png') }}" />
@@ -12,8 +25,7 @@
     <!-- Font & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap" rel="stylesheet">
 
     <style>
         /* BASE & A4 PRINT STYLES */
@@ -29,7 +41,7 @@
             color: #000000;
             background-color: #f1f5f9;
             margin: 0;
-            padding: 20px 0;
+            padding: 16px 0;
         }
 
         .paper-container {
@@ -37,64 +49,16 @@
             min-height: 297mm;
             margin: 0 auto;
             background: #ffffff;
-            padding: 10mm 15mm 20mm 15mm;
+            padding: 8mm 15mm 16mm 15mm;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
             position: relative;
-        }
-
-        /* FLOATING ACTION BAR (SCREEN ONLY) */
-        .print-actions-bar {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: flex;
-            gap: 10px;
-            background: rgba(15, 23, 42, 0.9);
-            padding: 12px 18px;
-            border-radius: 50px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-            backdrop-filter: blur(8px);
-        }
-
-        .btn-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .btn-print {
-            background: #0284c7;
-            color: #ffffff;
-        }
-
-        .btn-print:hover {
-            background: #0369a1;
-        }
-
-        .btn-close-win {
-            background: rgba(255, 255, 255, 0.15);
-            color: #ffffff;
-        }
-
-        .btn-close-win:hover {
-            background: rgba(255, 255, 255, 0.3);
         }
 
         /* OFFICIAL KOP SURAT HEADER */
         .kop-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .kop-table td {
@@ -102,32 +66,34 @@
         }
 
         .kop-logo-cell {
-            width: 88px;
+            width: 78px;
             text-align: left;
         }
 
         .kop-dummy-cell {
-            width: 88px;
+            width: 78px;
         }
 
         .kop-logo {
-            width: 85px;
-            height: auto;
+            height: 23mm;
+            width: auto;
+            max-width: 76px;
             object-fit: contain;
+            display: block;
         }
 
         .kop-text {
             text-align: center;
-            padding: 0 2px;
+            padding: 0 4px;
         }
 
         .kop-prov {
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 11.5pt;
+            font-size: 8pt;
             font-weight: 700;
             text-transform: uppercase;
             margin: 0;
-            line-height: 1.2;
+            line-height: 1.15;
             letter-spacing: 0.2px;
             color: #000000;
             white-space: nowrap;
@@ -135,34 +101,34 @@
 
         .kop-dinas {
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 12.5pt;
+            font-size: 8.5pt;
             font-weight: 700;
             text-transform: uppercase;
-            margin: 2px 0 0 0;
-            line-height: 1.2;
+            margin: 1px 0 0 0;
+            line-height: 1.15;
             color: #000000;
             white-space: nowrap;
         }
 
         .kop-tim {
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 14.5pt;
+            font-size: 11.5pt;
             font-weight: 900;
             text-transform: uppercase;
-            margin: 2px 0 0 0;
-            line-height: 1.2;
-            letter-spacing: 0.4px;
+            margin: 1px 0 0 0;
+            line-height: 1.15;
+            letter-spacing: 0.3px;
             color: #000000;
             white-space: nowrap;
         }
 
         .kop-balai {
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 15.5pt;
+            font-size: 12.5pt;
             font-weight: 900;
             text-transform: uppercase;
-            margin: 2px 0 0 0;
-            line-height: 1.2;
+            margin: 1px 0 0 0;
+            line-height: 1.15;
             letter-spacing: 0.2px;
             color: #000000;
             white-space: nowrap;
@@ -170,37 +136,37 @@
 
         .kop-alamat {
             font-family: 'Times New Roman', Times, serif;
-            font-size: 8.5pt;
+            font-size: 7.5pt;
             font-weight: normal;
-            margin-top: 4px;
-            line-height: 1.3;
+            margin-top: 2px;
+            line-height: 1.2;
             color: #000000;
             white-space: nowrap;
         }
 
         .kop-web-email {
             font-family: 'Times New Roman', Times, serif;
-            font-size: 8.5pt;
+            font-size: 7.5pt;
             font-weight: normal;
-            margin-top: 2px;
-            line-height: 1.3;
+            margin-top: 1px;
+            line-height: 1.2;
             color: #000000;
             white-space: nowrap;
         }
 
         .kop-line {
-            border-top: 3px solid #000000;
+            border-top: 2.5px solid #000000;
             border-bottom: 1px solid #000000;
             height: 2px;
-            margin-top: 6px;
-            margin-bottom: 20px;
+            margin-top: 4px;
+            margin-bottom: 12px;
             width: 100%;
         }
 
         /* DOCUMENT TITLE & NUMBER */
         .doc-title-wrap {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
         }
 
         .doc-title {
@@ -383,10 +349,6 @@
                 min-height: auto;
             }
 
-            .print-actions-bar {
-                display: none !important;
-            }
-
             .section-box {
                 page-break-inside: avoid;
             }
@@ -400,16 +362,6 @@
 </head>
 
 <body>
-
-    <!-- SCREEN PRINT FLOATING BAR -->
-    <div class="print-actions-bar">
-        <button type="button" onclick="window.print()" class="btn-action btn-print">
-            <i class="ti ti-printer"></i> Cetak / Print Dokumen
-        </button>
-        <button type="button" onclick="window.close()" class="btn-action btn-close-win">
-            <i class="ti ti-x"></i> Tutup
-        </button>
-    </div>
 
     <!-- MAIN A4 PAPER CONTENT -->
     <div class="paper-container">
@@ -470,35 +422,35 @@
             <tr>
                 <td class="label-col">Judul Konten</td>
                 <td class="sep-col">:</td>
-                <td class="val-col"><strong>{{ $post->judul }}</strong></td>
+                <td class="val-col"><strong>{{ $docItem->judul }}</strong></td>
             </tr>
             <tr>
                 <td class="label-col">Jenis Konten</td>
                 <td class="sep-col">:</td>
-                <td class="val-col">{{ strtoupper($post->jenis ?? 'BERITA') }}</td>
+                <td class="val-col">{{ $jenisLabel }}</td>
             </tr>
             <tr>
                 <td class="label-col">Kategori Sub-Bidang</td>
                 <td class="sep-col">:</td>
-                <td class="val-col">{{ $post->kategori?->nama_kategori ?? $post->kategori?->kategori ?? '-' }}</td>
+                <td class="val-col">{{ $docItem->kategori?->nama_kategori ?? $docItem->kategori?->kategori ?? '-' }}</td>
             </tr>
             <tr>
                 <td class="label-col">Tanggal Pengajuan</td>
                 <td class="sep-col">:</td>
-                <td class="val-col">{{ $post->created_at ? $post->created_at->locale('id')->translatedFormat('l, d F Y - H:i') . ' WITA' : '-' }}</td>
+                <td class="val-col">{{ $docItem->created_at ? $docItem->created_at->timezone('Asia/Makassar')->locale('id')->translatedFormat('l, d F Y - H:i') . ' WITA' : '-' }}</td>
             </tr>
             <tr>
                 <td class="label-col">Pembuat Konten</td>
                 <td class="sep-col">:</td>
-                <td class="val-col">{{ $post->user?->name ?? 'Admin Website' }} ({{ $post->user?->email ?? '-' }})</td>
+                <td class="val-col">{{ $docItem->user?->name ?? 'Admin Website' }} ({{ $docItem->user?->email ?? '-' }})</td>
             </tr>
             <tr>
                 <td class="label-col">Status Pengajuan</td>
                 <td class="sep-col">:</td>
                 <td class="val-col">
-                    @if ($post->status == 2)
+                    @if ($docItem->status == 2)
                         <strong>DISERTAI PERSETUJUAN / PUBLISHED (TAYANG SEMENTARA)</strong>
-                    @elseif($post->status == 1)
+                    @elseif($docItem->status == 1)
                         <strong>DIAJUKAN (MENUNGGU PERSETUJUAN KEPALA BALAI)</strong>
                     @else
                         <strong>DRAFT (KONSEP BARU)</strong>
@@ -507,67 +459,124 @@
             </tr>
         </table>
 
-        <!-- I. THUMBNAIL -->
-        <div class="section-box">
-            <h3 class="section-box-title">I. Thumbnail (Gambar Utama):</h3>
-            @if ($post->thumbnail)
-                <div class="thumb-preview-wrap">
-                    <img src="{{ asset('storage/post/thumbnail/' . $post->thumbnail) }}" alt="Thumbnail Preview" class="thumb-preview-img">
-                </div>
-            @else
-                <p style="margin: 0; font-style: italic; font-size: 10pt; color: #64748b;">(Tidak ada gambar thumbnail)</p>
-            @endif
-        </div>
-
-        <!-- II. RINGKASAN -->
-        <div class="section-box">
-            <h3 class="section-box-title">II. Ringkasan Konten:</h3>
-            @php
-                $rawRingkasan = !empty(trim($post->ringkasan ?? '')) ? $post->ringkasan : $post->isi;
-                $cleanRingkasan = trim(html_entity_decode(strip_tags($rawRingkasan ?? '')));
-            @endphp
-            <p class="summary-text">
-                {{ $cleanRingkasan ?: 'Belum ada ringkasan teks untuk publikasi ini.' }}
-            </p>
-        </div>
-
-        <!-- III. DESKRIPSI -->
-        <div class="section-box">
-            <h3 class="section-box-title">III. Deskripsi Konten (Isi Lengkap):</h3>
-            <div class="summary-text">
-                {!! $post->isi ?: '<em style="color: #64748b;">(Tidak ada isi deskripsi)</em>' !!}
-            </div>
-        </div>
-
-        <!-- IV. GALERI -->
-        <div class="section-box">
-            <h3 class="section-box-title">IV. Galeri Foto Lampiran:</h3>
-            @if ($post->galeri && $post->galeri->count() > 0)
-                <div class="gallery-print-grid">
-                    @foreach ($post->galeri as $gal)
-                        <img src="{{ asset('storage/post/galeri/' . $gal->gambar) }}" alt="Foto Galeri" class="gallery-print-img">
-                    @endforeach
-                </div>
-            @else
-                <p style="margin: 0; font-style: italic; font-size: 10pt; color: #64748b;">(Tidak ada foto galeri lampiran)</p>
-            @endif
-        </div>
-
-        <!-- V. HASHTAG & SIGNATURE BLOCK (KEEP TOGETHER FOR PRINT) -->
-        <div class="sig-group-wrap">
-            <!-- V. HASHTAG -->
+        @if ($docType === 'foto')
+            <!-- I. THUMBNAIL -->
             <div class="section-box">
-                <h3 class="section-box-title">V. Hashtag (Tag Konten):</h3>
-                @if ($post->hashtags && $post->hashtags->count() > 0)
-                    <div class="hashtag-print-list">
-                        @foreach ($post->hashtags as $hTag)
-                            <span class="hashtag-badge">#{{ $hTag->hashtag }}</span>
+                <h3 class="section-box-title">I. Thumbnail Galeri:</h3>
+                @if ($foto->thumbnail)
+                    <div class="thumb-preview-wrap">
+                        <img src="{{ asset('storage/galeri-foto/' . $foto->thumbnail) }}" alt="Thumbnail Preview" class="thumb-preview-img">
+                    </div>
+                @else
+                    <p style="margin: 0; font-style: italic; font-size: 10pt; color: #64748b;">(Tidak ada gambar thumbnail khusus)</p>
+                @endif
+            </div>
+
+            <!-- II. ITEM FOTO GALERI & SIGNATURE BLOCK -->
+            <div class="sig-group-wrap">
+                <div class="section-box">
+                    <h3 class="section-box-title">II. Item Foto Galeri ({{ $foto->items->count() }} Foto):</h3>
+                    @if ($foto->items && $foto->items->count() > 0)
+                        <div class="gallery-print-grid" style="align-items: flex-start;">
+                            @foreach ($foto->items as $idx => $item)
+                                <div style="width: 145px; text-align: center;">
+                                    <img src="{{ asset('storage/galeri-foto/' . $item->gambar) }}" alt="Foto {{ $idx + 1 }}" class="gallery-print-img" style="width: 145px;">
+                                    <div style="font-size: 8.5pt; color: #334155; margin-top: 3px; line-height: 1.25;">
+                                        {{ $item->keterangan ?: '-' }}
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <p style="margin: 0; font-style: italic; font-size: 10pt; color: #64748b;">(Belum ada item foto)</p>
+                    @endif
+                </div>
+        @elseif ($docType === 'video')
+            <!-- I. THUMBNAIL & SUMBER VIDEO -->
+            <div class="section-box">
+                <h3 class="section-box-title">I. Sumber &amp; Pratinjau Video:</h3>
+                <p style="margin: 0 0 8px 0; font-size: 10.5pt;">
+                    <strong>Platform:</strong> {{ $video->is_instagram ? 'Instagram Reel/Post' : 'YouTube' }}<br>
+                    <strong>Tautan:</strong> {{ $video->is_instagram ? 'https://www.instagram.com/p/' . $video->youtube_id . '/' : 'https://www.youtube.com/watch?v=' . $video->youtube_id }}
+                </p>
+                @if ($video->thumbnail_url)
+                    <div class="thumb-preview-wrap">
+                        <img src="{{ $video->thumbnail_url }}" alt="Thumbnail Video" class="thumb-preview-img">
+                    </div>
+                @endif
+            </div>
+
+            <!-- II. RINGKASAN & SIGNATURE BLOCK -->
+            <div class="sig-group-wrap">
+                <div class="section-box">
+                    <h3 class="section-box-title">II. Ringkasan / Catatan Video:</h3>
+                    <p class="summary-text">
+                        {{ filled(trim($video->ringkasan ?? '')) ? trim($video->ringkasan) : '(Tidak ada catatan ringkasan)' }}
+                    </p>
+                </div>
+        @else
+            <!-- I. THUMBNAIL -->
+            <div class="section-box">
+                <h3 class="section-box-title">I. Thumbnail (Gambar Utama):</h3>
+                @if ($post->thumbnail)
+                    <div class="thumb-preview-wrap">
+                        <img src="{{ asset('storage/post/thumbnail/' . $post->thumbnail) }}" alt="Thumbnail Preview" class="thumb-preview-img">
+                    </div>
+                @else
+                    <p style="margin: 0; font-style: italic; font-size: 10pt; color: #64748b;">(Tidak ada gambar thumbnail)</p>
+                @endif
+            </div>
+
+            <!-- II. RINGKASAN -->
+            <div class="section-box">
+                <h3 class="section-box-title">II. Ringkasan Konten:</h3>
+                @php
+                    $rawRingkasan = !empty(trim($post->ringkasan ?? '')) ? $post->ringkasan : $post->isi;
+                    $cleanRingkasan = trim(html_entity_decode(strip_tags($rawRingkasan ?? '')));
+                @endphp
+                <p class="summary-text">
+                    {{ $cleanRingkasan ?: 'Belum ada ringkasan teks untuk publikasi ini.' }}
+                </p>
+            </div>
+
+            <!-- III. DESKRIPSI -->
+            <div class="section-box">
+                <h3 class="section-box-title">III. Deskripsi Konten (Isi Lengkap):</h3>
+                <div class="summary-text">
+                    {!! $post->isi ?: '<em style="color: #64748b;">(Tidak ada isi deskripsi)</em>' !!}
+                </div>
+            </div>
+
+            <!-- IV. GALERI -->
+            <div class="section-box">
+                <h3 class="section-box-title">IV. Galeri Foto Lampiran:</h3>
+                @if ($post->galeri && $post->galeri->count() > 0)
+                    <div class="gallery-print-grid">
+                        @foreach ($post->galeri as $gal)
+                            <img src="{{ asset('storage/post/galeri/' . $gal->gambar) }}" alt="Foto Galeri" class="gallery-print-img">
                         @endforeach
                     </div>
                 @else
-                    <p style="margin: 0; font-style: italic; font-size: 10pt; color: #64748b;">(Tidak ada hashtag / tagar)</p>
+                    <p style="margin: 0; font-style: italic; font-size: 10pt; color: #64748b;">(Tidak ada foto galeri lampiran)</p>
                 @endif
             </div>
+
+            <!-- V. HASHTAG & SIGNATURE BLOCK (KEEP TOGETHER FOR PRINT) -->
+            <div class="sig-group-wrap">
+                <!-- V. HASHTAG -->
+                <div class="section-box">
+                    <h3 class="section-box-title">V. Hashtag (Tag Konten):</h3>
+                    @if ($post->hashtags && $post->hashtags->count() > 0)
+                        <div class="hashtag-print-list">
+                            @foreach ($post->hashtags as $hTag)
+                                <span class="hashtag-badge">#{{ $hTag->hashtag }}</span>
+                            @endforeach
+                        </div>
+                    @else
+                        <p style="margin: 0; font-style: italic; font-size: 10pt; color: #64748b;">(Tidak ada hashtag / tagar)</p>
+                    @endif
+                </div>
+        @endif
 
             <!-- SIGNATURE BLOCK FOR KEPALA BALAI & ADMIN -->
             <div class="sig-container">
@@ -591,10 +600,10 @@
                             <p class="sig-nip">NIP. {{ $kepalaBalai->nip ?? '19750812 200212 1 003' }}</p>
                         </td>
                         <td class="sig-col">
-                            <p class="sig-name">{{ $post->user?->pegawai?->nama ?? ($post->user?->name ?? 'Admin Website') }}</p>
+                            <p class="sig-name">{{ $docItem->user?->pegawai?->nama ?? ($docItem->user?->name ?? 'Admin Website') }}</p>
                             <p class="sig-nip">
-                                @if ($post->user?->pegawai?->nip)
-                                    NIP. {{ $post->user->pegawai->nip }}
+                                @if ($docItem->user?->pegawai?->nip)
+                                    NIP. {{ $docItem->user->pegawai->nip }}
                                 @else
                                     Admin Control Panel Website
                                 @endif
@@ -606,6 +615,23 @@
         </div>
 
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const kopText = document.querySelector('.kop-text');
+            const kopLogo = document.querySelector('.kop-logo');
+            if (kopText && kopLogo) {
+                const syncLogoHeight = () => {
+                    const targetHeight = kopText.offsetHeight;
+                    if (targetHeight > 0) {
+                        kopLogo.style.height = targetHeight + 'px';
+                    }
+                };
+                syncLogoHeight();
+                window.addEventListener('beforeprint', syncLogoHeight);
+            }
+        });
+    </script>
 
 </body>
 

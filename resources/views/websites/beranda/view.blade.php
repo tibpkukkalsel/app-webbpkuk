@@ -577,16 +577,12 @@
                         <div class="news-cards-wrapper">
                             @forelse($galeriFoto as $f)
                                 @php
-                                    $coverFoto = $f->galeri->first()?->gambar
-                                        ? asset('storage/post/galeri/' . $f->galeri->first()->gambar)
-                                        : ($f->thumbnail
-                                            ? asset('storage/post/thumbnail/' . $f->thumbnail)
-                                            : null);
-                                    $totalFoto = $f->galeri->count();
+                                    $coverFoto = $f->cover_url;
+                                    $totalFoto = $f->items_count ?? $f->items->count();
                                 @endphp
                                 <article class="news-card">
                                     <div class="news-image-box">
-                                        <a href="{{ route('website.galeri.detail', $f->slug ?? $f->id_post) }}"
+                                        <a href="{{ route('website.galeri.detail', $f->slug ?: $f->id_foto) }}"
                                             class="news-img-link" title="Lihat Galeri Foto ({{ $totalFoto }} Foto)">
                                             @if ($coverFoto)
                                                 <img src="{{ $coverFoto }}" alt="{{ $f->judul }}" loading="lazy"
@@ -605,16 +601,16 @@
                                         </a>
                                         <div class="date-badge">
                                             <span
-                                                class="day-text">{{ $f->created_at ? $f->created_at->format('d') : '01' }}</span>
+                                                class="day-text">{{ $f->created_at ? $f->created_at->timezone('Asia/Makassar')->format('d') : '01' }}</span>
                                             <span
-                                                class="month-text">{{ $f->created_at ? $bulanIndo[(int) $f->created_at->format('m')] . ' ' . $f->created_at->format('Y') : 'JAN 2026' }}</span>
+                                                class="month-text">{{ $f->created_at ? $bulanIndo[(int) $f->created_at->timezone('Asia/Makassar')->format('m')] . ' ' . $f->created_at->timezone('Asia/Makassar')->format('Y') : 'JAN 2026' }}</span>
                                         </div>
                                     </div>
                                     <div class="news-details">
                                         <span class="news-category-label">{{ $f->kategori?->kategori ?? 'GALERI FOTO' }}
                                             &bull; {{ $totalFoto }} FOTO</span>
                                         <h3 class="news-title">
-                                            <a href="{{ route('website.galeri.detail', $f->slug ?? $f->id_post) }}"
+                                            <a href="{{ route('website.galeri.detail', $f->slug ?: $f->id_foto) }}"
                                                 title="{{ $f->judul }}">{{ Str::limit($f->judul, 75) }}</a>
                                         </h3>
                                     </div>

@@ -98,8 +98,11 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Status</label>
                         <select wire:model="status" class="form-select">
-                            <option value="2">Publish</option>
                             <option value="0">Draft</option>
+                            <option value="1">Kirim</option>
+                            @if (auth()->user()->hasRole('Superadmin'))
+                                <option value="2">Publish</option>
+                            @endif
                         </select>
                         @error('status')
                             <small class="text-danger">{{ $message }}</small>
@@ -110,6 +113,11 @@
                         <button type="submit" class="btn btn-primary">
                             <i class="ti ti-device-floppy me-1"></i> Simpan
                         </button>
+                        @if($videoId && (string) $status === '1')
+                            <a href="{{ route('video.cetak-persetujuan', $videoId) }}" target="_blank" class="btn btn-outline-secondary">
+                                <i class="ti ti-printer me-1"></i> Cetak Lembar Persetujuan
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>

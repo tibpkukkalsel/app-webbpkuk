@@ -2,31 +2,19 @@
 
 @section('content')
     @php
-        $bgBanner = $post->thumbnail
-            ? asset('storage/post/thumbnail/' . $post->thumbnail)
-            : ($tentang->firstWhere('status', 'file')?->keterangan
+        $bgBanner = $foto->cover_url
+            ?? ($tentang->firstWhere('status', 'file')?->keterangan
                 ? asset('storage/profileweb/' . $tentang->firstWhere('status', 'file')->keterangan)
                 : 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1920&auto=format&fit=crop');
 
-        $allPhotos = [];
-
-        // Add Thumbnail as Photo 1 if available
-        if ($post->thumbnail) {
-            $allPhotos[] = [
-                'src' => asset('storage/post/thumbnail/' . $post->thumbnail),
-                'caption' => 'Foto Utama - ' . e($post->judul),
+        $allPhotos = $foto->items->map(function ($item, $index) use ($foto) {
+            return [
+                'src' => asset('storage/galeri-foto/' . $item->gambar),
+                'caption' => filled($item->keterangan)
+                    ? $item->keterangan
+                    : ('Foto ' . ($index + 1) . ' - ' . $foto->judul),
             ];
-        }
-
-        // Add post_galeri photos
-        if ($post->galeri && $post->galeri->count() > 0) {
-            foreach ($post->galeri as $index => $gal) {
-                $allPhotos[] = [
-                    'src' => asset('storage/post/galeri/' . $gal->gambar),
-                    'caption' => 'Foto ' . ($index + 1) . ' - ' . e($post->judul),
-                ];
-            }
-        }
+        })->values()->all();
 
         $galleryList = $allPhotos;
     @endphp
@@ -38,9 +26,9 @@
             <div class="profile-breadcrumb">
                 <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
-                <a href="{{ url('/galeri') }}">GALERI FOTO</a>
+                <a href="{{ route('website.galeri.foto') }}">GALERI FOTO</a>
                 <span class="separator">/</span>
-                <span class="current" title="{{ $post->judul }}">{{ Str::limit($post->judul, 65, '...') }}</span>
+                <span class="current" title="{{ $foto->judul }}">{{ Str::limit($foto->judul, 65, '...') }}</span>
             </div>
         </div>
     </div>
@@ -54,29 +42,29 @@
                 <article class="informasi-article-card">
 
                     <!-- 1. JUDUL GALERI -->
-                    <h1 class="detail-post-title">{{ $post->judul }}</h1>
+                    <h1 class="detail-post-title">{{ $foto->judul }}</h1>
 
-                    <!-- 2. METADATA POST -->
+                    <!-- 2. METADATA GALERI -->
                     <div class="detail-post-meta">
-                        <!-- Tanggal Post -->
+                        <!-- Tanggal -->
                         <div class="meta-item">
                             <i class="fa-regular fa-calendar-days text-blue me-2"></i>
-                            <span>{{ $post->created_at ? $post->created_at->format('d') . ' ' . bulan_indo_full($post->created_at) . ' ' . $post->created_at->format('Y') : '-' }}</span>
+                            <span>{{ $foto->created_at ? $foto->created_at->timezone('Asia/Makassar')->format('d') . ' ' . bulan_indo_full($foto->created_at) . ' ' . $foto->created_at->timezone('Asia/Makassar')->format('Y') : '-' }}</span>
                         </div>
 
                         <!-- Kategori -->
-                        @if ($post->kategori)
+                        @if ($foto->kategori)
                             <div class="meta-item">
                                 <i class="fa-solid fa-folder-open text-blue me-2"></i>
-                                <span>{{ strtoupper($post->kategori->kategori) }}</span>
+                                <span>{{ strtoupper($foto->kategori->kategori) }}</span>
                             </div>
                         @endif
 
-                        <!-- Penulis -->
+                        <!-- Pengunggah -->
                         <div class="meta-item">
                             <i class="fa-solid fa-user-pen text-blue me-2"></i>
                             @php
-                                $rawAuthor = $post->user->name ?? ($post->user->username ?? 'Admin');
+                                $rawAuthor = $foto->user->name ?? ($foto->user->username ?? 'Admin');
                                 $authorName = in_array(strtolower(trim($rawAuthor)), ['superadmin', 'super admin'])
                                     ? 'Admin'
                                     : $rawAuthor;
@@ -93,16 +81,16 @@
                         <!-- View Count -->
                         <div class="meta-item ms-auto">
                             <i class="fa-regular fa-eye me-2 text-muted"></i>
-                            <span class="text-muted">{{ number_format($post->view_count ?? 0, 0, ',', '.') }}x dilihat</span>
+                            <span class="text-muted">{{ number_format($foto->view_count ?? 0, 0, ',', '.') }}x dilihat</span>
                         </div>
                     </div>
 
-                    <!-- 3. TERSUSUN RAPI FOTO GALERI (4 KOLOM GRID SEPERTI CONTOH GAMBAR) -->
+                    <!-- 3. TERSUSUN RAPI FOTO GALERI -->
                     @if (count($allPhotos) > 0)
                         <div class="galeri-photos-wrapper mb-4">
                             <div class="galeri-photos-grid">
                                 @foreach ($allPhotos as $index => $photo)
-                                    <div class="galeri-photo-card" onclick="openPhotoLightboxByIndex({{ $index }})" title="Klik untuk melihat foto">
+                                    <div class="galeri-photo-card" onclick="openPhotoLightboxByIndex({{ $index }})" title="{{ $photo['caption'] }}">
                                         <img src="{{ $photo['src'] }}" alt="{{ $photo['caption'] }}" loading="lazy">
                                         <div class="galeri-photo-overlay">
                                             <i class="fa-solid fa-magnifying-glass-plus"></i>
@@ -114,32 +102,17 @@
                     @else
                         <div class="alert alert-info rounded-16 p-4 text-center">
                             <i class="fa-solid fa-images fa-2x mb-2 text-blue"></i>
-                            <p class="mb-0 font-weight-bold">Belum ada foto galeri untuk postingan ini.</p>
+                            <p class="mb-0 font-weight-bold">Belum ada foto untuk galeri ini.</p>
                         </div>
                     @endif
 
-
-
-                    <!-- 5. HASHTAGS BADGES (IF ANY) -->
-                    @if ($post->hashtags && $post->hashtags->count() > 0)
-                        <div class="detail-hashtags-wrap mt-4">
-                            <span class="hashtags-label"><i class="fa-solid fa-tags me-2"></i> Tag:</span>
-                            @foreach ($post->hashtags as $hTag)
-                                <a href="{{ url('/informasi?q=' . urlencode($hTag->hashtag)) }}"
-                                    class="news-hashtag-badge">
-                                    #{{ $hTag->hashtag }}
-                                </a>
-                            @endforeach
-                        </div>
-                    @endif
-
-                    <!-- 6. TOMBOL SHARE (WHATSAPP, FACEBOOK, INSTAGRAM, SALIN LINK) -->
+                    <!-- 4. TOMBOL SHARE -->
                     <div class="detail-share-section">
                         <h3 class="share-heading">Bagikan</h3>
                         <div class="share-buttons-row">
                             @php
                                 $shareUrl = url()->current();
-                                $waText = rawurlencode($post->judul . "\n" . $shareUrl);
+                                $waText = rawurlencode($foto->judul . "\n" . $shareUrl);
                                 $waUrl = 'https://api.whatsapp.com/send?text=' . $waText;
                                 $fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' . urlencode($shareUrl);
                             @endphp
@@ -189,18 +162,15 @@
                         </div>
                         <div class="widget-body">
                             <div class="latest-info-list">
-                                @forelse ($latestPosts as $lp)
+                                @forelse ($latestFotos as $lf)
                                     @php
-                                        $firstGaleriImg = $lp->galeri->first()?->gambar;
-                                        $lpThumb = $lp->thumbnail
-                                            ? asset('storage/post/thumbnail/' . $lp->thumbnail)
-                                            : ($firstGaleriImg ? asset('storage/galeri/' . $firstGaleriImg) : null);
+                                        $lpThumb = $lf->cover_url;
                                     @endphp
-                                    <a href="{{ route('website.galeri.detail', $lp->slug ?? $lp->id_post) }}"
+                                    <a href="{{ route('website.galeri.detail', $lf->slug ?: $lf->id_foto) }}"
                                         class="latest-info-item">
                                         <div class="latest-info-thumb">
                                             @if ($lpThumb)
-                                                <img src="{{ $lpThumb }}" alt="{{ $lp->judul }}" loading="lazy">
+                                                <img src="{{ $lpThumb }}" alt="{{ $lf->judul }}" loading="lazy">
                                             @else
                                                 <div class="latest-thumb-placeholder">
                                                     <span>FOTO</span>
@@ -209,9 +179,9 @@
                                         </div>
                                         <div class="latest-info-details">
                                             <span class="latest-info-meta">
-                                                {{ $lp->created_at ? $lp->created_at->format('d') . ' ' . bulan_indo($lp->created_at) . ' ' . $lp->created_at->format('Y') : '-' }}
+                                                {{ $lf->created_at ? $lf->created_at->timezone('Asia/Makassar')->format('d') . ' ' . bulan_indo($lf->created_at) . ' ' . $lf->created_at->timezone('Asia/Makassar')->format('Y') : '-' }}
                                             </span>
-                                            <h4 class="latest-info-title">{{ Str::limit($lp->judul, 50) }}</h4>
+                                            <h4 class="latest-info-title">{{ Str::limit($lf->judul, 50) }}</h4>
                                         </div>
                                     </a>
                                 @empty
@@ -220,7 +190,7 @@
                             </div>
                         </div>
                         <div class="widget-footer text-center">
-                            <a href="{{ url('/galeri') }}" class="btn-sidebar-more">
+                            <a href="{{ route('website.galeri.foto') }}" class="btn-sidebar-more">
                                 <span>Lihat Semua Galeri Foto</span>
                             </a>
                         </div>

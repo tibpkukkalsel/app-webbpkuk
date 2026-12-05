@@ -64,7 +64,7 @@ class Edit extends Component
             'judul' => 'required|min:3|max:255',
             'url_youtube' => 'required',
             'id_kategori' => 'required|exists:kategori,id_kategori',
-            'status' => 'required',
+            'status' => 'required|in:0,1,2',
             'ringkasan' => 'nullable|max:1000',
         ];
     }
@@ -107,16 +107,26 @@ class Edit extends Component
             return false;
         }
 
+        $isSuperadmin = (bool) auth()->user()?->hasRole('Superadmin');
+        $wasPublished = $this->videoId && (int) Video::where('id_video', $this->videoId)->value('status') === 2;
+
+        $payload = [
+            'judul' => $this->judul,
+            'url_youtube' => $this->url_youtube,
+            'sumber' => $this->sumber,
+            'ringkasan' => $this->ringkasan,
+            'id_kategori' => $this->id_kategori,
+            'status' => $this->status
+        ];
+
+        if (!$isSuperadmin && ($wasPublished || (string) $this->status === '2')) {
+            $payload['status'] = 0;
+            $this->status = '0';
+        }
+
         $video = $this->videoService->saveDraft(
             $this->videoId,
-            [
-                'judul' => $this->judul,
-                'url_youtube' => $this->url_youtube,
-                'sumber' => $this->sumber,
-                'ringkasan' => $this->ringkasan,
-                'id_kategori' => $this->id_kategori,
-                'status' => $this->status
-            ]
+            $payload
         );
 
         $this->videoId = $video->id_video;
@@ -173,6 +183,9 @@ class Edit extends Component
             return;
         }
 
+        $isSuperadmin = (bool) auth()->user()?->hasRole('Superadmin');
+        $wasPublished = $this->videoId && (int) Video::where('id_video', $this->videoId)->value('status') === 2;
+
         $this->validate();
 
         $info = $this->videoService->ekstrakVideoInfo($this->url_youtube);
@@ -190,15 +203,21 @@ class Edit extends Component
             return;
         }
 
-        $this->videoService->publish($this->videoId, $this->status);
+        $targetStatus = (string) $this->status;
+        if (!$isSuperadmin && ($wasPublished || $targetStatus === '2')) {
+            $targetStatus = '0';
+            $this->status = '0';
+        }
+
+        $this->videoService->publish($this->videoId, $targetStatus);
 
         $this->dispatch('swal',
             icon: 'success',
             title: 'Berhasil',
-            text: 'Perubahan video berhasil disimpan.'
+            text: ($wasPublished && !$isSuperadmin)
+                ? 'Perubahan berhasil disimpan. Status video dikembalikan ke Draft.'
+                : 'Perubahan video berhasil disimpan.'
         );
-
-        $this->dispatch('simpan-berhasil');
     }
 
     public function render()

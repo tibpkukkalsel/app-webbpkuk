@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Halaman Tidak Ditemukan (404) | Balatkop-UK Prov. Kalsel</title>
+    @include('errors.partials.favicon')
     <meta name="description" content="Halaman yang Anda cari tidak ditemukan. Mungkin URL salah atau halaman telah dipindahkan.">
     <meta name="robots" content="noindex, nofollow">
 

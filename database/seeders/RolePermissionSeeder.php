@@ -23,10 +23,12 @@ class RolePermissionSeeder extends Seeder
         // Superadmin mendapatkan semua permission
         $superadmin->syncPermissions(Permission::all());
 
-        // Admin Website mendapatkan permission berita, artikel, info tips
+        // Admin Website mendapatkan permission berita, artikel, info tips, foto, dan video
         $adminWebsite->syncPermissions([
             'dashboard.view',
             'post.konfig',
+            'foto.konfig',
+            'video.konfig',
         ]);
 
         // Admin Fasilitas mendapatkan permission fasilitas

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Website;
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
 use App\Models\FasilitasHalaman;
+use App\Models\Foto;
 use App\Models\Post;
 use App\Models\Video;
 use Illuminate\Http\Response;
@@ -75,6 +76,19 @@ class SitemapController extends Controller
                     'lastmod' => $lastmod,
                     'priority' => '0.7',
                     'changefreq' => 'weekly',
+                ];
+            });
+
+        Foto::where('status', 2)
+            ->latest('updated_at')
+            ->get(['id_foto', 'slug', 'updated_at', 'created_at'])
+            ->each(function ($foto) use (&$urls) {
+                $lastmod = ($foto->updated_at ?? $foto->created_at)?->timezone('Asia/Makassar')->toAtomString();
+                $urls[] = [
+                    'loc' => url('/galeri/foto/' . ($foto->slug ?: $foto->id_foto)),
+                    'lastmod' => $lastmod,
+                    'priority' => '0.6',
+                    'changefreq' => 'monthly',
                 ];
             });
 
