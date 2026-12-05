@@ -6006,18 +6006,62 @@ a.maps-card:hover .maps-address,
     box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
 }
 
-.pegawai-grid-wrapper {
+.pegawai-content-card {
+    padding: 32px 34px;
+}
+
+.pegawai-toolbar {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 28px 18px;
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pegawai-toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pegawai-heading {
+    text-align: left;
+    margin-bottom: 0;
+    font-size: 1.2rem;
+}
+
+.pegawai-combobox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pegawai-combobox-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.pegawai-select-box {
+    min-width: 245px;
+    max-width: 300px;
+}
+
+.pegawai-grid-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 16px;
+    align-items: start;
 }
 
 .pegawai-card-item {
-    flex: 0 0 calc(20% - 14.4px);
-    width: calc(20% - 14.4px);
+    width: 100%;
     min-width: 0;
-    max-width: 240px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -6376,27 +6420,42 @@ a.maps-card:hover .maps-address,
     }
 }
 
-@media (max-width: 1100px) {
-    .pegawai-card-item {
-        flex: 0 0 calc(33.333% - 12px);
-        width: calc(33.333% - 12px);
-        max-width: 260px;
+@media (max-width: 1200px) {
+    .pegawai-grid-wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 840px) {
-    .pegawai-card-item {
-        flex: 0 0 calc(50% - 9px);
-        width: calc(50% - 9px);
-        max-width: 260px;
+@media (max-width: 768px) {
+    .pegawai-content-card {
+        padding: 24px 18px;
+    }
+    .pegawai-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .pegawai-combobox-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+    .pegawai-select-box {
+        max-width: 100%;
+        min-width: 0;
+    }
+    .pegawai-grid-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
     }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 480px) {
+    .pegawai-grid-wrapper {
+        grid-template-columns: 1fr;
+    }
     .pegawai-card-item {
-        flex: 0 0 100%;
-        width: 100%;
         max-width: 280px;
+        margin: 0 auto;
     }
 }
 
