@@ -108,6 +108,26 @@ class InformasiController extends Controller
             cache()->put($viewKey, true, now()->addHour());
         }
 
+        return $this->renderDetail($post, false);
+    }
+
+    /**
+     * Pratinjau sementara postingan berstatus Draft / Terkirim khusus admin terautentikasi.
+     */
+    public function previewDraft($slug)
+    {
+        $post = Post::with(['kategori', 'user', 'galeri', 'hashtags'])
+            ->where(function ($q) use ($slug) {
+                $q->where('slug', $slug)
+                  ->orWhere('id_post', $slug);
+            })
+            ->firstOrFail();
+
+        return $this->renderDetail($post, (int) $post->status !== 2);
+    }
+
+    private function renderDetail(Post $post, bool $isDraftPreview = false)
+    {
         // 5 Informasi Terbaru
         $latestPosts = Post::with('kategori')
             ->where('status', 2)
@@ -127,8 +147,6 @@ class InformasiController extends Controller
             ->take(6)
             ->get();
 
-
-
         $tentang = Tentang::all();
         $identitas = Identitas::all();
 
@@ -137,7 +155,8 @@ class InformasiController extends Controller
             'latestPosts',
             'popularHashtags',
             'tentang',
-            'identitas'
+            'identitas',
+            'isDraftPreview'
         ));
     }
 }

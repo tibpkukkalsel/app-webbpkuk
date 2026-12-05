@@ -111,7 +111,7 @@
         <link rel="shortcut icon" type="image/png" href="{{ $shortcutUrl }}" />
     @endif
     <meta name="description" content="{{ $metaDesc }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="@yield('meta_robots', 'index, follow')">
     <link rel="canonical" href="{{ url()->current() }}">
 
     @php

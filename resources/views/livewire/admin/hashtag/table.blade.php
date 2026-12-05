@@ -18,6 +18,7 @@
         </div>
     </div>
 
+    <div class="table-responsive">
     <table class="table table-striped table-bordered align-middle">
         <thead>
             <tr>
@@ -52,6 +53,7 @@
             </tr>
         </tfoot>
     </table>
+    </div>
 
     <div class="row mt-3 align-items-center">
         <div class="col-md-7">

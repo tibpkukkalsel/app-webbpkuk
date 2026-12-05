@@ -1,5 +1,9 @@
 @extends('layouts.websites')
 
+@if (!empty($isDraftPreview))
+    @section('meta_robots', 'noindex, nofollow')
+@endif
+
 @section('content')
     @php
         $bgBanner = $post->thumbnail
@@ -50,6 +54,16 @@
 
                 <!-- LEFT COLUMN: MAIN POST CONTENT CARD -->
                 <article class="informasi-article-card">
+
+                    @if (!empty($isDraftPreview))
+                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; color: #92400e; font-size: 0.9rem;">
+                            <i class="fa-solid fa-eye" style="font-size: 1.15rem; color: #d97706;"></i>
+                            <div>
+                                <strong>Mode Pratinjau {{ (int) $post->status === 1 ? 'Terkirim (Menunggu ACC)' : 'Draft' }}:</strong>
+                                Halaman sementara ini hanya dapat dilihat oleh admin yang sedang login dan belum tampil di situs publik.
+                            </div>
+                        </div>
+                    @endif
 
                     <!-- 1. JUDUL POST -->
                     <h1 class="detail-post-title">{{ $post->judul }}</h1>

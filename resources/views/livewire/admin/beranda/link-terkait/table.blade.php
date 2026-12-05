@@ -1,4 +1,5 @@
 <div>
+    <div class="table-responsive">
     <table class="table align-middle mb-0">
         <thead>
             <tr>
@@ -61,6 +62,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 
     <div class="mt-3">
         {{ $linkTerkaitList->links() }}

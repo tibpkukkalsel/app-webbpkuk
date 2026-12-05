@@ -102,6 +102,9 @@ Route::get('/agenda/{slug}', [WebsiteAgendaController::class, 'detail'])->name('
 Route::get('/informasi', [WebsiteInformasiController::class, 'view'])
     ->middleware('throttle:30,1')
     ->name('website.informasi');
+Route::get('/informasi/draft/{slug}', [WebsiteInformasiController::class, 'previewDraft'])
+    ->middleware(['auth', 'permission:post.konfig'])
+    ->name('website.informasi.draft');
 Route::get('/informasi/{slug}', [WebsiteInformasiController::class, 'detail'])->name('website.informasi.detail');
 Route::get('/galeri', function() { return redirect('/galeri/foto'); })->name('website.galeri');
 Route::get('/galeri/foto', [WebsiteGaleriController::class, 'view'])->name('website.galeri.foto');

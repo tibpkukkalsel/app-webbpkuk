@@ -17,6 +17,7 @@
         </div>
     </div>
 
+    <div class="table-responsive">
     <table class="table table-striped table-bordered align-middle">
         <thead>
             <tr>
@@ -60,6 +61,17 @@
                             <li>
                                 <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('artikel.edit', $d->id_post) }}">
                                     <i class="ti ti-eye text-info fs-5"></i> Lihat Detail
+                                </a>
+                            </li>
+                            <li>
+                                @php
+                                    $sitePreviewUrl = ((int) $d->status === 2)
+                                        ? route('website.informasi.detail', $d->slug ?: $d->id_post)
+                                        : route('website.informasi.draft', $d->slug ?: $d->id_post);
+                                @endphp
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="{{ $sitePreviewUrl }}" target="_blank">
+                                    <i class="ti ti-world {{ (int) $d->status === 2 ? 'text-success' : 'text-warning' }} fs-5"></i>
+                                    {{ (int) $d->status === 2 ? 'Lihat Situs' : 'Lihat Situs (Draft)' }}
                                 </a>
                             </li>
                             <li>
@@ -127,6 +139,7 @@
             </tr>
         </tfoot>
     </table>
+    </div>
 
     <div class="row mt-3 align-items-center">
         <div class="col-md-8">

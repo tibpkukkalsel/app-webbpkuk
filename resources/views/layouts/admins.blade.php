@@ -74,6 +74,40 @@
             border: 1px solid #dfe3e8 !important;
             padding: 8px 12px !important;
         }
+        /* Perbaikan Scroll Horizontal (Kiri-Kanan) Data Table Admin */
+        .datatables,
+        .datatables .card,
+        .datatables .card-body {
+            min-width: 0;
+        }
+        /* Wrapper luar Livewire yang membungkus toolbar Search/Pagination tidak ikut scroll */
+        .datatables .table-responsive:not(:has(> table)):not(:has(> .dataTables_wrapper)) {
+            overflow: visible !important;
+        }
+        /* Hanya wrapper yang membungkus <table> atau DataTables yang scroll kiri-kanan */
+        .table-responsive:has(> table),
+        .datatables .table-responsive:has(> table),
+        .datatables .table-responsive:has(> .dataTables_wrapper) {
+            display: block;
+            width: 100%;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 6px;
+        }
+        .table-responsive:has(> table) > table,
+        .table-responsive:has(> .dataTables_wrapper) table.table {
+            width: 100%;
+            margin-bottom: 0 !important;
+        }
+        .table-responsive:has(> table) > table.table-bordered:not(.table-sm),
+        .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm) {
+            min-width: 1050px;
+        }
+        .table-responsive:has(> table) > table th,
+        .table-responsive:has(> .dataTables_wrapper) table th {
+            white-space: nowrap;
+        }
     </style>
     @stack('styles')
 </head>
@@ -837,6 +871,49 @@
         document.addEventListener('DOMContentLoaded', initCKEditor);
         document.addEventListener('livewire:initialized', initCKEditor);
         document.addEventListener('livewire:navigated', initCKEditor);
+
+        // Pastikan menu dropdown (3 titik) di dalam .table-responsive tidak terpotong scroll
+        document.addEventListener('shown.bs.dropdown', function (e) {
+            const toggle = e.target;
+            if (!toggle || !toggle.closest('.table-responsive')) return;
+            const dropdown = toggle.closest('.dropdown');
+            const menu = dropdown ? dropdown.querySelector('.dropdown-menu') : null;
+            if (!menu) return;
+
+            const rect = toggle.getBoundingClientRect();
+            menu.style.position = 'fixed';
+            menu.style.zIndex = '1080';
+            menu.style.margin = '0';
+
+            const menuHeight = menu.offsetHeight || 160;
+            const menuWidth = menu.offsetWidth || 180;
+            const spaceBelow = window.innerHeight - rect.bottom;
+            const top = (spaceBelow < menuHeight + 12 && rect.top > menuHeight + 12)
+                ? (rect.top - menuHeight - 4)
+                : (rect.bottom + 4);
+            const left = Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8));
+
+            menu.style.top = top + 'px';
+            menu.style.left = left + 'px';
+            menu.style.right = 'auto';
+            menu.style.bottom = 'auto';
+            menu.style.transform = 'none';
+        });
+
+        document.addEventListener('hidden.bs.dropdown', function (e) {
+            const toggle = e.target;
+            const dropdown = toggle ? toggle.closest('.dropdown') : null;
+            const menu = dropdown ? dropdown.querySelector('.dropdown-menu') : null;
+            if (!menu) return;
+            menu.style.position = '';
+            menu.style.top = '';
+            menu.style.left = '';
+            menu.style.right = '';
+            menu.style.bottom = '';
+            menu.style.transform = '';
+            menu.style.zIndex = '';
+            menu.style.margin = '';
+        });
     </script>
 
     @stack('myscript')
