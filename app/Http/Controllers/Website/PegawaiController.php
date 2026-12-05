@@ -34,11 +34,18 @@ class PegawaiController extends Controller
 
         $allPegawai = $query->get();
 
-        // Urutan Data Pegawai (1 - 99):
-        // 1. Kelas Jabatan (Ascending 1 - 99)
-        // 2. Jenis Pegawai (Ascending 1: PNS, 2: PPPK PW, 3: PPPK Paruh, 4: PJLP)
+        // Urutan Data Pegawai:
+        // 1. Jenis Pegawai (Ascending 1: PNS, 2: PPPK Penuh Waktu, 3: PPPK Paruh Waktu, 4: PJLP)
+        // 2. Kelas Jabatan (Ascending 1 - 99)
         // 3. Nama Pegawai (Ascending A - Z)
         $pegawaiList = $allPegawai->sort(function ($a, $b) {
+            $jenisA = (int) ($a->jenis ?: 99);
+            $jenisB = (int) ($b->jenis ?: 99);
+
+            if ($jenisA !== $jenisB) {
+                return $jenisA <=> $jenisB; // Ascending jenis 1 - 4
+            }
+
             $rawA = preg_replace('/[^0-9]/', '', $a->jabatan->kelas ?? '');
             $rawB = preg_replace('/[^0-9]/', '', $b->jabatan->kelas ?? '');
 
@@ -47,13 +54,6 @@ class PegawaiController extends Controller
 
             if ($kelasA !== $kelasB) {
                 return $kelasA <=> $kelasB; // Ascending kelas 1 - 99
-            }
-
-            $jenisA = (int) ($a->jenis ?? 99);
-            $jenisB = (int) ($b->jenis ?? 99);
-
-            if ($jenisA !== $jenisB) {
-                return $jenisA <=> $jenisB; // Ascending jenis 1 - 4
             }
 
             return strcasecmp($a->nama, $b->nama); // Ascending nama
