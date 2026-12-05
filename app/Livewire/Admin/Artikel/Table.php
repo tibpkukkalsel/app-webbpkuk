@@ -2,12 +2,14 @@
 
 namespace App\Livewire\Admin\Artikel;
 
+use App\Livewire\Admin\Concerns\HasPostEditConfirmation;
 use App\Models\Post;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Table extends Component
 {
+    use HasPostEditConfirmation;
     use WithPagination;
 
     protected $paginationTheme = 'bootstrap';
@@ -51,6 +53,11 @@ class Table extends Component
         Post::findOrFail($id)->update(['status' => 0]);
         $this->dispatch('swal', icon: 'info', title: 'Dibatalkan', text: 'Status artikel dikembalikan ke Draft.');
         $this->dispatch('artikel-refresh');
+    }
+
+    protected function editRouteName(): string
+    {
+        return 'artikel.edit';
     }
 
     public function render()

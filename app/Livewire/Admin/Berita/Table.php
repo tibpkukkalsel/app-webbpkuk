@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin\Berita;
 
+use App\Livewire\Admin\Concerns\HasPostEditConfirmation;
 use App\Models\Post;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -9,6 +10,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Table extends Component
 {
+    use HasPostEditConfirmation;
     use WithPagination;
 
     protected $paginationTheme = 'bootstrap';
@@ -52,6 +54,11 @@ class Table extends Component
         Post::findOrFail($id)->update(['status' => 0]);
         $this->dispatch('swal', icon: 'info', title: 'Dibatalkan', text: 'Status berita dikembalikan ke Draft.');
         $this->dispatch('berita-refresh');
+    }
+
+    protected function editRouteName(): string
+    {
+        return 'berita.edit';
     }
 
     public function render()

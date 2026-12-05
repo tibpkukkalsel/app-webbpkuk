@@ -100,9 +100,15 @@
                             @if (auth()->id() == $d->id_user || auth()->user()->hasRole('Superadmin'))
                                 <li><hr class="dropdown-divider my-1"></li>
                                 <li>
-                                    <a class="dropdown-item d-flex align-items-center gap-2 text-primary" href="{{ route('info.edit',$d->id_post) }}">
-                                        <i class="ti ti-pencil fs-5"></i> Edit Info & Tips
-                                    </a>
+                                    @if (!auth()->user()->hasRole('Superadmin') && (int) $d->status > 0)
+                                        <button type="button" wire:click="prepareEdit({{ $d->id_post }})" class="dropdown-item d-flex align-items-center gap-2 text-primary">
+                                            <i class="ti ti-pencil fs-5"></i> Edit Info & Tips
+                                        </button>
+                                    @else
+                                        <a class="dropdown-item d-flex align-items-center gap-2 text-primary" href="{{ route('info.edit',$d->id_post) }}">
+                                            <i class="ti ti-pencil fs-5"></i> Edit Info & Tips
+                                        </a>
+                                    @endif
                                 </li>
                                 @if ($d->status < 2 || auth()->user()->hasRole('Superadmin'))
                                     <li>
@@ -146,4 +152,6 @@
             {{ $post->links() }}
         </div>
     </div>
+
+    @include('livewire.admin.partials.post-edit-confirm-modal', ['editPostLabel' => 'Info & Tips'])
 </div>
