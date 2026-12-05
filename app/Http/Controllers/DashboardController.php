@@ -15,12 +15,17 @@ class DashboardController extends Controller
 {
     public function view()
     {
-        $totalBerita = Post::where('jenis', 'Berita')->count();
-        $totalArtikel = Post::where('jenis', 'Artikel')->count();
-        $totalInfo = Post::whereIn('jenis', ['Info', 'Tips', 'Info dan Tips'])->count();
-        $totalSemuaPost = Post::count();
-        $postPublish = Post::where('status', 2)->count();
-        $postDraft = Post::where('status', 0)->count();
+        $user = auth()->user();
+        $isSuperadmin = $user?->hasRole('Superadmin') ?? false;
+
+        $postScope = fn () => Post::when(!$isSuperadmin, fn ($q) => $q->where('id_user', $user?->id));
+
+        $totalBerita = $postScope()->where('jenis', 'Berita')->count();
+        $totalArtikel = $postScope()->where('jenis', 'Artikel')->count();
+        $totalInfo = $postScope()->whereIn('jenis', ['Info', 'Tips', 'Info dan Tips'])->count();
+        $totalSemuaPost = $postScope()->count();
+        $postPublish = $postScope()->where('status', 2)->count();
+        $postDraft = $postScope()->where('status', 0)->count();
 
         $totalKontak = Kontak::count();
         $kontakMenunggu = Kontak::where('status', 'belum')->count();
@@ -33,7 +38,8 @@ class DashboardController extends Controller
         $totalAgenda = Agenda::count();
         $totalUser = User::count();
 
-        $latestPosts = Post::with('kategori')
+        $latestPosts = $postScope()
+            ->with('kategori')
             ->latest('created_at')
             ->take(5)
             ->get();

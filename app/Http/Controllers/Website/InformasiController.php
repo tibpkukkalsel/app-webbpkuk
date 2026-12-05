@@ -123,6 +123,11 @@ class InformasiController extends Controller
             })
             ->firstOrFail();
 
+        $user = auth()->user();
+        if ((int) $post->status !== 2 && !$user?->hasRole('Superadmin') && (int) $post->id_user !== (int) $user?->id) {
+            abort(403, 'Anda tidak memiliki akses pratinjau untuk postingan ini.');
+        }
+
         return $this->renderDetail($post, (int) $post->status !== 2);
     }
 

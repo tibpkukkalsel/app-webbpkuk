@@ -56,9 +56,12 @@ class Table extends Component
 
     public function render()
     {
-        $post=Post::with(['kategori','user'])
-            ->where('jenis','Berita')
-            ->where('judul','like','%'.$this->search.'%')
+        $post = Post::with(['kategori', 'user'])
+            ->where('jenis', 'Berita')
+            ->when(!auth()->user()?->hasRole('Superadmin'), function ($q) {
+                $q->where('id_user', auth()->id());
+            })
+            ->where('judul', 'like', '%' . $this->search . '%')
             ->orderByDesc('id_post')
             ->paginate($this->perPage);
 

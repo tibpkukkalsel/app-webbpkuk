@@ -108,6 +108,61 @@
         .table-responsive:has(> .dataTables_wrapper) table th {
             white-space: nowrap;
         }
+        /* Perjelas & mudahkan klik tombol Aksi pada semua tabel admin */
+        .btn-light-primary {
+            background-color: #ecf2ff !important;
+            color: #5d87ff !important;
+            border: 1px solid #d7e4ff !important;
+        }
+        .btn-light-primary:hover {
+            background-color: #5d87ff !important;
+            color: #ffffff !important;
+        }
+        .table-responsive td .btn > i,
+        .table-responsive td a.btn > i {
+            pointer-events: none;
+        }
+        .table-responsive td .dropdown > button[data-bs-toggle="dropdown"] {
+            min-width: 40px;
+            min-height: 36px;
+            border: 1px solid #d4e0f0 !important;
+            background-color: #f4f7fb !important;
+            color: #3b5998 !important;
+            cursor: pointer;
+            position: relative;
+            z-index: 3;
+        }
+        .table-responsive td .dropdown > button[data-bs-toggle="dropdown"]:hover,
+        .table-responsive td .dropdown > button[data-bs-toggle="dropdown"].show {
+            background-color: #ecf2ff !important;
+            border-color: #5d87ff !important;
+            color: #5d87ff !important;
+        }
+        .table-responsive .dropdown-menu {
+            z-index: 1080 !important;
+        }
+        /* Pin kolom Aksi/Detail di sebelah kanan agar selalu terlihat tanpa scroll mencari tombol */
+        .datatables .table-responsive > table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button),
+        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .datatables .table-responsive > table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) thead th:last-child,
+        .datatables .table-responsive > table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tbody td:last-child,
+        .datatables .table-responsive > table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tfoot th:last-child,
+        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) thead th:last-child,
+        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tbody td:last-child,
+        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tfoot th:last-child {
+            position: sticky;
+            right: 0;
+            z-index: 4;
+            background-color: #ffffff;
+            box-shadow: -4px 0 10px rgba(15, 23, 42, 0.06);
+        }
+        .datatables .table-responsive > table.table-striped:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tbody tr:nth-of-type(odd) > td:last-child,
+        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-striped:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tbody tr:nth-of-type(odd) > td:last-child {
+            background-color: #eaeff4;
+        }
     </style>
     @stack('styles')
 </head>
@@ -872,48 +927,33 @@
         document.addEventListener('livewire:initialized', initCKEditor);
         document.addEventListener('livewire:navigated', initCKEditor);
 
-        // Pastikan menu dropdown (3 titik) di dalam .table-responsive tidak terpotong scroll
-        document.addEventListener('shown.bs.dropdown', function (e) {
-            const toggle = e.target;
-            if (!toggle || !toggle.closest('.table-responsive')) return;
-            const dropdown = toggle.closest('.dropdown');
-            const menu = dropdown ? dropdown.querySelector('.dropdown-menu') : null;
-            if (!menu) return;
+        // Pastikan menu dropdown (3 titik) di dalam .table-responsive selalu pakai Popper strategy fixed agar responsif & tidak terpotong scroll
+        function applyTableDropdownFixedStrategy(root = document) {
+            root.querySelectorAll('.table-responsive [data-bs-toggle="dropdown"]').forEach(function (btn) {
+                if (!btn.hasAttribute('data-bs-popper-config')) {
+                    btn.setAttribute('data-bs-popper-config', '{"strategy":"fixed"}');
+                }
+            });
+        }
 
-            const rect = toggle.getBoundingClientRect();
-            menu.style.position = 'fixed';
-            menu.style.zIndex = '1080';
-            menu.style.margin = '0';
-
-            const menuHeight = menu.offsetHeight || 160;
-            const menuWidth = menu.offsetWidth || 180;
-            const spaceBelow = window.innerHeight - rect.bottom;
-            const top = (spaceBelow < menuHeight + 12 && rect.top > menuHeight + 12)
-                ? (rect.top - menuHeight - 4)
-                : (rect.bottom + 4);
-            const left = Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8));
-
-            menu.style.top = top + 'px';
-            menu.style.left = left + 'px';
-            menu.style.right = 'auto';
-            menu.style.bottom = 'auto';
-            menu.style.transform = 'none';
+        document.addEventListener('DOMContentLoaded', function () {
+            applyTableDropdownFixedStrategy();
         });
-
-        document.addEventListener('hidden.bs.dropdown', function (e) {
-            const toggle = e.target;
-            const dropdown = toggle ? toggle.closest('.dropdown') : null;
-            const menu = dropdown ? dropdown.querySelector('.dropdown-menu') : null;
-            if (!menu) return;
-            menu.style.position = '';
-            menu.style.top = '';
-            menu.style.left = '';
-            menu.style.right = '';
-            menu.style.bottom = '';
-            menu.style.transform = '';
-            menu.style.zIndex = '';
-            menu.style.margin = '';
+        document.addEventListener('livewire:navigated', function () {
+            applyTableDropdownFixedStrategy();
         });
+        document.addEventListener('pointerdown', function (e) {
+            const toggle = e.target.closest('.table-responsive [data-bs-toggle="dropdown"]');
+            if (toggle && !toggle.hasAttribute('data-bs-popper-config')) {
+                toggle.setAttribute('data-bs-popper-config', '{"strategy":"fixed"}');
+            }
+        }, true);
+        document.addEventListener('keydown', function (e) {
+            const toggle = e.target && e.target.closest ? e.target.closest('.table-responsive [data-bs-toggle="dropdown"]') : null;
+            if (toggle && !toggle.hasAttribute('data-bs-popper-config')) {
+                toggle.setAttribute('data-bs-popper-config', '{"strategy":"fixed"}');
+            }
+        }, true);
     </script>
 
     @stack('myscript')
