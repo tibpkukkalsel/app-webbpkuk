@@ -61,11 +61,6 @@
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                             <li>
-                                <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('berita.edit', $d->id_post) }}">
-                                    <i class="ti ti-eye text-info fs-5"></i> Lihat Detail
-                                </a>
-                            </li>
-                            <li>
                                 @php
                                     $sitePreviewUrl = ((int) $d->status === 2)
                                         ? route('website.informasi.detail', $d->slug ?: $d->id_post)
@@ -76,11 +71,13 @@
                                     {{ (int) $d->status === 2 ? 'Lihat Situs' : 'Lihat Situs (Draft)' }}
                                 </a>
                             </li>
-                            <li>
-                                <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('post.cetak-persetujuan', $d->id_post) }}" target="_blank">
-                                    <i class="ti ti-printer text-secondary fs-5"></i> Cetak Persetujuan
-                                </a>
-                            </li>
+                            @if ((int) $d->status === 1)
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('post.cetak-persetujuan', $d->id_post) }}" target="_blank">
+                                        <i class="ti ti-printer text-secondary fs-5"></i> Cetak Persetujuan
+                                    </a>
+                                </li>
+                            @endif
                             @if (auth()->user()->hasRole('Superadmin'))
                                 <li><hr class="dropdown-divider my-1"></li>
                                 @if ($d->status == 1)
@@ -103,13 +100,13 @@
                                 @endif
                             @endif
                             @if (auth()->id() == $d->id_user || auth()->user()->hasRole('Superadmin'))
+                                <li><hr class="dropdown-divider my-1"></li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2 text-primary" href="{{ route('berita.edit',$d->id_post) }}">
+                                        <i class="ti ti-pencil fs-5"></i> Edit Berita
+                                    </a>
+                                </li>
                                 @if ($d->status < 2 || auth()->user()->hasRole('Superadmin'))
-                                    <li><hr class="dropdown-divider my-1"></li>
-                                    <li>
-                                        <a class="dropdown-item d-flex align-items-center gap-2 text-primary" href="{{ route('berita.edit',$d->id_post) }}">
-                                            <i class="ti ti-pencil fs-5"></i> Edit Berita
-                                        </a>
-                                    </li>
                                     <li>
                                         <a class="dropdown-item d-flex align-items-center gap-2 text-danger hapus" data-id="{{ $d->id_post }}" href="javascript:void(0)">
                                             <i class="ti ti-trash fs-5"></i> Hapus Berita

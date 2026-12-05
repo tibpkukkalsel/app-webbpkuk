@@ -139,17 +139,27 @@ class Edit extends Component
             return false;
         }
 
+        $isSuperadmin = auth()->user()->hasRole('Superadmin');
+        $wasPublished = $this->postId && (int) \App\Models\Post::where('id_post', $this->postId)->value('status') === 2;
+
+        $payload = [
+            'judul'=>$this->judul,
+            'thumbnail'=>$this->thumbnail,
+            'isi'=>$this->isi,
+            'ringkasan'=>$this->ringkasan,
+            'jenis'=>'Info dan Tips',
+            'id_kategori'=>$this->id_kategori
+        ];
+
+        if ($wasPublished && !$isSuperadmin) {
+            $payload['status'] = 0;
+            $this->status = '0';
+        }
+
         $post=$this->postService
             ->saveDraft(
                 $this->postId,
-                [
-                    'judul'=>$this->judul,
-                    'thumbnail'=>$this->thumbnail,
-                    'isi'=>$this->isi,
-                    'ringkasan'=>$this->ringkasan,
-                    'jenis'=>'Info dan Tips',
-                    'id_kategori'=>$this->id_kategori
-                ]
+                $payload
             );
 
         $this->postId=$post->id_post;
@@ -179,6 +189,9 @@ class Edit extends Component
             return;
         }
 
+        $isSuperadmin = auth()->user()->hasRole('Superadmin');
+        $wasPublished = $this->postId && (int) \App\Models\Post::where('id_post', $this->postId)->value('status') === 2;
+
         $this->validateData();
 
         if(!$this->saveDraft()){
@@ -192,16 +205,24 @@ class Edit extends Component
             return;
         }
 
+        $targetStatus = $this->status;
+        if (!$isSuperadmin && ($wasPublished || (string) $targetStatus === '2')) {
+            $targetStatus = '0';
+            $this->status = '0';
+        }
+
         $this->postService
             ->publish(
                 $this->postId,
-                $this->status
+                $targetStatus
             );
 
         $this->dispatch('swal',
             icon:'success',
             title:'Berhasil',
-            text:'Perubahan berhasil disimpan.'
+            text: ($wasPublished && !$isSuperadmin)
+                ? 'Perubahan berhasil disimpan. Status info & tips dikembalikan ke Draft.'
+                : 'Perubahan berhasil disimpan.'
         );
     }
 
