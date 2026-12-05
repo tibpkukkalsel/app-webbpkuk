@@ -52,6 +52,50 @@
         </div>
         <div class="mb-3">
             <label class="form-label">Foto Pegawai</label>
+
+            @if ($foto)
+                <div class="d-flex align-items-center justify-content-between gap-3 p-2 mb-2 border rounded bg-light">
+                    <div class="d-flex align-items-center gap-2">
+                        @if (method_exists($foto, 'isPreviewable') && $foto->isPreviewable())
+                            <img src="{{ $foto->temporaryUrl() }}" alt="Preview Foto Baru"
+                                class="rounded border" width="60" height="60" style="object-fit: cover;">
+                        @endif
+                        <small class="text-success fw-semibold d-block">Foto baru siap disimpan</small>
+                    </div>
+                    @if ($fotoLama)
+                        <button type="button" wire:click="tandaiHapusFoto"
+                            class="btn btn-sm bg-danger-subtle text-danger flex-shrink-0">
+                            <i class="ti ti-trash me-1"></i> Hapus Foto
+                        </button>
+                    @endif
+                </div>
+            @elseif ($fotoLama && !$hapusFoto)
+                <div class="d-flex align-items-center justify-content-between gap-3 p-2 mb-2 border rounded bg-light">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="{{ asset('storage/pegawai/' . $fotoLama) }}" alt="Foto Pegawai Saat Ini"
+                            class="rounded border" width="60" height="60" style="object-fit: cover;">
+                        <div>
+                            <small class="text-dark fw-semibold d-block">Foto saat ini</small>
+                            <small class="text-muted">Pilih file di bawah untuk mengganti</small>
+                        </div>
+                    </div>
+                    <button type="button" wire:click="tandaiHapusFoto"
+                        class="btn btn-sm bg-danger-subtle text-danger flex-shrink-0">
+                        <i class="ti ti-trash me-1"></i> Hapus Foto
+                    </button>
+                </div>
+            @elseif ($hapusFoto && $fotoLama)
+                <div class="d-flex align-items-center justify-content-between gap-2 p-2 mb-2 border border-danger-subtle rounded bg-danger-subtle">
+                    <small class="text-danger fw-semibold mb-0">
+                        <i class="ti ti-alert-circle me-1"></i> Foto akan dihapus saat klik Simpan.
+                    </small>
+                    <button type="button" wire:click="batalHapusFoto"
+                        class="btn btn-sm btn-light border text-dark flex-shrink-0">
+                        Batalkan
+                    </button>
+                </div>
+            @endif
+
             <input type="file" class="form-control" wire:model="foto" accept="image/*">
             @error('foto')
                 <small class="text-danger">{{ $message }}</small>

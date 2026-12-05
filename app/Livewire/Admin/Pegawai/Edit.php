@@ -20,6 +20,7 @@ class Edit extends Component
     public $jenis = '1';
     public $foto;
     public $fotoLama;
+    public bool $hapusFoto = false;
     public $id_jabatan;
     public $id_seksi;
     public $status = 1;
@@ -37,10 +38,29 @@ class Edit extends Component
         $this->jenis = (string)($data->jenis ?? '1');
         $this->fotoLama = $data->foto;
         $this->foto = null;
+        $this->hapusFoto = false;
         $this->id_jabatan = $data->id_jabatan;
         $this->id_seksi = $data->id_seksi;
         $this->status = $data->status;
         $this->resetErrorBag();
+    }
+
+    public function updatedFoto()
+    {
+        if ($this->foto) {
+            $this->hapusFoto = false;
+        }
+    }
+
+    public function tandaiHapusFoto()
+    {
+        $this->foto = null;
+        $this->hapusFoto = true;
+    }
+
+    public function batalHapusFoto()
+    {
+        $this->hapusFoto = false;
     }
 
     public function update()
@@ -63,6 +83,11 @@ class Edit extends Component
             $filename = time() . '_' . uniqid() . '.' . $this->foto->getClientOriginalExtension();
             $this->foto->storeAs('pegawai', $filename, 'public');
             $fotoPath = $filename;
+        } elseif ($this->hapusFoto) {
+            if ($this->fotoLama && Storage::disk('public')->exists('pegawai/' . $this->fotoLama)) {
+                Storage::disk('public')->delete('pegawai/' . $this->fotoLama);
+            }
+            $fotoPath = null;
         }
 
         Pegawai::findOrFail($this->id_pegawai)->update([
@@ -84,6 +109,13 @@ class Edit extends Component
                     Storage::disk('public')->copy('pegawai/' . $fotoPath, 'user/' . $fotoPath);
                 }
                 $linkedUser->update(['foto' => $fotoPath]);
+            });
+        } elseif ($this->hapusFoto) {
+            User::where('id_pegawai', $this->id_pegawai)->each(function ($linkedUser) {
+                if ($linkedUser->foto && Storage::disk('public')->exists('user/' . $linkedUser->foto)) {
+                    Storage::disk('public')->delete('user/' . $linkedUser->foto);
+                }
+                $linkedUser->update(['foto' => null]);
             });
         }
 
