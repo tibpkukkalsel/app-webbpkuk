@@ -116,6 +116,12 @@ class InformasiController extends Controller
      */
     public function previewDraft($slug)
     {
+        $user = auth()->user();
+
+        if (!$user || !$user->can('post.konfig')) {
+            abort(404);
+        }
+
         $post = Post::with(['kategori', 'user', 'galeri', 'hashtags'])
             ->where(function ($q) use ($slug) {
                 $q->where('slug', $slug)
@@ -123,9 +129,8 @@ class InformasiController extends Controller
             })
             ->firstOrFail();
 
-        $user = auth()->user();
-        if ((int) $post->status !== 2 && !$user?->hasRole('Superadmin') && (int) $post->id_user !== (int) $user?->id) {
-            abort(403, 'Anda tidak memiliki akses pratinjau untuk postingan ini.');
+        if ((int) $post->status !== 2 && !$user->hasRole('Superadmin') && (int) $post->id_user !== (int) $user->id) {
+            abort(404);
         }
 
         return $this->renderDetail($post, (int) $post->status !== 2);
