@@ -141,28 +141,6 @@
         .table-responsive .dropdown-menu {
             z-index: 1080 !important;
         }
-        /* Pin kolom Aksi/Detail di sebelah kanan agar selalu terlihat tanpa scroll mencari tombol */
-        .datatables .table-responsive > table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button),
-        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) {
-            border-collapse: separate;
-            border-spacing: 0;
-        }
-        .datatables .table-responsive > table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) thead th:last-child,
-        .datatables .table-responsive > table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tbody td:last-child,
-        .datatables .table-responsive > table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tfoot th:last-child,
-        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) thead th:last-child,
-        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tbody td:last-child,
-        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-bordered:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tfoot th:last-child {
-            position: sticky;
-            right: 0;
-            z-index: 4;
-            background-color: #ffffff;
-            box-shadow: -4px 0 10px rgba(15, 23, 42, 0.06);
-        }
-        .datatables .table-responsive > table.table-striped:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tbody tr:nth-of-type(odd) > td:last-child,
-        .datatables .table-responsive:has(> .dataTables_wrapper) table.table-striped:not(.table-sm):has(td:last-child .dropdown, td:last-child .edit, td:last-child .hapus, td:last-child button) tbody tr:nth-of-type(odd) > td:last-child {
-            background-color: #eaeff4;
-        }
     </style>
     @stack('styles')
 </head>
