@@ -6010,14 +6010,14 @@ a.maps-card:hover .maps-address,
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 32px 24px;
+    gap: 28px 18px;
 }
 
 .pegawai-card-item {
-    flex: 0 0 calc(25% - 18px);
-    width: calc(25% - 18px);
-    min-width: 250px;
-    max-width: 300px;
+    flex: 0 0 calc(20% - 14.4px);
+    width: calc(20% - 14.4px);
+    min-width: 0;
+    max-width: 240px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -6046,17 +6046,17 @@ a.maps-card:hover .maps-address,
     top: 0;
     left: 0;
     width: 100%;
-    padding: 12px 14px;
+    padding: 10px 11px;
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
     z-index: 4;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .pegawai-header-emblem {
-    width: 32px;
-    height: 38px;
+    width: 26px;
+    height: 32px;
     object-fit: contain;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
 }
@@ -6068,16 +6068,16 @@ a.maps-card:hover .maps-address,
 }
 
 .pegawai-header-text h6 {
-    font-size: 0.65rem;
+    font-size: 0.58rem;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     margin: 0;
     line-height: 1.2;
     text-transform: uppercase;
 }
 
 .pegawai-header-text p {
-    font-size: 0.58rem;
+    font-size: 0.52rem;
     font-weight: 700;
     margin: 2px 0 0 0;
     opacity: 0.9;
@@ -6120,7 +6120,7 @@ a.maps-card:hover .maps-address,
     bottom: 0;
     left: 0;
     width: 100%;
-    padding: 16px 14px 14px 14px;
+    padding: 13px 11px 11px 11px;
     z-index: 4;
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.92) 60%, rgba(2, 132, 199, 0.95) 100%);
     clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
@@ -6129,37 +6129,37 @@ a.maps-card:hover .maps-address,
 
 .pegawai-banner-name {
     color: #ffffff;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 800;
-    margin: 0 0 3px 0;
-    line-height: 1.25;
+    margin: 0 0 2px 0;
+    line-height: 1.22;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.25px;
     text-shadow: 0 1px 2px rgba(0,0,0,0.5);
     border-bottom: 2px solid rgba(255, 255, 255, 0.4);
-    padding-bottom: 3px;
+    padding-bottom: 2px;
     display: inline-block;
 }
 
 .pegawai-banner-title {
     color: rgba(255, 255, 255, 0.92);
-    font-size: 0.68rem;
+    font-size: 0.62rem;
     font-weight: 600;
     margin: 0;
     line-height: 1.2;
 }
 
 .pegawai-card-info-external {
-    margin-top: 14px;
+    margin-top: 10px;
     width: 100%;
 }
 
 .pegawai-external-name {
     color: #1e3a8a;
-    font-size: 1.05rem;
+    font-size: 0.94rem;
     font-weight: 700;
-    margin: 0 0 4px 0;
-    line-height: 1.35;
+    margin: 0 0 3px 0;
+    line-height: 1.32;
     transition: color 0.2s ease;
 }
 
@@ -6169,7 +6169,7 @@ a.maps-card:hover .maps-address,
 
 .pegawai-external-title {
     color: #475569;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-weight: 600;
     margin: 0;
     line-height: 1.3;
@@ -6363,17 +6363,19 @@ a.maps-card:hover .maps-address,
     }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1100px) {
     .pegawai-card-item {
-        flex: 0 0 calc(33.333% - 16px);
-        width: calc(33.333% - 16px);
+        flex: 0 0 calc(33.333% - 12px);
+        width: calc(33.333% - 12px);
+        max-width: 260px;
     }
 }
 
 @media (max-width: 840px) {
     .pegawai-card-item {
-        flex: 0 0 calc(50% - 12px);
-        width: calc(50% - 12px);
+        flex: 0 0 calc(50% - 9px);
+        width: calc(50% - 9px);
+        max-width: 260px;
     }
 }
 
@@ -6381,7 +6383,7 @@ a.maps-card:hover .maps-address,
     .pegawai-card-item {
         flex: 0 0 100%;
         width: 100%;
-        max-width: 300px;
+        max-width: 280px;
     }
 }
 
