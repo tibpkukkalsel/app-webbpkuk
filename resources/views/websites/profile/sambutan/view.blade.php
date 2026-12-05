@@ -153,18 +153,6 @@
                                                 @endforeach
                                             </div>
 
-                                            <!-- Blok Pengesahan & Tanda Tangan -->
-                                            <div class="sambutan-closing-block">
-                                                <div class="closing-sign-box">
-                                                    <p class="closing-location">Banjarbaru, WITA</p>
-                                                    <p class="closing-role">{{ $s->jabatan }}</p>
-                                                    <div class="closing-space-seal">
-                                                        <div class="seal-line"></div>
-                                                    </div>
-                                                    <p class="closing-name">{{ $s->nama_pejabat }}</p>
-                                                </div>
-                                            </div>
-
                                         </div>
 
                                     </div>
@@ -390,55 +378,6 @@
             color: #1e293b;
         }
 
-        /* Closing / Signature Block */
-        .sambutan-closing-block {
-            margin-top: 40px;
-            padding-top: 24px;
-            border-top: 1px dashed #e2e8f0;
-            display: flex;
-            justify-content: flex-end;
-        }
-        .closing-sign-box {
-            text-align: center;
-            min-width: 280px;
-        }
-        .closing-location {
-            font-size: 0.85rem;
-            color: #64748b;
-            margin-bottom: 4px;
-        }
-        .closing-role {
-            font-size: 0.85rem;
-            color: #475569;
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-        .closing-space-seal {
-            height: 60px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
-        .seal-line {
-            width: 140px;
-            height: 1px;
-            background: #cbd5e1;
-        }
-        .closing-name {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 2px;
-            text-decoration: underline;
-        }
-        .closing-nip {
-            font-size: 0.78rem;
-            color: #64748b;
-            font-family: 'JetBrains Mono', monospace, sans-serif;
-            margin: 0;
-        }
-
         /* Responsive */
         @media (max-width: 991px) {
             .sambutan-editorial-grid {
@@ -455,9 +394,6 @@
             }
             .sambutan-main-title {
                 font-size: 1.3rem;
-            }
-            .sambutan-closing-block {
-                justify-content: center;
             }
         }
 
