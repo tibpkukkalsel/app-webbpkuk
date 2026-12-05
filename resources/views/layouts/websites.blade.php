@@ -55,6 +55,13 @@
             $metaTitle = 'Balai Pelatihan Koperasi dan Usaha Kecil (Balatkop-UK) Prov. Kalsel';
         }
 
+        $defaultShareImage = file_exists(public_path('images/og-beranda.jpg'))
+            ? asset('images/og-beranda.jpg') . '?v=' . filemtime(public_path('images/og-beranda.jpg'))
+            : $defaultLogo;
+
+        $yieldOgImage = trim($__env->yieldContent('og_image'));
+        $isDefaultShareImage = false;
+
         // Dynamic Meta Description & Image
         if (isset($post)) {
             $rawSummary = !empty(trim($post->ringkasan ?? ''))
@@ -71,14 +78,17 @@
             } elseif ($post->galeri && $post->galeri->first()?->gambar) {
                 $metaImage = asset('storage/post/galeri/' . $post->galeri->first()->gambar);
             } else {
-                $metaImage = $defaultLogo;
+                $metaImage = $defaultShareImage;
+                $isDefaultShareImage = file_exists(public_path('images/og-beranda.jpg'));
             }
         } elseif (isset($agenda)) {
             $metaDesc = Str::limit(strip_tags($agenda->deskripsi ?? $agenda->nama), 150);
-            $metaImage = $defaultLogo;
+            $metaImage = !empty($yieldOgImage) ? $yieldOgImage : $defaultShareImage;
+            $isDefaultShareImage = empty($yieldOgImage) && file_exists(public_path('images/og-beranda.jpg'));
         } else {
             $metaDesc = $defaultDesc;
-            $metaImage = $defaultLogo;
+            $metaImage = !empty($yieldOgImage) ? $yieldOgImage : $defaultShareImage;
+            $isDefaultShareImage = empty($yieldOgImage) && file_exists(public_path('images/og-beranda.jpg'));
         }
     @endphp
 
@@ -223,6 +233,12 @@
     @if ($metaImage)
         <meta property="og:image" content="{{ $metaImage }}">
         <meta property="og:image:secure_url" content="{{ $metaImage }}">
+        @if ($isDefaultShareImage)
+            <meta property="og:image:type" content="image/jpeg">
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+        @endif
+        <meta property="og:image:alt" content="{{ $metaTitle }}">
     @endif
     <meta property="og:site_name" content="{{ $siteName }}">
     @if (isset($post) && $post->created_at)
