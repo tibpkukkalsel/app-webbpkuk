@@ -104,7 +104,7 @@ class Table extends Component
         $today = now()->timezone('Asia/Makassar')->toDateString();
 
         $totalToday = AdminActivityLog::whereDate('created_at', $today)->count();
-        $kontenCount = AdminActivityLog::whereIn('module', ['Berita', 'Artikel', 'Info & Tips', 'Informasi', 'Agenda', 'Video'])->count();
+        $kontenCount = AdminActivityLog::whereIn('module', ['Berita', 'Artikel', 'Info & Tips', 'Informasi', 'Agenda', 'Foto', 'Item Foto', 'Video'])->count();
         $fasilitasCount = AdminActivityLog::whereIn('module', ['Sewa Fasilitas', 'Katalog Fasilitas', 'Tarif Fasilitas', 'Foto Fasilitas', 'Halaman Fasilitas'])->count();
         $helpdeskCount = AdminActivityLog::where('module', 'Helpdesk')->count();
         $produkUmkmCount = AdminActivityLog::where('module', 'Produk UMKM')->count();

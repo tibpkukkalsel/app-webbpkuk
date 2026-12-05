@@ -41,6 +41,8 @@ class AppServiceProvider extends ServiceProvider
         $auditedModels = [
             \App\Models\Post::class,
             \App\Models\PostGaleri::class,
+            \App\Models\Foto::class,
+            \App\Models\FotoItem::class,
             \App\Models\Agenda::class,
             \App\Models\Video::class,
             \App\Models\FasilitasPemesan::class,

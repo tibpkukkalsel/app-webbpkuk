@@ -43,8 +43,12 @@ class AdminAuditObserver
             $description = "Membalas pesan helpdesk kepada {$label} dengan subjek \"{$model->subjek_balasan}\".";
         } elseif ($model instanceof \App\Models\FasilitasPemesan) {
             $description = "Membuat data permohonan sewa fasilitas {$label} (Status: {$model->status}).";
-        } elseif ($model instanceof \App\Models\Post) {
-            $statusText = ((int) $model->status === 2) ? 'Publish' : 'Draft';
+        } elseif ($model instanceof \App\Models\Post || $model instanceof \App\Models\Foto || $model instanceof \App\Models\Video) {
+            $statusText = match ((int) $model->status) {
+                2 => 'Publish',
+                1 => 'Kirim',
+                default => 'Draft',
+            };
             $description = "Membuat {$module} baru \"{$label}\" dengan status {$statusText}.";
         } elseif ($model instanceof \App\Models\ProdukUmkm) {
             $statusText = ((int) $model->status === 1) ? 'Aktif' : 'Nonaktif';
@@ -135,13 +139,14 @@ class AdminAuditObserver
         array $oldValues,
         array $newValues
     ): array {
-        // Khusus Post (Berita, Artikel, Info & Tips)
-        if ($model instanceof \App\Models\Post) {
+        // Khusus Post, Foto, dan Video
+        if ($model instanceof \App\Models\Post || $model instanceof \App\Models\Foto || $model instanceof \App\Models\Video) {
             if (array_key_exists('status', $newValues) && count($newValues) === 1) {
-                if ((int) $newValues['status'] === 2) {
-                    return ['Publish', "Mempublikasikan {$module} \"{$label}\"."];
-                }
-                return ['Draft', "Mengubah {$module} \"{$label}\" kembali menjadi Draft."];
+                return match ((int) $newValues['status']) {
+                    2 => ['Publish', "Mempublikasikan {$module} \"{$label}\"."],
+                    1 => ['Kirim', "Mengirim {$module} \"{$label}\" untuk persetujuan."],
+                    default => ['Draft', "Mengubah {$module} \"{$label}\" kembali menjadi Draft."],
+                };
             }
             return ['Edit', "Mengedit {$module} \"{$label}\"."];
         }
@@ -197,6 +202,13 @@ class AdminAuditObserver
                 $model->judul,
             ],
             $model instanceof \App\Models\PostGaleri => ['Galeri Post', 'Foto #' . $model->id_post],
+            $model instanceof \App\Models\Foto => ['Foto', $model->judul],
+            $model instanceof \App\Models\FotoItem => [
+                'Item Foto',
+                $model->foto?->judul
+                    ? ($model->foto->judul . ' (Item #' . $model->id_foto_item . ')')
+                    : ('Foto #' . $model->id_foto),
+            ],
             $model instanceof \App\Models\Agenda => ['Agenda', $model->nama],
             $model instanceof \App\Models\Video => ['Video', $model->judul],
             $model instanceof \App\Models\FasilitasPemesan => [
