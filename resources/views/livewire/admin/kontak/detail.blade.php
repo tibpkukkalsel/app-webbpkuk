@@ -154,10 +154,6 @@
                                         </button>
                                     </div>
 
-                                    <small class="text-muted d-block mt-2">
-                                        <strong>Cara Kirim Manual (Anti-Spam):</strong> Klik <em>Salin Tampilan Web</em> &rarr; klik <em>Buka Gmail</em> &rarr; tekan <code>Ctrl+V</code> di badan email Gmail &rarr; klik Send, lalu klik <em>Tandai Terkirim Manual</em>.
-                                    </small>
-
                                     {{-- Collapsible Preview & HTML Source for Clipboard Copy --}}
                                     <div class="collapse mt-3" id="preview-email-{{ $item->id }}">
                                         <div id="email-template-copy-{{ $item->id }}" class="border rounded bg-white p-2">
@@ -198,8 +194,7 @@
                         @enderror
                     </div>
 
-                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <small class="text-muted">Simpan balasan terlebih dahulu untuk memilih kirim langsung (SMTP) atau kirim manual via Gmail.</small>
+                    <div class="d-flex justify-content-end align-items-center gap-2">
                         <button type="submit" class="btn btn-primary" wire:loading.attr="disabled" wire:target="saveReply">
                             <span wire:loading.remove wire:target="saveReply">
                                 <i class="ti ti-device-floppy me-1"></i> Simpan Balasan
@@ -274,8 +269,8 @@
                 icon: copied ? 'success' : 'warning',
                 title: copied ? 'Tampilan Email Disalin!' : 'Gagal Menyalin Otomatis',
                 text: copied
-                    ? 'Buka Gmail Compose lalu tekan Ctrl+V di kolom pesan email.'
-                    : 'Silakan buka Pratinjau Desain lalu salin secara manual.',
+                    ? 'Tampilan email berhasil disalin ke clipboard.'
+                    : 'Gagal menyalin tampilan email.',
                 timer: copied ? 3200 : undefined,
                 showConfirmButton: !copied
             });

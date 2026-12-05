@@ -87,12 +87,12 @@ class Detail extends Component
         $this->latestSavedBalasanId = $balasan->id;
         $this->loadKontak($this->kontak->id);
 
-        session()->flash('success', 'Balasan berhasil disimpan. Silakan pilih Kirim Langsung atau Salin Tampilan Email untuk kirim manual.');
+        session()->flash('success', 'Balasan berhasil disimpan.');
         $this->dispatch('kontak-refresh');
         $this->dispatch('swal',
             icon: 'success',
             title: 'Balasan Disimpan!',
-            text: 'Pilih "Kirim Langsung" atau gunakan "Salin Tampilan Web + Buka Gmail" di kartu balasan.'
+            text: 'Balasan berhasil disimpan.'
         );
     }
 
@@ -132,7 +132,7 @@ class Detail extends Component
             $this->dispatch('swal',
                 icon: 'error',
                 title: 'Pengiriman Gagal',
-                text: 'Pengiriman SMTP gagal (' . $e->getMessage() . '). Anda dapat menggunakan opsi Salin Tampilan Web untuk kirim manual via Gmail.'
+                text: 'Terjadi kesalahan saat pengiriman email: ' . $e->getMessage()
             );
         } finally {
             $this->isSending = false;
