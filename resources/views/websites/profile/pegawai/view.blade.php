@@ -73,14 +73,6 @@
                         <div class="pegawai-toolbar">
                             <div class="pegawai-toolbar-title">
                                 <h2 class="profile-content-heading pegawai-heading">DATA PEGAWAI</h2>
-                                @if ($selectedSeksi)
-                                    <span class="wp-filter-current-tag">
-                                        {{ $selectedSeksi->seksi }}
-                                        <a href="{{ url('/profil/pegawai') }}" class="wp-filter-clear" title="Tampilkan Semua">
-                                            <i class="fa-solid fa-xmark"></i>
-                                        </a>
-                                    </span>
-                                @endif
                             </div>
 
                             <div class="pegawai-combobox-group">
