@@ -94,12 +94,12 @@
 
                 <!-- Feature Quick Action Cards (3 Column) -->
                 <div class="action-cards-grid">
-                    <!-- Blue Card: Sewa Fasilitas -->
-                    <a href="{{ url('/layanan/pemanfaatan-fasilitas') }}" class="action-card card-blue">
+                    <!-- Blue Card: Jadwal Pelatihan -->
+                    <a href="{{ url('/agenda') }}" class="action-card card-blue">
                         <div class="card-icon-box">
-                            <i class="fa-solid fa-building-user"></i>
+                            <i class="fa-regular fa-calendar-days"></i>
                         </div>
-                        <span class="card-text">SEWA FASILITAS</span>
+                        <span class="card-text">JADWAL PELATIHAN</span>
                     </a>
 
                     <!-- Green Card: Layanan Kemasan -->
@@ -123,100 +123,6 @@
 
             </div>
         </main>
-    </div>
-
-    <!-- MODAL LAYANAN LAINNYA DIALOG -->
-    <div class="layanan-modal-overlay" id="layananLainnyaModal" aria-hidden="true">
-        <div class="layanan-modal-backdrop" id="layananModalBackdrop"></div>
-        <div class="layanan-modal-dialog">
-            <div class="layanan-modal-content">
-                <!-- Modal Header -->
-                <div class="layanan-modal-header">
-                    <div class="modal-header-title">
-                        <div>
-                            <h3 class="modal-main-heading">Portal Layanan Balai Pelatihan Koperasi dan Usaha Kecil Provinsi
-                                Kalimantan Selatan</h3>
-                        </div>
-                    </div>
-                    <button type="button" class="layanan-modal-close" id="layananModalClose" aria-label="Tutup">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
-                <!-- Modal Body: Services Grid (2 Columns) -->
-                <div class="layanan-modal-body">
-                    <div class="layanan-grid-container">
-
-                        <!-- Item 1: Layanan Kemasan -->
-                        <a href="https://pusatlayanankemasankalsel.com/" target="_blank" rel="noopener noreferrer"
-                            class="layanan-item-card">
-                            <div class="layanan-item-icon-box">
-                                <i class="fa-solid fa-box-open"></i>
-                            </div>
-                            <div class="layanan-item-info">
-                                <h4 class="layanan-item-title">
-                                    Layanan Kemasan <i
-                                        class="fa-solid fa-arrow-up-right-from-square external-link-icon"></i>
-                                </h4>
-                                <p class="layanan-item-desc">Pusat desain & konsultasi rumah kemasan UMKM Kalsel.</p>
-                            </div>
-                            <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
-                        </a>
-
-                        <!-- Item 2: Identifikasi Kebutuhan Pelatihan -->
-                        <a href="{{ url('/layanan/identifikasi-kebutuhan-diklat') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box">
-                                <i class="fa-solid fa-clipboard-list"></i>
-                            </div>
-                            <div class="layanan-item-info">
-                                <h4 class="layanan-item-title">Identifikasi Kebutuhan Pelatihan</h4>
-                                <p class="layanan-item-desc">Formulir usulan dan survei kebutuhan pelatihan.</p>
-                            </div>
-                            <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
-                        </a>
-
-                        <!-- Item 3: Sertifikat Elektronik -->
-                        <a href="{{ url('/layanan/sertifikat-elektronik') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box">
-                                <i class="fa-solid fa-certificate"></i>
-                            </div>
-                            <div class="layanan-item-info">
-                                <h4 class="layanan-item-title">Sertifikat Elektronik</h4>
-                                <p class="layanan-item-desc">Verifikasi keabsahan & download e-sertifikat alumni pelatihan.
-                                </p>
-                            </div>
-                            <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
-                        </a>
-
-                        <!-- Item 4: Survei Kepuasan Diklat -->
-                        <a href="{{ url('/layanan/survei-kepuasan-diklat') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box">
-                                <i class="fa-solid fa-square-poll-vertical"></i>
-                            </div>
-                            <div class="layanan-item-info">
-                                <h4 class="layanan-item-title">Survei Kepuasan Diklat</h4>
-                                <p class="layanan-item-desc">Kuesioner evaluasi dan penilaian mutu penyelenggaraan
-                                    pelatihan.</p>
-                            </div>
-                            <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
-                        </a>
-
-                        <!-- Item 5: Sewa Fasilitas -->
-                        <a href="{{ url('/layanan/pemanfaatan-fasilitas') }}" class="layanan-item-card">
-                            <div class="layanan-item-icon-box">
-                                <i class="fa-solid fa-building-user"></i>
-                            </div>
-                            <div class="layanan-item-info">
-                                <h4 class="layanan-item-title">Sewa Fasilitas</h4>
-                                <p class="layanan-item-desc">Sewa gedung aula, kelas dan asrama.</p>
-                            </div>
-                            <i class="fa-solid fa-chevron-right layanan-arrow-icon"></i>
-                        </a>
-
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- Sasirangan Pattern Slider Section Below Hero -->
@@ -803,15 +709,15 @@
                     @if ($textagenda = $tagline->firstWhere('nama', 'Kalimat Agenda'))
                         <span class="agenda-sub-tagline">{{ strtoupper($textagenda->keterangan_1) }}</span>
                     @endif
-                    <h2 class="agenda-main-title">Agenda Kegiatan</h2>
+                    <h2 class="agenda-main-title">Jadwal Pelatihan</h2>
                 </div>
 
-                <!-- Nav Arrows for Agenda Carousel -->
+                <!-- Nav Arrows for Jadwal Pelatihan Carousel -->
                 <div class="agenda-nav-arrows">
-                    <button class="agenda-arrow agenda-prev" id="agendaPrevBtn" aria-label="Agenda Sebelumnya">
+                    <button class="agenda-arrow agenda-prev" id="agendaPrevBtn" aria-label="Jadwal Sebelumnya">
                         <i class="fa-solid fa-chevron-left"></i>
                     </button>
-                    <button class="agenda-arrow agenda-next" id="agendaNextBtn" aria-label="Agenda Selanjutnya">
+                    <button class="agenda-arrow agenda-next" id="agendaNextBtn" aria-label="Jadwal Selanjutnya">
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
                 </div>
@@ -930,7 +836,7 @@
                     @empty
                         <div class="agenda-card" style="width: 100%;">
                             <div class="agenda-body" style="text-align: center; padding: 20px;">
-                                <p style="color: #64748b; margin: 0;">Belum ada agenda kegiatan.</p>
+                                <p style="color: #64748b; margin: 0;">Belum ada jadwal pelatihan.</p>
                             </div>
                         </div>
                     @endforelse
@@ -940,7 +846,7 @@
 
             <!-- Bottom Action Button -->
             <div class="more-agenda-btn-wrap">
-                <a href="{{ url('/agenda') }}" class="btn-outline-blue">AGENDA LAINNYA</a>
+                <a href="{{ url('/agenda') }}" class="btn-outline-blue">JADWAL PELATIHAN LAINNYA</a>
             </div>
 
         </div>
@@ -1078,9 +984,9 @@
                         <span class="agenda-custom-badge" id="agendaModalStatusBadge">Belum Dimulai</span>
                     </div>
 
-                    <!-- Judul Agenda di Atas Berwarna Biru -->
+                    <!-- Judul Jadwal di Atas Berwarna Biru -->
                     <div class="agenda-field-block">
-                        <h3 class="agenda-val-title" id="agendaModalTitle">Judul Agenda Kegiatan</h3>
+                        <h3 class="agenda-val-title" id="agendaModalTitle">Judul Jadwal Pelatihan</h3>
                     </div>
 
                     <!-- Mulai (Date & Time) -->
@@ -1169,7 +1075,7 @@
         function openAgendaModalFromCard(cardEl) {
             if (!cardEl) return;
 
-            const title = cardEl.getAttribute('data-title') || 'Agenda Kegiatan';
+            const title = cardEl.getAttribute('data-title') || 'Jadwal Pelatihan';
             const statusText = cardEl.getAttribute('data-status-text') || 'Belum Dimulai';
             const statusClass = cardEl.getAttribute('data-status-class') || 'status-upcoming-badge';
             const date = cardEl.getAttribute('data-date-short') || cardEl.getAttribute('data-date') || '-';
@@ -1264,7 +1170,7 @@
                 fbBtn.addEventListener('click', function() {
                     const item = window._currentAgenda || {};
                     const url = item.url || (window.location.origin + '/agenda');
-                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const title = item.title || 'Jadwal Pelatihan Balatkop-UK Prov. Kalsel';
                     const fbUrl =
                         `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(title + ' - Balatkop-UK Prov. Kalsel')}`;
                     window.open(fbUrl, '_blank', 'width=620,height=520,scrollbars=yes,resizable=yes');
@@ -1275,7 +1181,7 @@
             if (waBtn) {
                 waBtn.addEventListener('click', function() {
                     const item = window._currentAgenda || {};
-                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const title = item.title || 'Jadwal Pelatihan Balatkop-UK Prov. Kalsel';
                     const date = item.date || '';
                     const time = item.time || '';
                     const loc = item.location || '';
@@ -1285,7 +1191,7 @@
                     if (date && date !== '-') msg += `📅 *Tanggal:* ${date}\n`;
                     if (time) msg += `⏰ *Waktu:* ${time}\n`;
                     if (loc) msg += `📍 *Tempat:* ${loc}\n`;
-                    msg += `\nInformasi Agenda Balatkop-UK Prov. Kalsel:\n${url}`;
+                    msg += `\nInformasi Jadwal Pelatihan Balatkop-UK Prov. Kalsel:\n${url}`;
 
                     const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
                     window.open(waUrl, '_blank');
@@ -1296,7 +1202,7 @@
             if (igBtn) {
                 igBtn.addEventListener('click', function() {
                     const item = window._currentAgenda || {};
-                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const title = item.title || 'Jadwal Pelatihan Balatkop-UK Prov. Kalsel';
                     const date = item.date || '';
                     const time = item.time || '';
                     const loc = item.location || '';
@@ -1318,7 +1224,7 @@
                         if (navigator.clipboard) {
                             navigator.clipboard.writeText(copyText).then(() => {
                                 showAgendaToast(
-                                    'Informasi & link agenda disalin! Membuka Instagram...');
+                                    'Informasi & link jadwal pelatihan disalin! Membuka Instagram...');
                                 setTimeout(() => {
                                     window.open('https://www.instagram.com/', '_blank');
                                 }, 800);
@@ -1331,35 +1237,6 @@
                     }
                 });
             }
-
-            const openLayananBtn = document.getElementById('openLayananLainnyaBtn');
-            const layananModal = document.getElementById('layananLainnyaModal');
-            const layananBackdrop = document.getElementById('layananModalBackdrop');
-            const layananClose = document.getElementById('layananModalClose');
-
-            function openLayananModal() {
-                if (layananModal) {
-                    layananModal.classList.add('is-active');
-                    document.body.style.overflow = 'hidden';
-                }
-            }
-
-            function closeLayananModal() {
-                if (layananModal) {
-                    layananModal.classList.remove('is-active');
-                    document.body.style.overflow = '';
-                }
-            }
-
-            if (openLayananBtn) openLayananBtn.addEventListener('click', openLayananModal);
-            if (layananBackdrop) layananBackdrop.addEventListener('click', closeLayananModal);
-            if (layananClose) layananClose.addEventListener('click', closeLayananModal);
-
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && layananModal && layananModal.classList.contains('is-active')) {
-                    closeLayananModal();
-                }
-            });
         });
     </script>
 @endpush

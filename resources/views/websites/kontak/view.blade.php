@@ -57,7 +57,8 @@
 
                     // Alamat & Google Maps Link
                     $alamatItem = $identitas?->firstWhere('nama', 'Alamat');
-                    $alamatText = $alamatItem?->keterangan ?? 'Jl. Ahmad Yani KM. 18.200 Kec. Liang Anggang Kota Banjarbaru';
+                    $alamatText =
+                        $alamatItem?->keterangan ?? 'Jl. Ahmad Yani KM. 18.200 Kec. Liang Anggang Kota Banjarbaru';
                     $mapsLink = $alamatItem?->link ?: 'https://maps.google.com/?q=' . urlencode($alamatText);
                 @endphp
 
@@ -65,7 +66,6 @@
 
                     <!-- LEFT COLUMN: OFFICE INFO -->
                     <div class="kt-info-column">
-                        <h2 class="kt-office-title">Kantor Balatkop-UK Kalimantan Selatan</h2>
 
                         <!-- 2x2 CONTACT ITEMS GRID (WHATSAPP, TELEPON, EMAIL, INSTAGRAM) -->
                         <div class="kt-office-items-grid">

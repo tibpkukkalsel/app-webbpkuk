@@ -1,20 +1,20 @@
-<!-- FLOATING ACCESSIBILITY DISABILITY WIDGET (PEMERINTAH / SPBE ACCESSIBILITY STANDARD) -->
+<!-- FLOATING ACCESSIBILITY WIDGET -->
 <div id="accessWidgetWrapper" class="access-widget-wrapper">
-    
-    <!-- Floating Trigger Button (Bottom-Left Pinned Minimalist Icon FAB) -->
-    <button type="button" id="accessWidgetToggleBtn" class="access-widget-trigger" aria-label="Buka Menu Aksesibilitas Disabilitas" title="Aksesibilitas Ramah Difabel & Lansia">
+
+    <!-- Floating Trigger Button -->
+    <button type="button" id="accessWidgetToggleBtn" class="access-widget-trigger" aria-label="Buka Menu Aksesibilitas" title="Fitur Aksesibilitas">
         <i class="fa-solid fa-universal-access access-icon-main"></i>
     </button>
 
-    <!-- Slide-out Drawer Panel -->
+    <!-- Accessibility Panel -->
     <div id="accessWidgetDrawer" class="access-widget-drawer" aria-hidden="true">
         <div class="access-drawer-header">
             <div class="access-drawer-title">
-                <i class="fa-solid fa-universal-access text-blue"></i>
-                <div>
-                    <h4 class="m-0 font-bold">Fitur Aksesibilitas</h4>
-                    <span class="text-xs text-muted">Ramah Difabel & Lansia</span>
-                </div>
+                <h4 class="m-0">Fitur Aksesibilitas</h4>
+                <button type="button" id="accessBtnReset" class="access-reset-btn" title="Reset Pengaturan" aria-label="Reset Pengaturan">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Reset</span>
+                </button>
             </div>
             <button type="button" id="accessWidgetCloseBtn" class="access-drawer-close" aria-label="Tutup">
                 <i class="fa-solid fa-xmark"></i>
@@ -22,19 +22,21 @@
         </div>
 
         <div class="access-drawer-body">
-            
+
             <!-- Feature 1: Text to Speech Audio Reader -->
             <div class="access-feature-group">
                 <div class="access-feature-label">
-                    <i class="fa-solid fa-volume-high text-blue"></i>
-                    <span>Pembaca Suara (Text-to-Speech)</span>
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>Pembaca Suara</span>
                 </div>
                 <div class="access-audio-controls">
                     <button type="button" id="accessBtnPlayAudio" class="access-audio-btn play-btn" title="Mulai Membaca Halaman Ini">
-                        <i class="fa-solid fa-play me-2"></i> <span>Baca Halaman</span>
+                        <i class="fa-solid fa-play"></i>
+                        <span>Baca Halaman</span>
                     </button>
                     <button type="button" id="accessBtnStopAudio" class="access-audio-btn stop-btn" title="Hentikan Pembacaan Suara" style="display: none;">
-                        <i class="fa-solid fa-square me-2"></i> <span>Hentikan</span>
+                        <i class="fa-solid fa-square"></i>
+                        <span>Hentikan</span>
                     </button>
                 </div>
                 <span id="accessAudioStatusText" class="access-status-subtext" style="display: none;">Membaca teks halaman...</span>
@@ -45,13 +47,13 @@
             <!-- Feature 2: Font Resizer -->
             <div class="access-feature-group">
                 <div class="access-feature-label">
-                    <i class="fa-solid fa-font text-blue"></i>
-                    <span>Ukuran Teks / Huruf</span>
+                    <i class="fa-solid fa-font"></i>
+                    <span>Ukuran Teks</span>
                 </div>
                 <div class="access-pills-row">
                     <button type="button" class="access-pill-btn active" data-font="normal">Normal</button>
                     <button type="button" class="access-pill-btn" data-font="lg">Besar (A+)</button>
-                    <button type="button" class="access-pill-btn" data-font="xl">Sangat Besar (A++)</button>
+                    <button type="button" class="access-pill-btn" data-font="xl">Sangat Besar</button>
                 </div>
             </div>
 
@@ -60,8 +62,8 @@
             <!-- Feature 3: Contrast & Color Filter -->
             <div class="access-feature-group">
                 <div class="access-feature-label">
-                    <i class="fa-solid fa-circle-half-stroke text-blue"></i>
-                    <span>Mode Tampilan & Warna</span>
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                    <span>Mode Tampilan &amp; Warna</span>
                 </div>
                 <div class="access-pills-row">
                     <button type="button" class="access-pill-btn active" data-color="normal">Standar</button>
@@ -75,8 +77,8 @@
             <!-- Feature 4: Dyslexia Friendly Font -->
             <div class="access-feature-group">
                 <div class="access-feature-label">
-                    <i class="fa-solid fa-book-open-reader text-blue"></i>
-                    <span>Huruf Ramah Disleksia</span>
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <span>Jenis Huruf</span>
                 </div>
                 <div class="access-pills-row">
                     <button type="button" class="access-pill-btn active" data-dyslexic="off">Standar</button>
@@ -89,8 +91,8 @@
             <!-- Feature 5: Highlight Links -->
             <div class="access-feature-group">
                 <div class="access-feature-label">
-                    <i class="fa-solid fa-link text-blue"></i>
-                    <span>Sorot Tautan / Link</span>
+                    <i class="fa-solid fa-link"></i>
+                    <span>Sorot Tautan</span>
                 </div>
                 <div class="access-pills-row">
                     <button type="button" class="access-pill-btn active" data-links="off">Standar</button>
@@ -99,91 +101,72 @@
             </div>
 
         </div>
-
-        <div class="access-drawer-footer">
-            <button type="button" id="accessBtnReset" class="access-reset-btn">
-                <i class="fa-solid fa-rotate-left me-1"></i> Reset Semua Pengaturan
-            </button>
-        </div>
     </div>
 </div>
 
-<!-- SCOPED CSS STYLES FOR ACCESSIBILITY WIDGET -->
+<!-- SCOPED CSS STYLES ALIGNED WITH WEBSITE TEMPLATE -->
 <style>
-/* Unique Floating Circular Trigger Button (Bottom Right Pinned) */
 .access-widget-wrapper {
     position: fixed;
     bottom: 24px;
     right: 24px;
     z-index: 999999;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-primary, 'Plus Jakarta Sans', sans-serif);
 }
 
+.access-widget-wrapper button {
+    font-family: var(--font-primary, 'Plus Jakarta Sans', sans-serif);
+}
+
+/* Trigger Button aligned with .btn-apply-modal / .btn-filter-toggle */
 .access-widget-trigger {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    color: #ffffff;
-    border: 2.5px solid #ffffff;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--color-primary-blue, #0ea5e9);
+    border: 1px solid #cbd5e1;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.4);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     outline: none;
-    animation: accessPulseGlow 2.5s infinite;
 }
 
-.access-widget-trigger:hover {
-    transform: scale(1.12) rotate(6deg);
-    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+.access-widget-trigger:hover,
+.access-widget-trigger:focus-visible {
+    background: var(--color-primary-blue, #0ea5e9);
+    color: #ffffff;
+    border-color: var(--color-primary-blue, #0ea5e9);
 }
 
 .access-icon-main {
-    font-size: 1.45rem;
-    color: #ffffff;
-    transition: transform 0.3s ease;
+    font-size: 1.25rem;
+    line-height: 1;
 }
 
-.access-widget-trigger:hover .access-icon-main {
-    transform: scale(1.1);
-}
-
-@keyframes accessPulseGlow {
-    0% {
-        box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.6), 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-    70% {
-        box-shadow: 0 0 0 14px rgba(2, 132, 199, 0), 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(2, 132, 199, 0), 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-}
-
-/* Slide-out Drawer Panel */
+/* Panel Surface */
 .access-widget-drawer {
     position: fixed;
-    bottom: 84px;
+    bottom: 80px;
     right: 24px;
     left: auto;
-    width: 380px;
+    width: 340px;
     max-width: calc(100vw - 32px);
     max-height: calc(100vh - 110px);
     display: flex;
     flex-direction: column;
     background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.25);
-    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    border: 1px solid #cbd5e1;
     overflow: hidden;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(15px) scale(0.95);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
     z-index: 1000000;
 }
 
@@ -194,8 +177,9 @@
         z-index: 999999 !important;
     }
     .access-widget-trigger {
-        width: 48px !important;
-        height: 48px !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 8px !important;
     }
     .access-widget-drawer {
         position: fixed !important;
@@ -208,13 +192,13 @@
         max-height: 82vh !important;
         display: flex !important;
         flex-direction: column !important;
-        border-radius: 24px 24px 0 0 !important;
-        box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.4) !important;
+        border-radius: 12px 12px 0 0 !important;
+        box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.18) !important;
         z-index: 1000000 !important;
     }
     .access-drawer-body {
         flex: 1 !important;
-        max-height: calc(82vh - 120px) !important;
+        max-height: calc(82vh - 64px) !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch !important;
         touch-action: pan-y !important;
@@ -223,22 +207,22 @@
     .access-pill-btn {
         min-width: 75px !important;
         font-size: 0.78rem !important;
-        padding: 7px 6px !important;
+        padding: 8px 6px !important;
     }
 }
 
 .access-widget-drawer.is-active {
     visibility: visible;
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
 }
 
 .access-drawer-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 20px;
-    background: #f8fafc;
+    padding: 12px 16px;
+    background: #ffffff;
     border-bottom: 1px solid #e2e8f0;
     flex-shrink: 0;
 }
@@ -249,45 +233,38 @@
     gap: 10px;
 }
 
-.access-drawer-title i {
-    font-size: 1.3rem;
-}
-
 .access-drawer-title h4 {
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: #0f172a;
-}
-
-.access-drawer-title span {
-    font-size: 0.72rem;
-    color: #64748b;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.25;
 }
 
 .access-drawer-close {
-    background: #e2e8f0;
+    background: transparent;
     border: none;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #475569;
+    color: #64748b;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .access-drawer-close:hover {
-    background: #cbd5e1;
+    background: #f1f5f9;
     color: #0f172a;
 }
 
 .access-drawer-body {
     flex: 1;
-    padding: 18px 20px;
-    max-height: calc(100vh - 200px);
+    padding: 14px 16px;
+    max-height: calc(100vh - 150px);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
@@ -304,30 +281,31 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--color-text-dark, #1e293b);
 }
 
 .access-feature-label i {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
+    color: var(--color-primary-blue, #0ea5e9);
 }
 
 .access-pills-row {
     display: flex;
     align-items: stretch;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
 }
 
 .access-pill-btn {
-    flex: 1 1 calc(33.333% - 6px);
-    min-width: 80px;
-    padding: 8px 10px;
-    border-radius: 12px;
-    background: #f1f5f9;
+    flex: 1 1 calc(33.333% - 5px);
+    min-width: 78px;
+    padding: 8px 8px;
+    border-radius: 8px;
+    background: #ffffff;
     border: 1px solid #cbd5e1;
-    color: #475569;
+    color: #334155;
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
@@ -342,16 +320,16 @@
 }
 
 .access-pill-btn:hover {
-    background: #e2e8f0;
-    color: #0f172a;
+    border-color: var(--color-primary-blue, #0ea5e9);
+    color: var(--color-primary-blue, #0ea5e9);
+    background: #f0f9ff;
 }
 
 .access-pill-btn.active {
-    background: #0284c7;
-    border-color: #0284c7;
+    background: var(--color-primary-blue, #0ea5e9);
+    border-color: var(--color-primary-blue, #0ea5e9);
     color: #ffffff;
     font-weight: 700;
-    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
 }
 
 .access-audio-controls {
@@ -364,47 +342,45 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 9px 16px;
-    border-radius: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    border: none;
     transition: all 0.2s ease;
-}
-
-.access-audio-btn i {
-    font-size: 0.85rem;
-    margin-right: 2px;
-}
-
-.access-audio-btn.play-btn {
-    background: #e0f2fe;
-    color: #0284c7;
-    border: 1px solid #bae6fd;
     width: 100%;
 }
 
+.access-audio-btn i {
+    font-size: 0.82rem;
+}
+
+.access-audio-btn.play-btn {
+    background: #ffffff;
+    color: var(--color-primary-blue, #0ea5e9);
+    border: 1px solid var(--color-primary-blue, #0ea5e9);
+}
+
 .access-audio-btn.play-btn:hover {
-    background: #0284c7;
+    background: var(--color-primary-blue, #0ea5e9);
     color: #ffffff;
 }
 
 .access-audio-btn.stop-btn {
-    background: #ffe4e6;
-    color: #e11d48;
-    border: 1px solid #fecdd3;
-    width: 100%;
+    background: #ffffff;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
 }
 
 .access-audio-btn.stop-btn:hover {
-    background: #e11d48;
+    background: #dc2626;
     color: #ffffff;
+    border-color: #dc2626;
 }
 
 .access-status-subtext {
-    font-size: 0.72rem;
-    color: #16a34a;
+    font-size: 0.74rem;
+    color: var(--color-primary-green, #10b981);
     font-weight: 600;
     margin-top: 2px;
 }
@@ -412,32 +388,36 @@
 .access-divider {
     border: 0;
     height: 1px;
-    background: #f1f5f9;
-    margin: 14px 0;
-}
-
-.access-drawer-footer {
-    padding: 12px 20px;
-    background: #f8fafc;
-    border-top: 1px solid #e2e8f0;
+    background: #e2e8f0;
+    margin: 12px 0;
 }
 
 .access-reset-btn {
-    width: 100%;
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: #fff1f2;
-    border: 1px solid #fecdd3;
-    color: #e11d48;
-    font-size: 0.78rem;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
     transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.access-reset-btn i {
+    font-size: 0.72rem;
 }
 
 .access-reset-btn:hover {
-    background: #ffe4e6;
-    color: #be123c;
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #94a3b8;
 }
 
 /* ==========================================================================
@@ -469,12 +449,12 @@ body.access-font-xl .kontak-section {
 }
 
 /* Hard-Lock Widget Drawer Internal Font Sizes against Page Resizing */
-.access-widget-drawer .access-drawer-title h4 { font-size: 0.95rem !important; }
-.access-widget-drawer .access-drawer-title span { font-size: 0.72rem !important; }
+.access-widget-drawer .access-drawer-title h4 { font-size: 1rem !important; }
+.access-widget-drawer .access-drawer-title span { font-size: 0.75rem !important; }
 .access-widget-drawer .access-feature-label { font-size: 0.84rem !important; }
-.access-widget-drawer .access-pill-btn { font-size: 0.78rem !important; }
-.access-widget-drawer .access-audio-btn { font-size: 0.82rem !important; }
-.access-widget-drawer .access-reset-btn { font-size: 0.78rem !important; }
+.access-widget-drawer .access-pill-btn { font-size: 0.8rem !important; }
+.access-widget-drawer .access-audio-btn { font-size: 0.84rem !important; }
+.access-widget-drawer .access-reset-btn { font-size: 0.75rem !important; }
 
 /* Fallback for browsers that do not support zoom */
 @supports not (zoom: 1.14) {
@@ -495,19 +475,25 @@ body.access-contrast {
     color: #f8fafc !important;
 }
 
-body.access-contrast p,
-body.access-contrast span,
-body.access-contrast h1,
-body.access-contrast h2,
-body.access-contrast h3,
-body.access-contrast h4,
-body.access-contrast h5,
-body.access-contrast h6,
+body.access-contrast main p,
+body.access-contrast section p,
+body.access-contrast footer p,
+body.access-contrast main span,
+body.access-contrast section span,
+body.access-contrast footer span,
+body.access-contrast main h1,
+body.access-contrast main h2,
+body.access-contrast main h3,
+body.access-contrast main h4,
+body.access-contrast section h1,
+body.access-contrast section h2,
+body.access-contrast section h3,
+body.access-contrast section h4,
 body.access-contrast li {
     color: #ffffff !important;
 }
 
-body.access-contrast a {
+body.access-contrast a:not(.access-widget-wrapper a) {
     color: #38bdf8 !important;
 }
 
@@ -530,7 +516,7 @@ body.access-dyslexic * {
 }
 
 body.access-highlight-links a {
-    outline: 2px dashed #0284c7 !important;
+    outline: 2px dashed #0ea5e9 !important;
     outline-offset: 3px !important;
     text-decoration: underline !important;
     font-weight: 700 !important;
@@ -630,6 +616,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Toggle Drawer
     function openDrawer() {
+        const chatMenu = document.getElementById('chatWidgetMenu');
+        const chatBtn = document.getElementById('chatWidgetToggleBtn');
+        if (chatMenu && chatMenu.classList.contains('is-active')) {
+            chatMenu.classList.remove('is-active');
+            chatMenu.setAttribute('aria-hidden', 'true');
+        }
+        if (chatBtn) {
+            chatBtn.classList.remove('is-open');
+        }
+
         if (drawer) {
             drawer.classList.add('is-active');
             drawer.setAttribute('aria-hidden', 'false');

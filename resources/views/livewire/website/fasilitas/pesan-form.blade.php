@@ -42,7 +42,7 @@
             <div class="receipt-summary-card">
                 <div class="receipt-summary-title">
                     <span>Rincian Bukti Pengajuan</span>
-                    <span class="badge bg-success bg-opacity-10 text-success fs-7 px-3 py-1 rounded-pill">Terkirim</span>
+                    <span class="badge-status-approved">Terkirim</span>
                 </div>
                 <table class="receipt-table w-100">
                     <tr>
@@ -52,10 +52,6 @@
                     <tr>
                         <td>Instansi / Organisasi</td>
                         <td>: {{ $createdPemesan->instansi ?: '-' }}</td>
-                    </tr>
-                    <tr>
-                        <td>NIK KTP</td>
-                        <td>: {{ $createdPemesan->nik }}</td>
                     </tr>
                     <tr>
                         <td>Kontak (Email / No. HP)</td>
@@ -130,18 +126,6 @@
                         </div>
 
                         <div class="form-item-group">
-                            <label class="form-item-label">Nomor Induk Kependudukan (NIK) <span class="text-red">*</span></label>
-                            <input type="text" inputmode="numeric" maxlength="16"
-                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                                class="form-item-input @error('nik') is-invalid @enderror"
-                                placeholder="16 Digit NIK KTP Anda" wire:model.live="nik">
-                            @error('nik')
-                                <span class="form-error-msg">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <!-- ROW 2 -->
-                        <div class="form-item-group">
                             <label class="form-item-label">Instansi / Organisasi / Pribadi <span class="text-red">*</span></label>
                             <input type="text" class="form-item-input @error('instansi') is-invalid @enderror"
                                 placeholder="Contoh: Dinas Koperasi Kalsel / Nama Organisasi / Pribadi"
@@ -151,6 +135,7 @@
                             @enderror
                         </div>
 
+                        <!-- ROW 2 -->
                         <div class="form-item-group">
                             <label class="form-item-label">Email Aktif <span class="text-red">*</span></label>
                             <input type="email" class="form-item-input @error('email') is-invalid @enderror"
@@ -160,7 +145,6 @@
                             @enderror
                         </div>
 
-                        <!-- ROW 3 -->
                         <div class="form-item-group">
                             <label class="form-item-label">Nomor HP / WhatsApp <span class="text-red">*</span></label>
                             <input type="text" inputmode="numeric" maxlength="15"
@@ -172,26 +156,7 @@
                             @enderror
                         </div>
 
-                        <div class="form-item-group">
-                            <label class="form-item-label">Upload Foto KTP Pemohon <span class="text-red">*</span></label>
-                            <input type="file" class="form-item-input @error('foto_ktp') is-invalid @enderror"
-                                accept="image/png,image/jpeg,image/jpg,image/webp" wire:model="foto_ktp">
-                            @error('foto_ktp')
-                                <span class="form-error-msg">{{ $message }}</span>
-                            @enderror
-                            <div wire:loading wire:target="foto_ktp" class="text-muted mt-1" style="font-size: 0.82rem;">
-                                <span>Mengunggah foto KTP...</span>
-                            </div>
-
-                            @if ($foto_ktp)
-                                <div class="ktp-preview-box mt-2">
-                                    <img src="{{ $foto_ktp->temporaryUrl() }}" alt="Preview KTP" class="ktp-img-preview">
-                                    <span class="ktp-preview-tag">Foto KTP Siap</span>
-                                </div>
-                            @endif
-                        </div>
-
-                        <!-- ROW 4 -->
+                        <!-- ROW 3 -->
                         <div class="form-item-group">
                             <label class="form-item-label">Alamat Lengkap Pemohon / Instansi <span class="text-red">*</span></label>
                             <textarea rows="2" class="form-item-input @error('alamat') is-invalid @enderror"
@@ -335,43 +300,39 @@
                     <p class="form-section-desc">Mohon periksa kembali rincian pemesanan Anda sebelum mengirimkan pengajuan sewa.</p>
 
                     <!-- DATA PEMOHON & JADWAL TABLE CARD -->
-                    <h4 class="form-subsection-title" style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-top: 10px; margin-bottom: 20px;">Rincian Data Pemohon & Jadwal</h4>
-                    <div class="receipt-summary-card w-100 ms-0 me-0" style="max-width: 100%; border: 1px solid #cbd5e1; padding: 24px 28px; background: #ffffff; border-radius: 10px; margin-bottom: 48px;">
+                    <h4 class="form-subsection-title">Rincian Data Pemohon &amp; Jadwal</h4>
+                    <div class="receipt-summary-card">
                         <table class="receipt-table w-100">
                             <tr>
-                                <td style="padding: 10px 0; color: #64748b; width: 190px;">Nama Pemohon</td>
-                                <td style="padding: 10px 0;">: <strong>{{ $nama_pemohon }}</strong></td>
+                                <td>Nama Pemohon</td>
+                                <td>: <strong>{{ $nama_pemohon }}</strong></td>
                             </tr>
                             <tr>
-                                <td style="padding: 10px 0; color: #64748b;">NIK KTP</td>
-                                <td style="padding: 10px 0;">: {{ $nik }}</td>
+                                <td>Instansi / Organisasi</td>
+                                <td>: {{ $instansi ?: '-' }}</td>
                             </tr>
                             <tr>
-                                <td style="padding: 10px 0; color: #64748b;">Instansi / Organisasi</td>
-                                <td style="padding: 10px 0;">: {{ $instansi ?: '-' }}</td>
+                                <td>Email / WhatsApp</td>
+                                <td>: {{ $email }} / {{ $no_hp }}</td>
                             </tr>
                             <tr>
-                                <td style="padding: 10px 0; color: #64748b;">Email / WhatsApp</td>
-                                <td style="padding: 10px 0;">: {{ $email }} / {{ $no_hp }}</td>
+                                <td>Jadwal Pemakaian</td>
+                                <td>: <strong>{{ \Carbon\Carbon::parse($tanggal_mulai)->format('d/m/Y') }} s.d {{ \Carbon\Carbon::parse($tanggal_selesai)->format('d/m/Y') }}</strong></td>
                             </tr>
                             <tr>
-                                <td style="padding: 10px 0; color: #64748b;">Jadwal Pemakaian</td>
-                                <td style="padding: 10px 0;">: <strong>{{ \Carbon\Carbon::parse($tanggal_mulai)->format('d/m/Y') }} s.d {{ \Carbon\Carbon::parse($tanggal_selesai)->format('d/m/Y') }}</strong></td>
+                                <td>Jam Kegiatan</td>
+                                <td>: {{ $jam_mulai }} s.d {{ $jam_selesai }} WITA</td>
                             </tr>
                             <tr>
-                                <td style="padding: 10px 0; color: #64748b;">Jam Kegiatan</td>
-                                <td style="padding: 10px 0;">: {{ $jam_mulai }} s.d {{ $jam_selesai }} WITA</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 10px 0; color: #64748b;">Keperluan / Tujuan</td>
-                                <td style="padding: 10px 0;">: {{ $keperluan }}</td>
+                                <td>Keperluan / Tujuan</td>
+                                <td>: {{ $keperluan }}</td>
                             </tr>
                         </table>
                     </div>
 
                     <!-- SUMMARY ITEM LIST TABLE -->
-                    <h4 class="form-subsection-title" style="margin-top: 48px; margin-bottom: 20px; font-size: 1.05rem; font-weight: 700; color: #0f172a;">Rincian Fasilitas yang Dipesan</h4>
-                    <div class="summary-table-wrap" style="margin-bottom: 48px;">
+                    <h4 class="form-subsection-title">Rincian Fasilitas yang Dipesan</h4>
+                    <div class="summary-table-wrap">
                         <table class="summary-item-table">
                             <thead>
                                 <tr>
@@ -395,7 +356,7 @@
                         </table>
                     </div>
 
-                    <div class="form-action-footer" style="margin-top: 56px; padding-top: 28px; border-top: 1px solid #e2e8f0;">
+                    <div class="form-action-footer">
                         <button type="button" class="btn-pesan-secondary" wire:click="prevStep">
                             Kembali Edit
                         </button>

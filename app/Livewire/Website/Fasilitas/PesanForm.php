@@ -10,23 +10,18 @@ use App\Models\FasilitasTarif;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
-use Livewire\WithFileUploads;
 
 class PesanForm extends Component
 {
-    use WithFileUploads;
-
     public $currentStep = 1;
 
     // Data Pemohon
     public $nama_pemohon;
-    public $nik;
     public $instansi;
     public $email;
     public $no_hp;
     public $alamat;
     public $keperluan;
-    public $foto_ktp;
 
     // Jadwal
     public $tanggal_mulai;
@@ -132,24 +127,18 @@ class PesanForm extends Component
         if ($this->currentStep === 1) {
             $this->validate([
                 'nama_pemohon' => 'required|string|max:150',
-                'nik'          => 'required|numeric|digits:16',
                 'instansi'     => 'required|string|max:200',
                 'email'        => 'required|email|max:150',
                 'no_hp'        => 'required|numeric|digits_between:10,15',
                 'alamat'       => 'required|string',
                 'keperluan'    => 'required|string',
-                'foto_ktp'     => 'required|image|mimes:jpg,jpeg,png,webp|max:3072', // Max 3MB
             ], [
                 'nama_pemohon.required' => 'Nama pemohon wajib diisi.',
-                'nik.required'          => 'NIK NIK wajib diisi 16 digit angka.',
-                'nik.digits'            => 'NIK harus berisi 16 digit angka.',
                 'instansi.required'     => 'Instansi/Organisasi wajib diisi.',
                 'email.required'        => 'Email aktif wajib diisi.',
                 'no_hp.required'        => 'Nomor HP/WhatsApp wajib diisi.',
                 'alamat.required'       => 'Alamat lengkap wajib diisi.',
                 'keperluan.required'    => 'Tujuan pemanfaatan fasilitas wajib diisi.',
-                'foto_ktp.required'     => 'Foto KTP wajib diunggah untuk verifikasi.',
-                'foto_ktp.max'          => 'Ukuran foto KTP maksimal 3MB.',
             ]);
 
             $this->currentStep = 2;
@@ -188,11 +177,6 @@ class PesanForm extends Component
         if ($this->tanggal_selesai < $value) {
             $this->tanggal_selesai = $value;
         }
-    }
-
-    public function updatedNik($value)
-    {
-        $this->nik = preg_replace('/[^0-9]/', '', $value);
     }
 
     public function updatedNoHp($value)
@@ -242,12 +226,6 @@ class PesanForm extends Component
         }
 
         $this->showConfirmModal = false;
-        // Store KTP photo
-        $ktpPath = null;
-        if ($this->foto_ktp) {
-            $fileName = 'ktp_' . time() . '_' . rand(1000, 9999) . '.' . $this->foto_ktp->getClientOriginalExtension();
-            $ktpPath = $this->foto_ktp->storeAs('ktp', $fileName, 'local');
-        }
 
         // Generate unique booking number
         $dateCode = Carbon::now()->format('Ymd');
@@ -258,7 +236,7 @@ class PesanForm extends Component
         $pemesan = FasilitasPemesan::create([
             'nomor_booking'   => $nomorBooking,
             'nama_pemohon'    => $this->nama_pemohon,
-            'nik'             => $this->nik,
+            'nik'             => null,
             'instansi'        => $this->instansi,
             'email'           => $this->email,
             'no_hp'           => $this->no_hp,
@@ -268,7 +246,7 @@ class PesanForm extends Component
             'tanggal_selesai' => $this->tanggal_selesai,
             'jam_mulai'       => $this->jam_mulai,
             'jam_selesai'     => $this->jam_selesai,
-            'foto_ktp'        => $ktpPath,
+            'foto_ktp'        => null,
             'status'          => 'menunggu',
             'catatan'         => 'Pengajuan telah diajukan melalui website resmi UPTD Balatkop-uk Prov. Kalsel.',
         ]);

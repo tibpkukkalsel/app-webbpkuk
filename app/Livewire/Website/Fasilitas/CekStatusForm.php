@@ -9,7 +9,7 @@ use Livewire\Component;
 class CekStatusForm extends Component
 {
     public string $nomor_booking = '';
-    public string $verifikasi = ''; // NIK, No. HP, atau Email
+    public string $verifikasi = ''; // No. HP atau Email
     public string $fax_hp = '';     // Honeypot field untuk proteksi Bot / Spam
 
     public bool $searchExecuted = false;
@@ -50,7 +50,7 @@ class CekStatusForm extends Component
         ], [
             'nomor_booking.required' => 'Nomor booking wajib diisi.',
             'nomor_booking.min'      => 'Nomor booking minimal 5 karakter.',
-            'verifikasi.required'    => 'NIK, Nomor HP/WA, atau Email wajib diisi untuk verifikasi.',
+            'verifikasi.required'    => 'Nomor HP/WA atau Email wajib diisi untuk verifikasi.',
             'verifikasi.min'         => 'Data verifikasi minimal 4 karakter.',
         ]);
 
@@ -60,9 +60,11 @@ class CekStatusForm extends Component
         // 4. Query Database (Safe Eloquent Parameter Binding - Anti SQL Injection)
         $pemesan = FasilitasPemesan::where('nomor_booking', $bookingVal)
             ->where(function ($q) use ($verifVal) {
-                $q->where('nik', $verifVal)
-                    ->orWhere('no_hp', $verifVal)
-                    ->orWhere('email', $verifVal);
+                $q->where('no_hp', $verifVal)
+                    ->orWhere('email', $verifVal)
+                    ->orWhere(function ($sub) use ($verifVal) {
+                        $sub->whereNotNull('nik')->where('nik', $verifVal);
+                    });
             })
             ->first();
 
@@ -75,7 +77,7 @@ class CekStatusForm extends Component
         } else {
             RateLimiter::hit($throttleKey, 60); // Tambah hit jika gagal
             $this->foundPemesanId = null;
-            $this->errorMessage   = 'Data pemesanan tidak ditemukan. Mohon pastikan Nomor Booking dan NIK / No. HP / Email yang Anda masukkan sudah tepat.';
+            $this->errorMessage   = 'Data pemesanan tidak ditemukan. Mohon pastikan Nomor Booking dan No. HP / Email yang Anda masukkan sudah tepat.';
         }
     }
 

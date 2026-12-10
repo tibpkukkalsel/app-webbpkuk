@@ -26,86 +26,140 @@
                 $hasActiveFilter = !empty($selectedJenis) || !empty($selectedKategori) || !empty($search);
             @endphp
 
-            <!-- Section Header & Filter Button -->
-            <div class="informasi-header-row align-items-center mb-4">
-                <h2 class="informasi-section-heading mb-0" style="font-size: 1.55rem; font-weight: 700; color: #1e293b;">
-                    Informasi Balatkop-UK Prov. Kalsel
-                </h2>
-
-                <div class="informasi-action-buttons">
-                    <button type="button"
-                        class="btn-filter-toggle {{ $hasActiveFilter ? 'has-filter is-open' : '' }}"
-                        id="informasiFilterToggle" title="Tampilkan / Sembunyikan Filter">
+            <!-- FILTER PENCARIAN & KATEGORI LANGSUNG DI ATAS -->
+            <div class="info-top-filter-bar">
+                <form action="{{ url('/informasi') }}" method="GET" id="informasiInlineFilterForm" class="info-top-filter-form">
+                    <div class="info-top-search-box">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <span>Filter</span>
-                        @if ($hasActiveFilter)
-                            <span class="filter-dot-active"></span>
-                        @endif
-                    </button>
-                </div>
-            </div>
-
-            <!-- INLINE FILTER ROW (MUNCUL DI BAWAH KETIKA TOMBOL FILTER DITEKAN) -->
-            <div class="page-filter-collapse mb-4 {{ $hasActiveFilter ? 'show' : '' }}" id="informasiFilterCollapse"
-                style="{{ $hasActiveFilter ? 'display: block;' : 'display: none;' }}">
-                <form action="{{ url('/informasi') }}" method="GET" id="informasiInlineFilterForm" class="page-inline-filter-form">
-                    <div class="page-filter-row cols-3">
-                        <!-- Input Jenis -->
-                        <div class="page-filter-col">
-                            <label class="page-filter-label" for="filterJenis">Jenis Informasi</label>
-                            <div class="page-select-wrapper">
-                                <select name="jenis" id="filterJenis" class="page-filter-select">
-                                    <option value="" {{ empty($selectedJenis) ? 'selected' : '' }}>Semua Jenis</option>
-                                    <option value="berita" {{ strtolower($selectedJenis ?? '') === 'berita' ? 'selected' : '' }}>Berita</option>
-                                    <option value="tips" {{ in_array(strtolower($selectedJenis ?? ''), ['tips', 'info', 'info-dan-tips']) ? 'selected' : '' }}>Info &amp; Tips</option>
-                                    <option value="artikel" {{ strtolower($selectedJenis ?? '') === 'artikel' ? 'selected' : '' }}>Artikel</option>
-                                </select>
-                                <span class="page-select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-                            </div>
-                        </div>
-
-                        <!-- Input Kategori -->
-                        <div class="page-filter-col">
-                            <label class="page-filter-label" for="filterKategori">Kategori</label>
-                            <div class="page-select-wrapper">
-                                <select name="kategori" id="filterKategori" class="page-filter-select">
-                                    <option value="" {{ empty($selectedKategori) ? 'selected' : '' }}>Semua Kategori</option>
-                                    @foreach ($kategoriList as $kat)
-                                        <option value="{{ $kat->slug ?? $kat->id_kategori }}"
-                                            {{ (string)($selectedKategori ?? '') === (string)($kat->slug ?? '') || (string)($selectedKategori ?? '') === (string)$kat->id_kategori ? 'selected' : '' }}>
-                                            {{ $kat->kategori }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                <span class="page-select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-                            </div>
-                        </div>
-
-                        <!-- Pencarian -->
-                        <div class="page-filter-col">
-                            <label class="page-filter-label" for="filterSearch">Pencarian</label>
-                            <div class="page-search-wrapper">
-                                <input type="text" name="q" id="filterSearch" class="page-filter-input"
-                                    placeholder="Ketik kata kunci ..." value="{{ $search ?? '' }}">
-                            </div>
-                        </div>
+                        <input type="text" name="q" id="filterSearch" class="info-top-input"
+                            placeholder="Cari berita, artikel, atau kata kunci..." value="{{ $search ?? '' }}">
                     </div>
 
-                    <!-- Tombol Aksi Filter -->
-                    <div class="page-filter-actions">
-                        <button type="submit" class="page-filter-btn-submit">
-                            <i class="fa-solid fa-filter"></i>
-                            <span>Terapkan Filter</span>
+                    <div class="info-top-select-wrap">
+                        <select name="kategori" id="filterKategori" class="info-top-select">
+                            <option value="" {{ empty($selectedKategori) ? 'selected' : '' }}>Semua Kategori</option>
+                            @foreach ($kategoriList as $kat)
+                                <option value="{{ $kat->slug ?? $kat->id_kategori }}"
+                                    {{ (string)($selectedKategori ?? '') === (string)($kat->slug ?? '') || (string)($selectedKategori ?? '') === (string)$kat->id_kategori ? 'selected' : '' }}>
+                                    {{ $kat->kategori }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <span class="info-top-select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+
+                    <div class="info-top-select-wrap">
+                        <select name="jenis" id="filterJenis" class="info-top-select">
+                            <option value="" {{ empty($selectedJenis) ? 'selected' : '' }}>Semua Jenis</option>
+                            <option value="berita" {{ strtolower($selectedJenis ?? '') === 'berita' ? 'selected' : '' }}>Berita</option>
+                            <option value="tips" {{ in_array(strtolower($selectedJenis ?? ''), ['tips', 'info', 'info-dan-tips']) ? 'selected' : '' }}>Info &amp; Tips</option>
+                            <option value="artikel" {{ strtolower($selectedJenis ?? '') === 'artikel' ? 'selected' : '' }}>Artikel</option>
+                        </select>
+                        <span class="info-top-select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+
+                    <div class="info-top-actions">
+                        <button type="submit" class="info-top-submit-btn">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Cari</span>
                         </button>
                         @if ($hasActiveFilter)
-                            <a href="{{ url('/informasi') }}" class="page-filter-btn-reset" title="Hapus Filter">
+                            <a href="{{ url('/informasi') }}" class="info-top-reset-btn" title="Hapus Filter">
                                 <i class="fa-solid fa-rotate-left"></i>
-                                <span>Reset Filter</span>
+                                <span>Reset</span>
                             </a>
                         @endif
                     </div>
                 </form>
             </div>
+
+            @if (!$hasActiveFilter && (($carouselPosts ?? collect())->isNotEmpty() || ($popularPosts ?? collect())->isNotEmpty()))
+                <!-- HIGHLIGHT: CAROUSEL 3 INFORMASI TERBARU & INFORMASI TERPOPULER -->
+                <div class="info-highlight-grid">
+                    <!-- Kiri: Carousel 3 Informasi Terbaru -->
+                    <div class="info-hero-carousel" id="infoHeroCarousel">
+                        <div class="info-hero-slides">
+                            @foreach ($carouselPosts as $idx => $cp)
+                                @php
+                                    $cpDate = $cp->created_at ? $cp->created_at->timezone('Asia/Makassar') : null;
+                                    $cpDateText = $cpDate ? $cpDate->format('d') . ' ' . bulan_indo_full($cpDate) . ' ' . $cpDate->format('Y') : '';
+                                    $cpBadge = $cp->jenis ?? 'Berita';
+                                    $cpThumb = $cp->thumbnail ? asset('storage/post/thumbnail/' . $cp->thumbnail) : null;
+                                @endphp
+                                <a href="{{ route('website.informasi.detail', $cp->slug ?? $cp->id_post) }}"
+                                    class="info-hero-slide {{ $idx === 0 ? 'is-active' : '' }}"
+                                    data-slide-index="{{ $idx }}">
+                                    @if ($cpThumb)
+                                        <img src="{{ $cpThumb }}" alt="{{ $cp->judul }}" loading="{{ $idx === 0 ? 'eager' : 'lazy' }}">
+                                    @else
+                                        <div class="info-hero-placeholder">
+                                            <i class="fa-solid fa-newspaper"></i>
+                                        </div>
+                                    @endif
+                                    <div class="info-hero-scrim"></div>
+                                    <div class="info-hero-content">
+                                        <span class="info-hero-badge">{{ $cpBadge }}</span>
+                                        @if ($cpDateText !== '')
+                                            <span class="info-hero-date">{{ $cpDateText }}</span>
+                                        @endif
+                                        <h3 class="info-hero-title">{{ $cp->judul }}</h3>
+                                    </div>
+                                </a>
+                            @endforeach
+                        </div>
+
+                        @if ($carouselPosts->count() > 1)
+                            <div class="info-hero-controls">
+                                <button type="button" class="info-hero-btn" id="infoCarouselPrev" aria-label="Slide Sebelumnya">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button type="button" class="info-hero-btn" id="infoCarouselNext" aria-label="Slide Berikutnya">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+
+                            <div class="info-hero-dots" id="infoCarouselDots">
+                                @foreach ($carouselPosts as $idx => $cp)
+                                    <button type="button" class="info-hero-dot {{ $idx === 0 ? 'is-active' : '' }}"
+                                        data-target-slide="{{ $idx }}" aria-label="Slide {{ $idx + 1 }}"></button>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+
+                    <!-- Kanan: Informasi Terpopuler -->
+                    <aside class="info-popular-card">
+                        <div class="info-popular-header">
+                            <h3 class="info-popular-title">Terpopuler</h3>
+                        </div>
+
+                        <div class="info-popular-list">
+                            @forelse ($popularPosts as $pIdx => $pop)
+                                @php
+                                    $popThumb = $pop->thumbnail ? asset('storage/post/thumbnail/' . $pop->thumbnail) : null;
+                                @endphp
+                                <a href="{{ route('website.informasi.detail', $pop->slug ?? $pop->id_post) }}"
+                                    class="info-popular-item">
+                                    <span class="info-popular-rank {{ $pIdx < 3 ? 'is-top' : '' }}">{{ $pIdx + 1 }}</span>
+                                    <div class="info-popular-thumb">
+                                        @if ($popThumb)
+                                            <img src="{{ $popThumb }}" alt="{{ $pop->judul }}" loading="lazy">
+                                        @else
+                                            <i class="fa-solid fa-newspaper"></i>
+                                        @endif
+                                    </div>
+                                    <div class="info-popular-info">
+                                        <span class="info-popular-name">{{ $pop->judul }}</span>
+                                        <span class="info-popular-views">{{ number_format($pop->view_count ?? 0) }} kali dibaca</span>
+                                    </div>
+                                </a>
+                            @empty
+                                <p class="text-muted mb-0" style="font-size: 0.85rem;">Belum ada informasi terpopuler.</p>
+                            @endforelse
+                        </div>
+                    </aside>
+                </div>
+            @endif
 
             <!-- Posts Cards Grid (3 Columns) -->
             <div class="informasi-grid-wrapper">
@@ -248,24 +302,63 @@
 @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const filterToggle = document.getElementById('informasiFilterToggle');
-            const filterCollapse = document.getElementById('informasiFilterCollapse');
+            // Carousel 3 Informasi Terbaru
+            (function initInfoHeroCarousel() {
+                const carousel = document.getElementById('infoHeroCarousel');
+                if (!carousel) return;
 
-            if (filterToggle && filterCollapse) {
-                filterToggle.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const isHidden = window.getComputedStyle(filterCollapse).display === 'none';
-                    if (isHidden) {
-                        filterCollapse.style.display = 'block';
-                        filterCollapse.classList.add('show');
-                        filterToggle.classList.add('is-open');
-                    } else {
-                        filterCollapse.style.display = 'none';
-                        filterCollapse.classList.remove('show');
-                        filterToggle.classList.remove('is-open');
-                    }
+                const slides = carousel.querySelectorAll('.info-hero-slide');
+                const dots = carousel.querySelectorAll('.info-hero-dot');
+                const prevBtn = document.getElementById('infoCarouselPrev');
+                const nextBtn = document.getElementById('infoCarouselNext');
+
+                if (slides.length <= 1) return;
+
+                let currentIdx = 0;
+                let autoTimer = null;
+
+                function showSlide(index) {
+                    currentIdx = (index + slides.length) % slides.length;
+                    slides.forEach((s, i) => s.classList.toggle('is-active', i === currentIdx));
+                    dots.forEach((d, i) => d.classList.toggle('is-active', i === currentIdx));
+                }
+
+                function resetAuto() {
+                    if (autoTimer) clearInterval(autoTimer);
+                    autoTimer = setInterval(() => showSlide(currentIdx + 1), 6000);
+                }
+
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        showSlide(currentIdx - 1);
+                        resetAuto();
+                    });
+                }
+
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => {
+                        showSlide(currentIdx + 1);
+                        resetAuto();
+                    });
+                }
+
+                dots.forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        const target = parseInt(dot.getAttribute('data-target-slide'), 10);
+                        if (!isNaN(target)) {
+                            showSlide(target);
+                            resetAuto();
+                        }
+                    });
                 });
-            }
+
+                carousel.addEventListener('mouseenter', () => {
+                    if (autoTimer) clearInterval(autoTimer);
+                });
+                carousel.addEventListener('mouseleave', resetAuto);
+
+                resetAuto();
+            })();
         });
     </script>
 @endpush

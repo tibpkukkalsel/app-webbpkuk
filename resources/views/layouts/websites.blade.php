@@ -48,7 +48,7 @@
         } elseif (isset($post) && !empty($post->judul)) {
             $metaTitle = $post->judul . ' | ' . $siteBrand;
         } elseif (isset($agenda) && !empty($agenda->nama)) {
-            $metaTitle = $agenda->nama . ' - Agenda Kegiatan | ' . $siteBrand;
+            $metaTitle = $agenda->nama . ' - Jadwal Pelatihan | ' . $siteBrand;
         } elseif (stripos($siteNameFull, 'Balai Pelatihan Koperasi') !== false) {
             $metaTitle = $siteNameFull;
         } else {
@@ -279,7 +279,11 @@
     <!-- Site Footer -->
     @include('layouts.footer')
 
-    <!-- Floating Accessibility Disability Widget -->
+    <!-- Modal Portal Layanan Lainnya (Beranda & Navigasi Mobile) -->
+    @include('layouts.partials.layanan-modal')
+
+    <!-- Floating Accessibility Disability Widget & Chat Menu -->
+    @include('layouts.partials.chat-widget')
     @include('layouts.partials.accessibility-widget')
 
     {{-- 

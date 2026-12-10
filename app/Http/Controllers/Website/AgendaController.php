@@ -15,9 +15,21 @@ class AgendaController extends Controller
         $search = trim($request->query('q', ''));
         $statusAgenda = trim($request->query('status_agenda', ''));
         $bulan = $request->query('bulan');
-        $tahun = $request->query('tahun');
         $tglDari = $request->query('tgl_dari');
         $tglSampai = $request->query('tgl_sampai');
+
+        $nowWita = \Carbon\Carbon::now('Asia/Makassar');
+        $currentYear = (int) $nowWita->format('Y');
+        $today = $nowWita->format('Y-m-d');
+
+        // Default tampilkan kegiatan di tahun berjalan jika tidak ada filter aktif yang dipilih
+        $tahunParam = $request->query('tahun');
+        $hasManualFilter = !empty($search) || !empty($statusAgenda) || !empty($bulan) || !empty($tglDari) || !empty($tglSampai);
+        if ($tahunParam === null && !$hasManualFilter) {
+            $tahun = (string) $currentYear;
+        } else {
+            $tahun = $tahunParam;
+        }
 
         $query = Agenda::where('status', 1);
 
@@ -30,8 +42,7 @@ class AgendaController extends Controller
             });
         }
 
-        // Filter Status Agenda (Sedang Berlangsung, Akan Datang, Selesai)
-        $today = \Carbon\Carbon::now()->format('Y-m-d');
+        // Filter Status Agenda (Sedang Berlangsung, Akan Datang, Selesai) - WITA (Asia/Makassar)
         if ($statusAgenda === 'active') {
             $query->where('tgl_awal', '<=', $today)
                   ->where(function ($q) use ($today) {
@@ -81,7 +92,7 @@ class AgendaController extends Controller
 
         $agendas = $query->orderBy('tgl_awal', 'desc')
             ->orderBy('id_agenda', 'desc')
-            ->paginate(9)
+            ->paginate(10)
             ->withQueryString();
 
         // Data Tahun Unik untuk Dropdown Filter
@@ -100,11 +111,52 @@ class AgendaController extends Controller
             ->values()
             ->toArray();
 
-        if (empty($availableYears)) {
-            $availableYears = [(int)date('Y')];
+        if (!in_array($currentYear, $availableYears)) {
+            array_unshift($availableYears, $currentYear);
+            rsort($availableYears);
         }
 
-        $hasActiveFilter = !empty($search) || !empty($statusAgenda) || !empty($bulan) || !empty($tahun) || !empty($tglDari) || !empty($tglSampai);
+        // Hitung ringkasan jumlah agenda berdasarkan status (WITA) mengikuti filter tahun aktif
+        $countScope = function () use ($tahun) {
+            $q = Agenda::where('status', 1);
+            if (!empty($tahun) && is_numeric($tahun)) {
+                $q->where(function ($sub) use ($tahun) {
+                    $sub->whereYear('tgl_awal', $tahun)
+                        ->orWhereYear('tgl_akhir', $tahun);
+                });
+            }
+            return $q;
+        };
+
+        $statusCounts = [
+            'all'      => $countScope()->count(),
+            'active'   => $countScope()
+                ->where('tgl_awal', '<=', $today)
+                ->where(function ($q) use ($today) {
+                    $q->where('tgl_akhir', '>=', $today)->orWhereNull('tgl_akhir');
+                })->count(),
+            'upcoming' => $countScope()->where('tgl_awal', '>', $today)->count(),
+            'ended'    => $countScope()
+                ->where(function ($q) use ($today) {
+                    $q->where(function ($q2) use ($today) {
+                        $q2->whereNotNull('tgl_akhir')->where('tgl_akhir', '<', $today);
+                    })->orWhere(function ($q2) use ($today) {
+                        $q2->whereNull('tgl_akhir')->where('tgl_awal', '<', $today);
+                    });
+                })->count(),
+        ];
+
+        // Data ringan agenda aktif untuk kalender interaktif mengikuti cakupan tahun terpilih
+        $calendarAgendas = $countScope()
+            ->orderBy('tgl_awal', 'asc')
+            ->get(['id_agenda', 'nama', 'slug', 'tgl_awal', 'tgl_akhir', 'jam_mulai', 'jam_akhir', 'tempat', 'deskripsi']);
+
+        $hasActiveFilter = !empty($search)
+            || !empty($statusAgenda)
+            || !empty($bulan)
+            || ($request->has('tahun') && $request->query('tahun') !== (string) $currentYear)
+            || !empty($tglDari)
+            || !empty($tglSampai);
 
         $tentang = Tentang::all();
         $identitas = Identitas::all();
@@ -115,9 +167,12 @@ class AgendaController extends Controller
             'statusAgenda',
             'bulan',
             'tahun',
+            'currentYear',
             'tglDari',
             'tglSampai',
             'availableYears',
+            'statusCounts',
+            'calendarAgendas',
             'hasActiveFilter',
             'tentang',
             'identitas'

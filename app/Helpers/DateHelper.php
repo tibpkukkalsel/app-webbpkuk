@@ -87,6 +87,50 @@ class DateHelper
     }
 
     /**
+     * Nama Hari Bahasa Indonesia
+     */
+    public const HARI_INDO = [
+        0 => 'Minggu', 1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu',
+        4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'
+    ];
+
+    /**
+     * Ambil nama hari bahasa Indonesia berdasarkan tanggal
+     */
+    public static function hariIndo($date): string
+    {
+        if (!$date) {
+            return '';
+        }
+
+        $w = (int) Carbon::parse($date)->dayOfWeek;
+        return self::HARI_INDO[$w] ?? '';
+    }
+
+    /**
+     * Format rentang tanggal agenda lengkap dengan nama hari
+     * (misal: Selasa, 19 Mei 2026 - Jumat, 22 Mei 2026)
+     */
+    public static function formatAgendaDenganHari($tglAwal, $tglAkhir = null): string
+    {
+        if (!$tglAwal) {
+            return '-';
+        }
+
+        $awal = Carbon::parse($tglAwal);
+        $res = self::hariIndo($awal) . ', ' . $awal->format('d') . ' ' . self::bulanIndoFull($awal) . ' ' . $awal->format('Y');
+
+        if ($tglAkhir) {
+            $akhir = Carbon::parse($tglAkhir);
+            if ($akhir->format('Y-m-d') !== $awal->format('Y-m-d')) {
+                $res .= ' - ' . self::hariIndo($akhir) . ', ' . $akhir->format('d') . ' ' . self::bulanIndoFull($akhir) . ' ' . $akhir->format('Y');
+            }
+        }
+
+        return $res;
+    }
+
+    /**
      * Format rentang tanggal agenda (misal: 19/05/2026 - 22/05/2026)
      */
     public static function formatRentangAgenda($tglAwal, $tglAkhir = null): string

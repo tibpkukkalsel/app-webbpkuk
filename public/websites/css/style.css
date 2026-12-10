@@ -3922,7 +3922,7 @@ a.maps-card:hover .maps-address,
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 9999;
+    z-index: 10050;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -6674,7 +6674,7 @@ a.maps-card:hover .maps-address,
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 9999;
+    z-index: 10050;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -7463,5 +7463,1085 @@ a.maps-card:hover .maps-address,
     .agenda-share-btn .share-label-box {
         padding: 0 12px;
         font-size: 0.82rem;
+    }
+}
+
+/* ==========================================================================
+   AGENDA PAGE - KONSEP LINIMASA & KALENDER INTERAKTIF (FONT BAWAAN TEMPLATE)
+   ========================================================================== */
+.agenda-toolbar-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.agenda-status-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.agenda-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.18s ease;
+}
+
+.agenda-status-pill:hover {
+    border-color: #0ea5e9;
+    color: #0ea5e9;
+    background: #f0f9ff;
+}
+
+.agenda-status-pill.active {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+    color: #ffffff;
+}
+
+.agenda-pill-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-variant-numeric: tabular-nums;
+}
+
+.agenda-status-pill.active .agenda-pill-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.agenda-year-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.agenda-year-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #64748b;
+    margin: 0;
+}
+
+.agenda-year-select {
+    font-family: inherit;
+    height: 44px;
+    padding: 0 32px 0 14px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.18s ease;
+}
+
+.agenda-year-select:hover,
+.agenda-year-select:focus {
+    border-color: #0ea5e9;
+}
+
+.agenda-concept-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* Kolom Kiri: Kalender Mini Interaktif */
+.agenda-calendar-aside {
+    position: sticky;
+    top: 96px;
+}
+
+.agenda-calendar-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
+}
+
+.agenda-cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.agenda-cal-month-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+}
+
+.agenda-cal-btn {
+    font-family: inherit;
+    height: 28px;
+    min-width: 28px;
+    padding: 0 7px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.agenda-cal-btn:hover {
+    border-color: #0ea5e9;
+    color: #0ea5e9;
+    background: #f0f9ff;
+}
+
+.agenda-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.agenda-cal-weekdays span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    padding: 4px 0;
+}
+
+.agenda-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.agenda-cal-day {
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    height: 36px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.15s ease;
+}
+
+.agenda-cal-day:hover:not(.is-empty) {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.agenda-cal-day.is-empty {
+    cursor: default;
+    pointer-events: none;
+}
+
+.agenda-cal-day.is-today {
+    border-color: #0ea5e9;
+    font-weight: 700;
+    color: #0284c7;
+}
+
+.agenda-cal-day.has-event {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+}
+
+.agenda-cal-day.has-event:hover {
+    background: #bae6fd;
+}
+
+.agenda-cal-day.is-selected {
+    background: #0ea5e9 !important;
+    border-color: #0ea5e9 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.agenda-cal-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #0ea5e9;
+    margin-top: 2px;
+}
+
+.agenda-cal-day.is-selected .agenda-cal-dot {
+    background: #ffffff;
+}
+
+.agenda-cal-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.74rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.agenda-cal-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot-event {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0ea5e9;
+    display: inline-block;
+}
+
+.legend-box-today {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    border: 1.5px solid #0ea5e9;
+    display: inline-block;
+}
+
+.agenda-day-preview {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.agenda-day-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.agenda-day-preview-date {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.agenda-day-preview-clear {
+    font-family: inherit;
+    background: transparent;
+    border: none;
+    color: #0ea5e9;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.agenda-day-preview-clear:hover {
+    text-decoration: underline;
+}
+
+.agenda-day-preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.agenda-day-preview-item {
+    font-family: inherit;
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0ea5e9;
+    border-radius: 6px;
+    padding: 9px 11px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.agenda-day-preview-item:hover {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    border-left-color: #0284c7;
+}
+
+.agenda-day-preview-title {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.35;
+    margin-bottom: 3px;
+}
+
+.agenda-day-preview-meta {
+    display: block;
+    font-size: 0.74rem;
+    color: #64748b;
+}
+
+.agenda-day-preview-empty {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0;
+    padding: 6px 0;
+}
+
+/* Kolom Kanan: Linimasa Agenda Terkelompok per Bulan */
+.agenda-timeline-main {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+}
+
+.agenda-month-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.agenda-month-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.agenda-month-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.agenda-month-heading-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.agenda-month-heading-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.agenda-timeline-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.agenda-timeline-item {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+}
+
+.agenda-tl-card {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+    min-width: 0;
+}
+
+.agenda-tl-card:hover {
+    border-color: #0ea5e9;
+    background: #fafdff;
+}
+
+.agenda-tl-date-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 68px;
+    flex-shrink: 0;
+}
+
+.agenda-tl-date-box {
+    width: 100%;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    background: #ffffff;
+}
+
+.agenda-tl-day {
+    font-variant-numeric: tabular-nums;
+    padding: 7px 4px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.1;
+}
+
+.agenda-tl-day.is-range {
+    font-size: 0.92rem;
+    padding: 9px 3px;
+}
+
+.agenda-tl-month {
+    background: #0ea5e9;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 0;
+    text-transform: uppercase;
+}
+
+.agenda-tl-duration {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #64748b;
+    text-align: center;
+}
+
+.agenda-tl-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.agenda-tl-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.agenda-tl-top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.agenda-tl-detail-hint {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #0ea5e9;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.agenda-tl-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+    margin: 0 0 8px 0;
+}
+
+.agenda-tl-card:hover .agenda-tl-title {
+    color: #0284c7;
+}
+
+.agenda-tl-desc {
+    font-size: 0.86rem;
+    color: #64748b;
+    line-height: 1.55;
+    margin: 0 0 10px 0;
+}
+
+.agenda-tl-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    font-size: 0.81rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.agenda-tl-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.agenda-tl-meta-item i {
+    color: #0ea5e9;
+    font-size: 0.84rem;
+}
+
+@media (max-width: 991px) {
+    .agenda-concept-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .agenda-calendar-aside {
+        position: static;
+    }
+
+    .agenda-calendar-card {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+@media (max-width: 768px) {
+    .agenda-timeline-rail {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .agenda-tl-card {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .agenda-tl-date-col {
+        flex-direction: row;
+        width: auto;
+        gap: 10px;
+    }
+
+    .agenda-tl-date-box {
+        width: 64px;
+    }
+
+    .agenda-tl-duration {
+        margin-top: 0;
+    }
+}
+
+/* ==========================================================================
+   HALAMAN INFORMASI - HERO CAROUSEL (3 TERBARU) & TERPOPULER
+   ========================================================================== */
+.info-highlight-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 36px;
+    align-items: stretch;
+}
+
+.info-hero-carousel {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid #e2e8f0;
+    min-height: 410px;
+    height: 100%;
+}
+
+.info-hero-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 410px;
+}
+
+.info-hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease;
+    display: block;
+    text-decoration: none !important;
+}
+
+.info-hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.info-hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.info-hero-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 3.5rem;
+}
+
+.info-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.34) 52%, rgba(15, 23, 42, 0.04) 100%);
+}
+
+.info-hero-content {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 22px;
+    padding-right: 76px;
+    z-index: 2;
+}
+
+.info-hero-badge {
+    display: inline-block;
+    background: #0ea5e9;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.info-hero-date {
+    display: block;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.info-hero-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.info-hero-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+}
+
+.info-hero-btn {
+    font-family: inherit;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    color: #1e293b;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.info-hero-btn:hover {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+    color: #ffffff;
+}
+
+.info-hero-dots {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.info-hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.48);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.info-hero-dot.is-active {
+    width: 20px;
+    border-radius: 4px;
+    background: #0ea5e9;
+}
+
+/* Panel Kanan: Informasi Terpopuler */
+.info-popular-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.info-popular-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.info-popular-header i {
+    color: #0ea5e9;
+    font-size: 0.95rem;
+}
+
+.info-popular-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.info-popular-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.info-popular-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    text-decoration: none !important;
+}
+
+.info-popular-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-popular-rank {
+    font-variant-numeric: tabular-nums;
+    width: 20px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+.info-popular-rank.is-top {
+    color: #0ea5e9;
+}
+
+.info-popular-thumb {
+    width: 72px;
+    height: 52px;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+.info-popular-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.info-popular-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-popular-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.35;
+    margin-bottom: 3px;
+    transition: color 0.15s ease;
+}
+
+.info-popular-item:hover .info-popular-name {
+    color: #0ea5e9;
+}
+
+.info-popular-views {
+    display: block;
+    font-size: 0.76rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+@media (max-width: 991px) {
+    .info-highlight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-hero-carousel,
+    .info-hero-slides {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 576px) {
+    .info-hero-carousel,
+    .info-hero-slides {
+        min-height: 250px;
+    }
+
+    .info-hero-content {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        padding-right: 0;
+    }
+
+    .info-hero-title {
+        font-size: 1.15rem;
+    }
+
+    .info-hero-dots {
+        top: 20px;
+        left: 16px;
+        right: auto;
+        bottom: auto;
+    }
+}
+
+/* Top Inline Search & Filter Bar on Informasi Page */
+.info-top-filter-bar {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+}
+
+.info-top-filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.info-top-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.info-top-search-box i {
+    position: absolute;
+    left: 14px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.info-top-input,
+.info-top-select {
+    font-family: inherit;
+    width: 100%;
+    height: 42px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.18s ease;
+}
+
+.info-top-input {
+    padding: 0 14px 0 38px;
+}
+
+.info-top-input::placeholder {
+    color: #94a3b8;
+}
+
+.info-top-select {
+    padding: 0 34px 0 12px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.info-top-input:focus,
+.info-top-select:focus {
+    border-color: #0ea5e9;
+}
+
+.info-top-select-wrap {
+    position: relative;
+}
+
+.info-top-select-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 0.75rem;
+    pointer-events: none;
+}
+
+.info-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-top-submit-btn {
+    font-family: inherit;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    border: 1px solid #0ea5e9;
+    background: #0ea5e9;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.info-top-submit-btn:hover {
+    background: #0284c7;
+    border-color: #0284c7;
+}
+
+.info-top-reset-btn {
+    font-family: inherit;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.info-top-reset-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #1e293b;
+}
+
+@media (max-width: 991px) {
+    .info-top-filter-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .info-top-search-box,
+    .info-top-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 576px) {
+    .info-top-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .info-top-submit-btn {
+        flex: 1;
+        justify-content: center;
     }
 }

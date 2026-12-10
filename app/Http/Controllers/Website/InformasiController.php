@@ -63,6 +63,20 @@ class InformasiController extends Controller
 
         $posts = $query->latest('created_at')->paginate(9);
 
+        // 3 informasi terbaru untuk carousel & 5 informasi terpopuler untuk panel kanan
+        $carouselPosts = Post::with(['kategori:id_kategori,kategori'])
+            ->where('status', 2)
+            ->latest('created_at')
+            ->take(3)
+            ->get();
+
+        $popularPosts = Post::with(['kategori:id_kategori,kategori'])
+            ->where('status', 2)
+            ->orderByDesc('view_count')
+            ->latest('created_at')
+            ->take(5)
+            ->get();
+
         $kategoriList = Kategori::all();
         $popularHashtags = Hashtag::whereHas('posts', function ($query) {
             $query->where('status', 2);
@@ -75,6 +89,8 @@ class InformasiController extends Controller
 
         return view('websites.informasi.view', compact(
             'posts',
+            'carouselPosts',
+            'popularPosts',
             'kategoriList',
             'popularHashtags',
             'jenisList',

@@ -1,6 +1,6 @@
 @extends('layouts.websites')
 
-@section('title', 'Agenda Kegiatan')
+@section('title', 'Jadwal Pelatihan')
 
 @section('content')
 
@@ -12,9 +12,9 @@
             <div class="profile-breadcrumb">
                 <a href="{{ url('/') }}">BERANDA</a>
                 <span class="separator">/</span>
-                <span class="current">AGENDA</span>
+                <span class="current">JADWAL PELATIHAN</span>
             </div>
-            <h1 class="profile-banner-title">Agenda</h1>
+            <h1 class="profile-banner-title">Jadwal Pelatihan</h1>
         </div>
     </div>
 
@@ -27,7 +27,7 @@
                 <div>
                     <h2 class="informasi-section-heading mb-0"
                         style="font-size: 1.55rem; font-weight: 700; color: #1e293b;">
-                        Agenda Kegiatan
+                        Jadwal Pelatihan
                     </h2>
                 </div>
 
@@ -89,7 +89,7 @@
                             <label class="agenda-filter-label" for="agendaFilterSearch">Pencarian</label>
                             <div class="agenda-search-wrapper">
                                 <input type="text" name="q" id="agendaFilterSearch" class="agenda-filter-input"
-                                    placeholder="Cari Event ..." value="{{ $search ?? '' }}">
+                                    placeholder="Cari Jadwal Pelatihan ..." value="{{ $search ?? '' }}">
                             </div>
                         </div>
                     </div>
@@ -112,118 +112,247 @@
 
 
 
-            <!-- Agenda Grid Container (Matching Reference Screenshot - 3 Columns Grid) -->
-            <div class="agenda-page-grid">
-                @forelse ($agendas as $a)
-                    @php
-                        $tglAwal = $a->tgl_awal ? \Carbon\Carbon::parse($a->tgl_awal) : null;
-                        $tglAkhirObj = $a->tgl_akhir ? \Carbon\Carbon::parse($a->tgl_akhir) : null;
+            @php
+                $nowWita = \Carbon\Carbon::now('Asia/Makassar');
+                $todayWitaStr = $nowWita->format('Y-m-d');
 
-                        $dayNum = '01';
-                        $monthCode = 'JAN';
+                $calendarItems = ($calendarAgendas ?? collect())->map(function ($ca) use ($nowWita) {
+                    $cAwal = $ca->tgl_awal ? \Carbon\Carbon::parse($ca->tgl_awal) : null;
+                    $cAkhir = $ca->tgl_akhir ? \Carbon\Carbon::parse($ca->tgl_akhir) : null;
+                    $cAkhirVal = $cAkhir ? $cAkhir->copy()->endOfDay() : ($cAwal ? $cAwal->copy()->endOfDay() : null);
 
-                        if ($tglAwal) {
-                            $dayNum = $tglAwal->format('d');
-                            $monthCode = bulan_indo($tglAwal);
-
-                            if ($tglAkhirObj && $tglAkhirObj->format('Y-m-d') !== $tglAwal->format('Y-m-d')) {
-                                if ($tglAwal->format('m-Y') === $tglAkhirObj->format('m-Y')) {
-                                    $dayNum = $tglAwal->format('d') . '-' . $tglAkhirObj->format('d');
-                                }
-                            }
+                    $cStatusText = 'Belum Dimulai';
+                    $cStatusClass = 'status-upcoming-badge';
+                    if ($cAwal && $cAkhirVal) {
+                        if ($nowWita->between($cAwal->copy()->startOfDay(), $cAkhirVal)) {
+                            $cStatusText = 'Sedang Berlangsung';
+                            $cStatusClass = 'status-active-badge';
+                        } elseif ($nowWita->gt($cAkhirVal)) {
+                            $cStatusText = 'Selesai';
+                            $cStatusClass = 'status-ended-badge';
                         }
+                    }
 
-                        // Format rentang tanggal awal s.d. tanggal akhir
-                        $dateFormatted = \App\Helpers\DateHelper::formatRentangAgenda($a->tgl_awal, $a->tgl_akhir);
+                    $cDateWithDay = \App\Helpers\DateHelper::formatAgendaDenganHari($ca->tgl_awal, $ca->tgl_akhir);
 
-                        // Format tanggal pendek (09.01.26)
-                        $dateShort = '-';
-                        if ($tglAwal) {
-                            $dateShort = $tglAwal->format('d.m.y');
-                            if ($tglAkhirObj && $tglAkhirObj->format('Y-m-d') !== $tglAwal->format('Y-m-d')) {
-                                $dateShort .= ' - ' . $tglAkhirObj->format('d.m.y');
-                            }
+                    $cTime = '';
+                    if ($ca->jam_mulai) {
+                        $cTime = \Carbon\Carbon::parse($ca->jam_mulai)->format('H:i');
+                        if ($ca->jam_akhir) {
+                            $cTime .= ' - ' . \Carbon\Carbon::parse($ca->jam_akhir)->format('H:i');
                         }
+                        $cTime .= ' WITA';
+                    }
 
-                        // Format rentang jam awal s.d. jam akhir
-                        $timeFormatted = '';
-                        if ($a->jam_mulai) {
-                            $jamMulai = \Carbon\Carbon::parse($a->jam_mulai)->format('H:i');
-                            $timeFormatted = $jamMulai;
-                            if ($a->jam_akhir) {
-                                $jamAkhir = \Carbon\Carbon::parse($a->jam_akhir)->format('H:i');
-                                $timeFormatted .= ' - ' . $jamAkhir;
-                            }
-                            $timeFormatted .= ' WITA';
-                        }
+                    return [
+                        'id' => $ca->id_agenda,
+                        'title' => $ca->nama,
+                        'start' => $cAwal ? $cAwal->format('Y-m-d') : null,
+                        'end' => ($cAkhir ?? $cAwal) ? ($cAkhir ?? $cAwal)->format('Y-m-d') : null,
+                        'date' => $cDateWithDay,
+                        'time' => $cTime,
+                        'location' => $ca->tempat ?? '',
+                        'description' => $ca->deskripsi ?? '',
+                        'statusText' => $cStatusText,
+                        'statusClass' => $cStatusClass,
+                    ];
+                })->values();
 
-                        $now = \Carbon\Carbon::now();
-                        $tglAkhirVal = $tglAkhirObj
-                            ? $tglAkhirObj->copy()->endOfDay()
-                            : ($tglAwal
-                                ? $tglAwal->copy()->endOfDay()
-                                : null);
+                // Kalender kiri otomatis menampilkan tanggal & bulan yang sedang berjalan (WITA)
+                $initialCalDate = $todayWitaStr;
 
-                        $statusText = 'Belum Dimulai';
-                        $statusBadgeClass = 'status-upcoming-badge';
+                // Kelompokkan item linimasa per Bulan & Tahun
+                $groupedAgendas = $agendas->getCollection()->groupBy(function ($item) {
+                    if (!$item->tgl_awal) {
+                        return 'Lainnya';
+                    }
+                    $dt = \Carbon\Carbon::parse($item->tgl_awal);
+                    return bulan_indo_full($dt) . ' ' . $dt->format('Y');
+                });
+            @endphp
 
-                        if ($tglAwal && $tglAkhirVal) {
-                            if ($now->between($tglAwal->copy()->startOfDay(), $tglAkhirVal)) {
-                                $statusText = 'Sedang Berlangsung';
-                                $statusBadgeClass = 'status-active-badge';
-                            } elseif ($now->gt($tglAkhirVal)) {
-                                $statusText = 'Selesai';
-                                $statusBadgeClass = 'status-ended-badge';
-                            }
-                        }
-                    @endphp
-
-                    <div class="agenda-ref-card" style="cursor: pointer;" data-title="{{ e($a->nama) }}"
-                        data-status-text="{{ $statusText }}" data-status-class="{{ $statusBadgeClass }}"
-                        data-date="{{ $dateFormatted }}" data-date-short="{{ $dateShort }}"
-                        data-time="{{ $timeFormatted }}" data-location="{{ e($a->tempat ?? '') }}"
-                        data-description="{{ e($a->deskripsi ?? '') }}" onclick="openAgendaModalFromCard(this)">
-                        <!-- Left Calendar Date Badge Box -->
-                        <div class="agenda-ref-date-box">
-                            <div class="agenda-ref-day" style="{{ strlen($dayNum) > 2 ? 'font-size: 1.05rem;' : '' }}">
-                                {{ $dayNum }}
-                            </div>
-                            <div class="agenda-ref-month">{{ $monthCode }}</div>
+            <!-- KONSEP SPLIT: KALENDER MINI + LINIMASA AGENDA -->
+            <div class="agenda-concept-layout">
+                <!-- Kolom Kiri: Kalender Mini Interaktif -->
+                <aside class="agenda-calendar-aside">
+                    <div class="agenda-calendar-card" id="agendaMiniCalendar">
+                        <div class="agenda-cal-header">
+                            <button type="button" class="agenda-cal-btn" id="agendaCalPrev" title="Bulan Sebelumnya" aria-label="Bulan Sebelumnya">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <h3 class="agenda-cal-month-title" id="agendaCalMonthLabel">-</h3>
+                            <button type="button" class="agenda-cal-btn" id="agendaCalNext" title="Bulan Berikutnya" aria-label="Bulan Berikutnya">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
                         </div>
 
-                        <!-- Right Content Details -->
-                        <div class="agenda-ref-details">
-                            <span class="agenda-ref-status {{ $statusBadgeClass }}">{{ $statusText }}</span>
-                            <h3 class="agenda-ref-title">
-                                <a href="javascript:void(0)"
-                                    onclick="openAgendaModalFromCard(this.closest('.agenda-ref-card')); event.stopPropagation();"
-                                    title="{{ $a->nama }}">
-                                    {{ $a->nama }}
-                                </a>
-                            </h3>
-                            <div class="agenda-ref-meta-row">
-                                <span class="agenda-ref-meta-item" title="Tanggal Pelaksanaan">
+                        <div class="agenda-cal-weekdays">
+                            <span>Min</span>
+                            <span>Sen</span>
+                            <span>Sel</span>
+                            <span>Rab</span>
+                            <span>Kam</span>
+                            <span>Jum</span>
+                            <span>Sab</span>
+                        </div>
+
+                        <div class="agenda-cal-days" id="agendaCalDaysGrid"></div>
+
+                        <div class="agenda-day-preview" id="agendaDayPreview" style="display: none;">
+                            <div class="agenda-day-preview-head">
+                                <span class="agenda-day-preview-date" id="agendaDayPreviewTitle">-</span>
+                                <button type="button" class="agenda-day-preview-clear" id="agendaDayPreviewClear">Tutup</button>
+                            </div>
+                            <div class="agenda-day-preview-list" id="agendaDayPreviewList"></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Kolom Kanan: Linimasa Agenda Terkelompok per Bulan -->
+                <div class="agenda-timeline-main">
+                    @forelse ($groupedAgendas as $monthLabel => $itemsInMonth)
+                        <div class="agenda-month-group">
+                            <div class="agenda-month-heading">
+                                <div class="agenda-month-heading-left">
                                     <i class="fa-regular fa-calendar text-blue"></i>
-                                    <span>{{ $dateShort }}</span>
-                                </span>
-                                @if ($timeFormatted)
-                                    <span class="agenda-ref-meta-item" title="Waktu Pelaksanaan">
-                                        <i class="fa-regular fa-clock text-blue"></i>
-                                        <span>{{ $timeFormatted }}</span>
-                                    </span>
-                                @endif
+                                    <h3 class="agenda-month-heading-title">{{ $monthLabel }}</h3>
+                                </div>
+                            </div>
+
+                            <div class="agenda-timeline-rail">
+                                @foreach ($itemsInMonth as $a)
+                                    @php
+                                        $tglAwal = $a->tgl_awal ? \Carbon\Carbon::parse($a->tgl_awal) : null;
+                                        $tglAkhirObj = $a->tgl_akhir ? \Carbon\Carbon::parse($a->tgl_akhir) : null;
+
+                                        $dayNum = '01';
+                                        $monthCode = 'JAN';
+                                        $durasiHari = '1 Hari';
+
+                                        if ($tglAwal) {
+                                            $dayNum = $tglAwal->format('d');
+                                            $monthCode = bulan_indo($tglAwal);
+
+                                            if ($tglAkhirObj && $tglAkhirObj->format('Y-m-d') !== $tglAwal->format('Y-m-d')) {
+                                                if ($tglAwal->format('m-Y') === $tglAkhirObj->format('m-Y')) {
+                                                    $dayNum = $tglAwal->format('d') . '-' . $tglAkhirObj->format('d');
+                                                }
+                                                $diffDays = $tglAwal->copy()->startOfDay()->diffInDays($tglAkhirObj->copy()->startOfDay()) + 1;
+                                                $durasiHari = $diffDays . ' Hari';
+                                            }
+                                        }
+
+                                        $dateWithDay = \App\Helpers\DateHelper::formatAgendaDenganHari($a->tgl_awal, $a->tgl_akhir);
+
+                                        $dateShort = '-';
+                                        if ($tglAwal) {
+                                            $dateShort = $tglAwal->format('d.m.y');
+                                            if ($tglAkhirObj && $tglAkhirObj->format('Y-m-d') !== $tglAwal->format('Y-m-d')) {
+                                                $dateShort .= ' - ' . $tglAkhirObj->format('d.m.y');
+                                            }
+                                        }
+
+                                        $timeFormatted = '';
+                                        if ($a->jam_mulai) {
+                                            $jamMulai = \Carbon\Carbon::parse($a->jam_mulai)->format('H:i');
+                                            $timeFormatted = $jamMulai;
+                                            if ($a->jam_akhir) {
+                                                $jamAkhir = \Carbon\Carbon::parse($a->jam_akhir)->format('H:i');
+                                                $timeFormatted .= ' - ' . $jamAkhir;
+                                            }
+                                            $timeFormatted .= ' WITA';
+                                        }
+
+                                        $tglAkhirVal = $tglAkhirObj
+                                            ? $tglAkhirObj->copy()->endOfDay()
+                                            : ($tglAwal ? $tglAwal->copy()->endOfDay() : null);
+
+                                        $statusText = 'Belum Dimulai';
+                                        $statusBadgeClass = 'status-upcoming-badge';
+                                        $nodeClass = '';
+
+                                        if ($tglAwal && $tglAkhirVal) {
+                                            if ($nowWita->between($tglAwal->copy()->startOfDay(), $tglAkhirVal)) {
+                                                $statusText = 'Sedang Berlangsung';
+                                                $statusBadgeClass = 'status-active-badge';
+                                                $nodeClass = 'status-active-node';
+                                            } elseif ($nowWita->gt($tglAkhirVal)) {
+                                                $statusText = 'Selesai';
+                                                $statusBadgeClass = 'status-ended-badge';
+                                                $nodeClass = 'status-ended-node';
+                                            }
+                                        }
+
+                                        $excerpt = trim(strip_tags($a->deskripsi ?? ''));
+                                    @endphp
+
+                                    <div class="agenda-timeline-item">
+                                        <div class="agenda-tl-card"
+                                            data-title="{{ e($a->nama) }}"
+                                            data-status-text="{{ $statusText }}"
+                                            data-status-class="{{ $statusBadgeClass }}"
+                                            data-date="{{ $dateWithDay }}"
+                                            data-time="{{ $timeFormatted }}"
+                                            data-location="{{ e($a->tempat ?? '') }}"
+                                            data-description="{{ e($a->deskripsi ?? '') }}"
+                                            onclick="openAgendaModalFromCard(this)">
+
+                                            <div class="agenda-tl-date-col">
+                                                <div class="agenda-tl-date-box">
+                                                    <div class="agenda-tl-day {{ strlen($dayNum) > 2 ? 'is-range' : '' }}">
+                                                        {{ $dayNum }}
+                                                    </div>
+                                                    <div class="agenda-tl-month">{{ $monthCode }}</div>
+                                                </div>
+                                                <span class="agenda-tl-duration">{{ $durasiHari }}</span>
+                                            </div>
+
+                                            <div class="agenda-tl-body">
+                                                <div class="agenda-tl-top">
+                                                    <div class="agenda-tl-top-left">
+                                                        <span class="agenda-ref-status mb-0 {{ $statusBadgeClass }}">{{ $statusText }}</span>
+                                                    </div>
+                                                </div>
+
+                                                <h3 class="agenda-tl-title">{{ $a->nama }}</h3>
+
+                                                @if ($excerpt !== '')
+                                                    <p class="agenda-tl-desc">{{ \Illuminate\Support\Str::limit($excerpt, 130) }}</p>
+                                                @endif
+
+                                                <div class="agenda-tl-meta-row">
+                                                    <span class="agenda-tl-meta-item" title="Tanggal Pelaksanaan">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <span>{{ $dateShort }}</span>
+                                                    </span>
+                                                    @if ($timeFormatted)
+                                                        <span class="agenda-tl-meta-item" title="Waktu Pelaksanaan">
+                                                            <i class="fa-regular fa-clock"></i>
+                                                            <span>{{ $timeFormatted }}</span>
+                                                        </span>
+                                                    @endif
+                                                    @if (!empty($a->tempat))
+                                                        <span class="agenda-tl-meta-item" title="Lokasi">
+                                                            <i class="fa-solid fa-location-dot"></i>
+                                                            <span>{{ $a->tempat }}</span>
+                                                        </span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
-                    </div>
-                @empty
-                    <div class="informasi-empty-state" style="grid-column: 1 / -1;">
-                        <i class="fa-regular fa-calendar-xmark empty-icon"></i>
-                        <h3 class="empty-title">Tidak Ada Agenda Kegiatan</h3>
-                        <p class="empty-desc">Maaf, belum ada data agenda kegiatan yang sesuai dengan kriteria filter
-                            pilihan Anda.</p>
-                        <a href="{{ url('/agenda') }}" class="btn-outline-blue mt-3">Reset Filter</a>
-                    </div>
-                @endforelse
+                    @empty
+                        <div class="informasi-empty-state">
+                            <i class="fa-regular fa-calendar-xmark empty-icon"></i>
+                            <h3 class="empty-title">Tidak Ada Jadwal Pelatihan</h3>
+                            <p class="empty-desc">Maaf, belum ada data jadwal pelatihan yang sesuai dengan kriteria filter pilihan Anda.</p>
+                            <a href="{{ url('/agenda') }}" class="btn-outline-blue mt-3">Reset Filter</a>
+                        </div>
+                    @endforelse
+                </div>
             </div>
 
             <!-- Custom Pagination -->
@@ -232,7 +361,7 @@
                     <div class="pagination-info-text">
                         Menampilkan {{ $agendas->firstItem() }} - {{ $agendas->lastItem() }} dari total
                         {{ $agendas->total() }}
-                        data agenda
+                        jadwal pelatihan
                     </div>
 
                     <ul class="custom-pagination-list">
@@ -248,14 +377,40 @@
                             </li>
                         @endif
 
-                        @foreach ($agendas->getUrlRange(1, $agendas->lastPage()) as $page => $url)
-                            @if ($page == $agendas->currentPage())
+                        @php
+                            $curPage = $agendas->currentPage();
+                            $lastPage = $agendas->lastPage();
+                            $pageNumbers = [];
+
+                            if ($lastPage <= 7) {
+                                $pageNumbers = range(1, $lastPage);
+                            } else {
+                                $pageNumbers[] = 1;
+                                if ($curPage > 3) {
+                                    $pageNumbers[] = '...';
+                                }
+                                for ($p = max(2, $curPage - 1); $p <= min($lastPage - 1, $curPage + 1); $p++) {
+                                    $pageNumbers[] = $p;
+                                }
+                                if ($curPage < $lastPage - 2) {
+                                    $pageNumbers[] = '...';
+                                }
+                                $pageNumbers[] = $lastPage;
+                            }
+                        @endphp
+
+                        @foreach ($pageNumbers as $page)
+                            @if ($page === '...')
+                                <li class="page-item disabled">
+                                    <span class="page-link">...</span>
+                                </li>
+                            @elseif ($page == $curPage)
                                 <li class="page-item active">
                                     <span class="page-link">{{ $page }}</span>
                                 </li>
                             @else
                                 <li class="page-item">
-                                    <a href="{{ $url }}" class="page-link">{{ $page }}</a>
+                                    <a href="{{ $agendas->url($page) }}" class="page-link">{{ $page }}</a>
                                 </li>
                             @endif
                         @endforeach
@@ -297,9 +452,9 @@
                         <span class="agenda-custom-badge" id="agendaModalStatusBadge">Belum Dimulai</span>
                     </div>
 
-                    <!-- Judul Agenda di Atas Berwarna Biru -->
+                    <!-- Judul Jadwal di Atas Berwarna Biru -->
                     <div class="agenda-field-block">
-                        <h3 class="agenda-val-title" id="agendaModalTitle">Judul Agenda Kegiatan</h3>
+                        <h3 class="agenda-val-title" id="agendaModalTitle">Judul Jadwal Pelatihan</h3>
                     </div>
 
                     <!-- Mulai (Date & Time) -->
@@ -386,16 +541,16 @@
             }, 3200);
         }
 
-        function openAgendaModalFromCard(cardEl) {
-            if (!cardEl) return;
+        function openAgendaModalFromData(item) {
+            if (!item) return;
 
-            const title = cardEl.getAttribute('data-title') || 'Agenda Kegiatan';
-            const statusText = cardEl.getAttribute('data-status-text') || 'Belum Dimulai';
-            const statusClass = cardEl.getAttribute('data-status-class') || 'status-upcoming-badge';
-            const date = cardEl.getAttribute('data-date-short') || cardEl.getAttribute('data-date') || '-';
-            const time = cardEl.getAttribute('data-time') || '';
-            const location = cardEl.getAttribute('data-location') || '';
-            const description = cardEl.getAttribute('data-description') || '';
+            const title = item.title || 'Jadwal Pelatihan';
+            const statusText = item.statusText || 'Belum Dimulai';
+            const statusClass = item.statusClass || 'status-upcoming-badge';
+            const date = item.date || '-';
+            const time = item.time || '';
+            const location = item.location || '';
+            const description = item.description || '';
 
             const modal = document.getElementById('agendaDetailModal');
             const badgeEl = document.getElementById('agendaModalStatusBadge');
@@ -454,6 +609,19 @@
             }
         }
 
+        function openAgendaModalFromCard(cardEl) {
+            if (!cardEl) return;
+            openAgendaModalFromData({
+                title: cardEl.getAttribute('data-title') || 'Jadwal Pelatihan',
+                statusText: cardEl.getAttribute('data-status-text') || 'Belum Dimulai',
+                statusClass: cardEl.getAttribute('data-status-class') || 'status-upcoming-badge',
+                date: cardEl.getAttribute('data-date') || '-',
+                time: cardEl.getAttribute('data-time') || '',
+                location: cardEl.getAttribute('data-location') || '',
+                description: cardEl.getAttribute('data-description') || ''
+            });
+        }
+
         function closeAgendaDetailModal() {
             const modal = document.getElementById('agendaDetailModal');
             if (modal) {
@@ -484,7 +652,7 @@
                 fbBtn.addEventListener('click', function() {
                     const item = window._currentAgenda || {};
                     const url = item.url || (window.location.origin + '/agenda');
-                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const title = item.title || 'Jadwal Pelatihan Balatkop-UK Prov. Kalsel';
                     const fbUrl =
                         `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(title + ' - Balatkop-UK Prov. Kalsel')}`;
                     window.open(fbUrl, '_blank', 'width=620,height=520,scrollbars=yes,resizable=yes');
@@ -495,7 +663,7 @@
             if (waBtn) {
                 waBtn.addEventListener('click', function() {
                     const item = window._currentAgenda || {};
-                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const title = item.title || 'Jadwal Pelatihan Balatkop-UK Prov. Kalsel';
                     const date = item.date || '';
                     const time = item.time || '';
                     const loc = item.location || '';
@@ -505,7 +673,7 @@
                     if (date && date !== '-') msg += `📅 *Tanggal:* ${date}\n`;
                     if (time) msg += `⏰ *Waktu:* ${time}\n`;
                     if (loc) msg += `📍 *Tempat:* ${loc}\n`;
-                    msg += `\nInformasi Agenda Balatkop-UK Prov. Kalsel:\n${url}`;
+                    msg += `\nInformasi Jadwal Pelatihan Balatkop-UK Prov. Kalsel:\n${url}`;
 
                     const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
                     window.open(waUrl, '_blank');
@@ -516,7 +684,7 @@
             if (igBtn) {
                 igBtn.addEventListener('click', function() {
                     const item = window._currentAgenda || {};
-                    const title = item.title || 'Agenda Balatkop-UK Prov. Kalsel';
+                    const title = item.title || 'Jadwal Pelatihan Balatkop-UK Prov. Kalsel';
                     const date = item.date || '';
                     const time = item.time || '';
                     const loc = item.location || '';
@@ -538,7 +706,7 @@
                         if (navigator.clipboard) {
                             navigator.clipboard.writeText(copyText).then(() => {
                                 showAgendaToast(
-                                    'Informasi & link agenda disalin! Membuka Instagram...');
+                                    'Informasi & link jadwal pelatihan disalin! Membuka Instagram...');
                                 setTimeout(() => {
                                     window.open('https://www.instagram.com/', '_blank');
                                 }, 800);
@@ -571,6 +739,163 @@
                     }
                 });
             }
+
+            // Kalender Mini Interaktif
+            (function initAgendaMiniCalendar() {
+                const events = @json($calendarItems);
+                const todayIso = @json($todayWitaStr);
+                const initialIso = @json($initialCalDate);
+
+                const monthNames = [
+                    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+                ];
+
+                const monthLabelEl = document.getElementById('agendaCalMonthLabel');
+                const daysGridEl = document.getElementById('agendaCalDaysGrid');
+                const prevBtn = document.getElementById('agendaCalPrev');
+                const nextBtn = document.getElementById('agendaCalNext');
+                const previewWrap = document.getElementById('agendaDayPreview');
+                const previewTitle = document.getElementById('agendaDayPreviewTitle');
+                const previewList = document.getElementById('agendaDayPreviewList');
+                const previewClear = document.getElementById('agendaDayPreviewClear');
+
+                if (!monthLabelEl || !daysGridEl) return;
+
+                function parseIsoParts(iso) {
+                    const p = (iso || todayIso).split('-').map(Number);
+                    return { y: p[0], m: p[1] - 1, d: p[2] };
+                }
+
+                function toIso(y, m, d) {
+                    const mm = String(m + 1).padStart(2, '0');
+                    const dd = String(d).padStart(2, '0');
+                    return `${y}-${mm}-${dd}`;
+                }
+
+                function eventsForIso(iso) {
+                    return events.filter(ev => ev.start && iso >= ev.start && iso <= (ev.end || ev.start));
+                }
+
+                const initParts = parseIsoParts(initialIso);
+                let viewYear = initParts.y;
+                let viewMonth = initParts.m;
+                let selectedIso = todayIso;
+
+                function renderDayPreview(iso) {
+                    if (!previewWrap || !previewTitle || !previewList) return;
+                    const p = parseIsoParts(iso);
+                    previewTitle.textContent = `${p.d} ${monthNames[p.m]} ${p.y}`;
+
+                    previewList.innerHTML = '';
+                    const dayEvents = eventsForIso(iso);
+
+                    if (dayEvents.length === 0) {
+                        const emptyP = document.createElement('p');
+                        emptyP.className = 'agenda-day-preview-empty';
+                        emptyP.textContent = 'Tidak ada jadwal pelatihan pada tanggal ini.';
+                        previewList.appendChild(emptyP);
+                    } else {
+                        dayEvents.forEach(ev => {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'agenda-day-preview-item';
+
+                            const titleSpan = document.createElement('span');
+                            titleSpan.className = 'agenda-day-preview-title';
+                            titleSpan.textContent = ev.title;
+
+                            const metaSpan = document.createElement('span');
+                            metaSpan.className = 'agenda-day-preview-meta';
+                            metaSpan.textContent = [ev.time, ev.location].filter(Boolean).join(' • ') || ev.statusText;
+
+                            btn.appendChild(titleSpan);
+                            btn.appendChild(metaSpan);
+                            btn.addEventListener('click', () => openAgendaModalFromData(ev));
+                            previewList.appendChild(btn);
+                        });
+                    }
+
+                    previewWrap.style.display = 'block';
+                }
+
+                function renderCalendar() {
+                    monthLabelEl.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+                    daysGridEl.innerHTML = '';
+
+                    const firstDayWeekday = new Date(viewYear, viewMonth, 1).getDay();
+                    const totalDays = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+                    for (let i = 0; i < firstDayWeekday; i++) {
+                        const emptyCell = document.createElement('span');
+                        emptyCell.className = 'agenda-cal-day is-empty';
+                        daysGridEl.appendChild(emptyCell);
+                    }
+
+                    for (let d = 1; d <= totalDays; d++) {
+                        const iso = toIso(viewYear, viewMonth, d);
+                        const dayEvents = eventsForIso(iso);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'agenda-cal-day';
+                        if (iso === todayIso) btn.classList.add('is-today');
+                        if (dayEvents.length > 0) btn.classList.add('has-event');
+                        if (iso === selectedIso) btn.classList.add('is-selected');
+
+                        const numSpan = document.createElement('span');
+                        numSpan.textContent = String(d);
+                        btn.appendChild(numSpan);
+
+                        if (dayEvents.length > 0) {
+                            const dot = document.createElement('span');
+                            dot.className = 'agenda-cal-dot';
+                            btn.appendChild(dot);
+                            btn.title = `${dayEvents.length} kegiatan`;
+                        }
+
+                        btn.addEventListener('click', () => {
+                            selectedIso = iso;
+                            renderCalendar();
+                            renderDayPreview(iso);
+                        });
+
+                        daysGridEl.appendChild(btn);
+                    }
+                }
+
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        viewMonth--;
+                        if (viewMonth < 0) {
+                            viewMonth = 11;
+                            viewYear--;
+                        }
+                        renderCalendar();
+                    });
+                }
+
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => {
+                        viewMonth++;
+                        if (viewMonth > 11) {
+                            viewMonth = 0;
+                            viewYear++;
+                        }
+                        renderCalendar();
+                    });
+                }
+
+                if (previewClear) {
+                    previewClear.addEventListener('click', () => {
+                        selectedIso = null;
+                        if (previewWrap) previewWrap.style.display = 'none';
+                        renderCalendar();
+                    });
+                }
+
+                renderCalendar();
+                renderDayPreview(todayIso);
+            })();
         });
     </script>
 @endpush

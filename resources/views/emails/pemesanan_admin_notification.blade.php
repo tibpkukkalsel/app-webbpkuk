@@ -172,10 +172,12 @@
                     <td class="data-label">Nama Pemohon</td>
                     <td class="data-val">{{ $pemesan->nama_pemohon }}</td>
                 </tr>
-                <tr>
-                    <td class="data-label">NIK</td>
-                    <td class="data-val">{{ $pemesan->nik }}</td>
-                </tr>
+                @if ($pemesan->nik)
+                    <tr>
+                        <td class="data-label">NIK</td>
+                        <td class="data-val">{{ $pemesan->nik }}</td>
+                    </tr>
+                @endif
                 <tr>
                     <td class="data-label">Instansi / Organisasi</td>
                     <td class="data-val">{{ $pemesan->instansi }}</td>
