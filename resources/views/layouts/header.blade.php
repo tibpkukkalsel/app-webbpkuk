@@ -1,21 +1,17 @@
 <!-- Sticky Header Navigation -->
 <header class="header" id="mainHeader">
     <div class="header-container">
-        <!-- Left: Logo Website (Primary on Desktop, Secondary on Mobile) -->
+        <!-- Left: Logo Provinsi Kalimantan Selatan -->
         <a href="/" class="brand-logo left-logo" title="Beranda">
             @php
-                $logoPrimary = $identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website');
-                $logoSecondary = $identitas->firstWhere('nama', 'Logo Website Secondary') ?? $identitas->firstWhere('nama', 'Logo Secondary');
+                $logoProvinsi = $identitas->firstWhere('nama', 'Logo Provinsi') ?? $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website Primary');
+                $logoPrimary = $identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Balatkop Primary');
+                $logoSecondary = $identitas->firstWhere('nama', 'Logo Website Secondary') ?? $identitas->firstWhere('nama', 'Logo Balatkop Sec') ?? $identitas->firstWhere('nama', 'Logo Secondary');
             @endphp
-            @if ($logoPrimary && $logoPrimary->keterangan)
-                <img src="{{ asset('storage/header/' . $logoPrimary->keterangan) }}"
-                    class="kalsel-emblem-svg logo-primary {{ empty($logoSecondary?->keterangan) ? 'logo-standalone' : '' }}"
-                    alt="Logo Website Primary">
-            @endif
-            @if ($logoSecondary && $logoSecondary->keterangan)
-                <img src="{{ asset('storage/header/' . $logoSecondary->keterangan) }}"
-                    class="kalsel-emblem-svg logo-secondary"
-                    alt="Logo Website Secondary">
+            @if ($logoProvinsi && $logoProvinsi->keterangan)
+                <img src="{{ asset('storage/header/' . $logoProvinsi->keterangan) }}"
+                    class="kalsel-emblem-svg"
+                    alt="Logo Provinsi Kalsel">
             @endif
         </a>
 
@@ -66,13 +62,30 @@
             </ul>
         </nav>
 
-        <!-- Center: BERANDA Home Button (Mobile Only) -->
+        <!-- Center: BERANDA Home Button & Logo Dividers (Mobile Column 2) -->
         <div class="header-home-wrap">
             <div class="header-logo-divider"></div>
             <a href="{{ url('/') }}" class="header-home-btn" title="Beranda">
                 <i class="fa-solid fa-house"></i>
                 <span>BERANDA</span>
             </a>
+            <div class="header-logo-divider"></div>
+        </div>
+
+        <!-- Right: Logo Website Secondary (Top) & Primary (Scrolled) -->
+        <div class="brand-logo right-logo">
+            <div class="balatkop-logo-wrap">
+                @if ($logoSecondary && $logoSecondary->keterangan)
+                    <img src="{{ asset('storage/header/' . $logoSecondary->keterangan) }}"
+                        class="logo-img logo-white {{ empty($logoPrimary?->keterangan) ? 'logo-standalone' : '' }}"
+                        alt="Logo Website Secondary">
+                @endif
+                @if ($logoPrimary && $logoPrimary->keterangan)
+                    <img src="{{ asset('storage/header/' . $logoPrimary->keterangan) }}"
+                        class="logo-img logo-blue {{ empty($logoSecondary?->keterangan) ? 'logo-standalone' : '' }}"
+                        alt="Logo Website Primary">
+                @endif
+            </div>
         </div>
     </div>
 </header>

@@ -30,10 +30,11 @@
 
         $defaultLogo = null;
         if (isset($identitas)) {
-            $logoItem = $identitas->firstWhere('nama', 'Logo Website Primary')
+            $logoItem = $identitas->firstWhere('nama', 'Logo Provinsi')
+                ?? $identitas->firstWhere('nama', 'Logo Pemprov')
+                ?? $identitas->firstWhere('nama', 'Logo Website Primary')
                 ?? $identitas->firstWhere('nama', 'Logo Website Secondary')
                 ?? $identitas->firstWhere('nama', 'Logo Website')
-                ?? $identitas->firstWhere('nama', 'Logo Pemprov')
                 ?? $identitas->firstWhere('nama', 'Logo Shortcut');
             if ($logoItem && !empty($logoItem->keterangan)) {
                 $defaultLogo = asset('storage/header/' . $logoItem->keterangan);

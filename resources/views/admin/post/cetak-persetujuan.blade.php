@@ -368,7 +368,7 @@
 
         <!-- KOP SURAT RESMI -->
         @php
-            $logoPemprov = $identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website');
+            $logoPemprov = $identitas->firstWhere('nama', 'Logo Provinsi') ?? $identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Website');
             $alamatItem = $identitas->firstWhere('nama', 'Alamat');
             $teleponItem = $identitas->firstWhere('nama', 'Telepon') ?? $identitas->firstWhere('nama', 'No Telepon') ?? $identitas->firstWhere('nama', 'Telepon Kantor');
             $emailItem = $identitas->firstWhere('nama', 'Email');

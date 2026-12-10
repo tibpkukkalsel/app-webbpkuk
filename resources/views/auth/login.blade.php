@@ -2,8 +2,9 @@
     @php
         $identitas = $identitas ?? collect();
         $logoPemprov =
-            $identitas->firstWhere('nama', 'Logo Website Primary') ??
-            ($identitas->firstWhere('nama', 'Logo Pemprov') ?? $identitas->firstWhere('nama', 'Logo Website'));
+            $identitas->firstWhere('nama', 'Logo Provinsi') ??
+            ($identitas->firstWhere('nama', 'Logo Pemprov') ??
+            ($identitas->firstWhere('nama', 'Logo Website Primary') ?? $identitas->firstWhere('nama', 'Logo Website')));
         $logoPemprovUrl =
             $logoPemprov && $logoPemprov->keterangan
                 ? asset('storage/header/' . $logoPemprov->keterangan)

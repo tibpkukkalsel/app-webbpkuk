@@ -10,19 +10,23 @@
                 <div class="footer-brand-logos">
                     @php
                         $logoPemprov = isset($identitas)
-                            ? ($identitas->firstWhere('nama', 'Logo Website Primary') ??
-                                ($identitas->firstWhere('nama', 'Logo Website 1') ??
+                            ? ($identitas->firstWhere('nama', 'Logo Provinsi') ??
                                 ($identitas->firstWhere('nama', 'Logo Pemprov') ??
+                                ($identitas->firstWhere('nama', 'Logo Website 1') ??
                                 $identitas->firstWhere('nama', 'Logo Website'))))
                             : null;
-                        $logo0 = isset($footer) ? $footer->firstWhere('nama', 'Logo 0') : null;
+                        $logoPrimary = isset($identitas)
+                            ? ($identitas->firstWhere('nama', 'Logo Website Primary') ??
+                                ($identitas->firstWhere('nama', 'Logo Balatkop Primary') ??
+                                $identitas->firstWhere('nama', 'Logo Balatkop Sec')))
+                            : null;
                     @endphp
                     @if ($logoPemprov && $logoPemprov->keterangan)
-                        <img src="{{ asset('storage/header/' . $logoPemprov->keterangan) }}" alt="Logo Website Primary"
+                        <img src="{{ asset('storage/header/' . $logoPemprov->keterangan) }}" alt="Logo Provinsi Kalsel"
                             class="footer-brand-img emblem">
                     @endif
-                    @if ($logo0 && $logo0->keterangan)
-                        <img src="{{ asset('storage/footer/' . $logo0->keterangan) }}" alt="Logo 0"
+                    @if ($logoPrimary && $logoPrimary->keterangan)
+                        <img src="{{ asset('storage/header/' . $logoPrimary->keterangan) }}" alt="Logo Website Primary"
                             class="footer-brand-img balatkop">
                     @endif
                     <div class="footer-brand-text">
