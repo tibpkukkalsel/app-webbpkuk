@@ -268,116 +268,78 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================
-    // 6. AGENDA KEGIATAN CAROUSEL CONTROLS
+    // 6 & 7. JADWAL PELATIHAN & PRODUK UMKM CAROUSEL CONTROLS
     // =========================================================
-    const agendaTrack = document.getElementById('agendaTrack');
-    const agendaPrevBtn = document.getElementById('agendaPrevBtn');
-    const agendaNextBtn = document.getElementById('agendaNextBtn');
-    const agendaCards = document.querySelectorAll('.agenda-card');
+    /**
+     * Bind desktop translateX arrow navigation and mobile native touch-scroll arrows.
+     */
+    function initResponsiveCarousel(trackId, wrapperSelector, cardSelector, prevBtnId, nextBtnId) {
+        const track = document.getElementById(trackId);
+        const wrapper = track ? track.closest(wrapperSelector) : null;
+        const prevBtn = document.getElementById(prevBtnId);
+        const nextBtn = document.getElementById(nextBtnId);
+        const cards = document.querySelectorAll(cardSelector);
 
-    if (agendaTrack && agendaCards.length > 0) {
-        let agendaIndex = 0;
-        
-        function getAgendaCardsPerView() {
+        if (!track || cards.length === 0) return;
+
+        let index = 0;
+
+        function getCardsPerView() {
             if (window.innerWidth <= 768) return 1;
             if (window.innerWidth <= 1024) return 2;
             return 3;
         }
 
-        function updateAgendaSlider() {
-            const cardsPerView = getAgendaCardsPerView();
-            const maxIndex = Math.max(0, agendaCards.length - cardsPerView);
-            if (agendaIndex > maxIndex) agendaIndex = maxIndex;
-            if (agendaIndex < 0) agendaIndex = 0;
-
-            const cardWidth = agendaCards[0].offsetWidth + 24;
-            agendaTrack.style.transform = `translateX(-${agendaIndex * cardWidth}px)`;
+        function isMobileSwipeMode() {
+            return window.innerWidth <= 991;
         }
 
-        if (agendaNextBtn) {
-            agendaNextBtn.addEventListener('click', () => {
-                const cardsPerView = getAgendaCardsPerView();
-                const maxIndex = Math.max(0, agendaCards.length - cardsPerView);
-                if (agendaIndex < maxIndex) {
-                    agendaIndex++;
-                } else {
-                    agendaIndex = 0;
+        function updateSlider() {
+            if (isMobileSwipeMode()) {
+                track.style.transform = '';
+                return;
+            }
+            if (wrapper) wrapper.scrollLeft = 0;
+            const cardsPerView = getCardsPerView();
+            const maxIndex = Math.max(0, cards.length - cardsPerView);
+            if (index > maxIndex) index = maxIndex;
+            if (index < 0) index = 0;
+
+            const cardWidth = cards[0].offsetWidth + 24;
+            track.style.transform = `translateX(-${index * cardWidth}px)`;
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (isMobileSwipeMode() && wrapper) {
+                    const step = cards[0].offsetWidth + 16;
+                    wrapper.scrollBy({ left: step, behavior: 'smooth' });
+                    return;
                 }
-                updateAgendaSlider();
+                const maxIndex = Math.max(0, cards.length - getCardsPerView());
+                index = index < maxIndex ? index + 1 : 0;
+                updateSlider();
             });
         }
 
-        if (agendaPrevBtn) {
-            agendaPrevBtn.addEventListener('click', () => {
-                const cardsPerView = getAgendaCardsPerView();
-                const maxIndex = Math.max(0, agendaCards.length - cardsPerView);
-                if (agendaIndex > 0) {
-                    agendaIndex--;
-                } else {
-                    agendaIndex = maxIndex;
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (isMobileSwipeMode() && wrapper) {
+                    const step = cards[0].offsetWidth + 16;
+                    wrapper.scrollBy({ left: -step, behavior: 'smooth' });
+                    return;
                 }
-                updateAgendaSlider();
+                const maxIndex = Math.max(0, cards.length - getCardsPerView());
+                index = index > 0 ? index - 1 : maxIndex;
+                updateSlider();
             });
         }
 
-        window.addEventListener('resize', updateAgendaSlider);
+        window.addEventListener('resize', updateSlider);
     }
 
-    // =========================================================
-    // 7. PRODUK UNGGULAN CAROUSEL CONTROLS
-    // =========================================================
-    const productsTrack = document.getElementById('productsTrack');
-    const prodPrevBtn = document.getElementById('prodPrevBtn');
-    const prodNextBtn = document.getElementById('prodNextBtn');
-    const productCards = document.querySelectorAll('.product-card');
-
-    if (productsTrack && productCards.length > 0) {
-        let productIndex = 0;
-
-        function getProdCardsPerView() {
-            if (window.innerWidth <= 768) return 1;
-            if (window.innerWidth <= 1024) return 2;
-            return 3;
-        }
-
-        function updateProductSlider() {
-            const cardsPerView = getProdCardsPerView();
-            const maxIndex = Math.max(0, productCards.length - cardsPerView);
-            if (productIndex > maxIndex) productIndex = maxIndex;
-            if (productIndex < 0) productIndex = 0;
-
-            const cardWidth = productCards[0].offsetWidth + 24;
-            productsTrack.style.transform = `translateX(-${productIndex * cardWidth}px)`;
-        }
-
-        if (prodNextBtn) {
-            prodNextBtn.addEventListener('click', () => {
-                const cardsPerView = getProdCardsPerView();
-                const maxIndex = Math.max(0, productCards.length - cardsPerView);
-                if (productIndex < maxIndex) {
-                    productIndex++;
-                } else {
-                    productIndex = 0;
-                }
-                updateProductSlider();
-            });
-        }
-
-        if (prodPrevBtn) {
-            prodPrevBtn.addEventListener('click', () => {
-                const cardsPerView = getProdCardsPerView();
-                const maxIndex = Math.max(0, productCards.length - cardsPerView);
-                if (productIndex > 0) {
-                    productIndex--;
-                } else {
-                    productIndex = maxIndex;
-                }
-                updateProductSlider();
-            });
-        }
-
-        window.addEventListener('resize', updateProductSlider);
-    }
+    initResponsiveCarousel('agendaTrack', '.agenda-carousel-wrapper', '.agenda-card', 'agendaPrevBtn', 'agendaNextBtn');
+    initResponsiveCarousel('productsTrack', '.products-carousel-wrapper', '.product-card', 'prodPrevBtn', 'prodNextBtn');
 
     // =========================================================
     // 8. MOBILE BOTTOM NAVIGATION & SUB-MENU SHEETS LOGIC

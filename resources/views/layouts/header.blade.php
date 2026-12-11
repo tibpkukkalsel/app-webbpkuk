@@ -41,12 +41,16 @@
                         <li><a href="{{ url('/layanan/pemanfaatan-fasilitas') }}">Sewa Fasilitas</a></li>
                     </ul>
                 </li>
-                <li class="nav-item dropdown {{ request()->is('informasi*') || request()->is('agenda*') ? 'active' : '' }}">
+                <li class="nav-item {{ request()->is('agenda*') ? 'active' : '' }}"><a href="{{ url('/agenda') }}"
+                        class="nav-link">JADWAL PELATIHAN</a></li>
+                <li class="nav-item dropdown {{ request()->is('informasi*') ? 'active' : '' }}">
                     <a href="#" class="nav-link">INFORMASI <i
                             class="fa-solid font-chevron fa-chevron-down"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="{{ url('/informasi') }}">Semua Informasi</a></li>
-                        <li><a href="{{ url('/agenda') }}">Jadwal Pelatihan</a></li>
+                        <li><a href="{{ url('/informasi?jenis=berita') }}">Berita</a></li>
+                        <li><a href="{{ url('/informasi?jenis=artikel') }}">Artikel</a></li>
+                        <li><a href="{{ url('/informasi?jenis=tips') }}">Info dan Tips</a></li>
                     </ul>
                 </li>
                 <li class="nav-item dropdown {{ request()->is('galeri*') ? 'active' : '' }}">
@@ -102,16 +106,15 @@
             <span class="mobile-nav-label">Profil</span>
         </button>
 
-        <!-- Item 2: Informasi -->
-        <button class="mobile-nav-item {{ request()->is('informasi*') || request()->is('agenda*') ? 'active' : '' }}" data-sheet="sheet-informasi"
-            type="button">
+        <!-- Item 2: Jadwal Pelatihan -->
+        <a href="{{ url('/agenda') }}" class="mobile-nav-item {{ request()->is('agenda*') ? 'active' : '' }}">
             <div class="mobile-nav-icon">
-                <i class="fa-regular fa-newspaper"></i>
+                <i class="fa-regular fa-calendar-days"></i>
             </div>
-            <span class="mobile-nav-label">Informasi</span>
-        </button>
+            <span class="mobile-nav-label">Agenda</span>
+        </a>
 
-        <!-- Item 3: Layanan (Tengah - Buka Modal Layanan Lainnya) -->
+        <!-- Item 3: Layanan (Buka Modal Layanan Lainnya) -->
         <button class="mobile-nav-item {{ request()->is('layanan*') ? 'active' : '' }}" id="mobileLayananModalBtn"
             type="button">
             <div class="mobile-nav-icon">
@@ -120,7 +123,16 @@
             <span class="mobile-nav-label">Layanan</span>
         </button>
 
-        <!-- Item 4: Galeri -->
+        <!-- Item 4: Informasi -->
+        <button class="mobile-nav-item {{ request()->is('informasi*') ? 'active' : '' }}" data-sheet="sheet-informasi"
+            type="button">
+            <div class="mobile-nav-icon">
+                <i class="fa-regular fa-newspaper"></i>
+            </div>
+            <span class="mobile-nav-label">Informasi</span>
+        </button>
+
+        <!-- Item 5: Galeri -->
         <button class="mobile-nav-item {{ request()->is('galeri*') ? 'active' : '' }}" data-sheet="sheet-galeri"
             type="button">
             <div class="mobile-nav-icon">
@@ -128,14 +140,6 @@
             </div>
             <span class="mobile-nav-label">Galeri</span>
         </button>
-
-        <!-- Item 5: Kontak -->
-        <a href="{{ url('/kontak') }}" class="mobile-nav-item {{ request()->is('kontak*') ? 'active' : '' }}">
-            <div class="mobile-nav-icon">
-                <i class="fa-solid fa-headset"></i>
-            </div>
-            <span class="mobile-nav-label">Kontak</span>
-        </a>
     </div>
 </div>
 
@@ -179,11 +183,17 @@
     </div>
     <ul class="sheet-menu-list">
         <li><a href="{{ url('/informasi') }}"
-                class="{{ request()->is('informasi*') ? 'active' : '' }}"><i
+                class="{{ request()->is('informasi') && !request()->has('jenis') ? 'active' : '' }}"><i
                     class="fa-solid fa-chevron-right"></i> Semua Informasi</a></li>
-        <li><a href="{{ url('/agenda') }}"
-                class="{{ request()->is('agenda*') ? 'active' : '' }}"><i
-                    class="fa-solid fa-chevron-right"></i> Jadwal Pelatihan</a></li>
+        <li><a href="{{ url('/informasi?jenis=berita') }}"
+                class="{{ strtolower(request('jenis') ?? '') === 'berita' ? 'active' : '' }}"><i
+                    class="fa-solid fa-chevron-right"></i> Berita</a></li>
+        <li><a href="{{ url('/informasi?jenis=artikel') }}"
+                class="{{ strtolower(request('jenis') ?? '') === 'artikel' ? 'active' : '' }}"><i
+                    class="fa-solid fa-chevron-right"></i> Artikel</a></li>
+        <li><a href="{{ url('/informasi?jenis=tips') }}"
+                class="{{ in_array(strtolower(request('jenis') ?? ''), ['tips', 'info']) ? 'active' : '' }}"><i
+                    class="fa-solid fa-chevron-right"></i> Info dan Tips</a></li>
     </ul>
 </div>
 
