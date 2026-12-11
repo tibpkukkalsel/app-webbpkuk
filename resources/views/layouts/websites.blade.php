@@ -292,7 +292,7 @@
     @include('layouts.partials.ai-chat-widget')
     --}}
 
-    <script src="{{ asset('websites/js/script.js') }}"></script>
+    <script src="{{ asset('websites/js/script.js') }}?v={{ filemtime(public_path('websites/js/script.js')) }}"></script>
     @stack('scripts')
 </body>
 

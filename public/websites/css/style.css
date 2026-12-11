@@ -2855,8 +2855,15 @@ a.maps-card:hover .maps-address,
         display: none;
     }
 
+    .agenda-nav-arrows,
+    .products-nav-arrows {
+        position: relative;
+        z-index: 5;
+    }
+
     .agenda-track,
     .products-track {
+        position: relative;
         transform: none !important;
         gap: 16px;
     }

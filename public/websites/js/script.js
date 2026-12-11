@@ -309,11 +309,34 @@ document.addEventListener('DOMContentLoaded', () => {
             track.style.transform = `translateX(-${index * cardWidth}px)`;
         }
 
+        function getClosestMobileIndex() {
+            if (!wrapper) return 0;
+            const curLeft = wrapper.scrollLeft;
+            let bestIdx = 0;
+            let bestDist = Infinity;
+            cards.forEach((c, i) => {
+                const targetX = c.offsetLeft - track.offsetLeft;
+                const dist = Math.abs(targetX - curLeft);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestIdx = i;
+                }
+            });
+            return bestIdx;
+        }
+
+        function scrollMobileToCard(targetIdx) {
+            if (!wrapper || !cards[targetIdx]) return;
+            const targetX = Math.max(0, cards[targetIdx].offsetLeft - track.offsetLeft);
+            wrapper.scrollTo({ left: targetX, behavior: 'smooth' });
+        }
+
         if (nextBtn) {
             nextBtn.addEventListener('click', () => {
                 if (isMobileSwipeMode() && wrapper) {
-                    const step = cards[0].offsetWidth + 16;
-                    wrapper.scrollBy({ left: step, behavior: 'smooth' });
+                    const cur = getClosestMobileIndex();
+                    const nextIdx = cur < cards.length - 1 ? cur + 1 : 0;
+                    scrollMobileToCard(nextIdx);
                     return;
                 }
                 const maxIndex = Math.max(0, cards.length - getCardsPerView());
@@ -325,8 +348,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (prevBtn) {
             prevBtn.addEventListener('click', () => {
                 if (isMobileSwipeMode() && wrapper) {
-                    const step = cards[0].offsetWidth + 16;
-                    wrapper.scrollBy({ left: -step, behavior: 'smooth' });
+                    const cur = getClosestMobileIndex();
+                    const prevIdx = cur > 0 ? cur - 1 : cards.length - 1;
+                    scrollMobileToCard(prevIdx);
                     return;
                 }
                 const maxIndex = Math.max(0, cards.length - getCardsPerView());
